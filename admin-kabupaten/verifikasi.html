@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verifikasi Administrasi | SIPPA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#263247}
+.layout{display:flex;min-height:100vh}
+aside{width:250px;flex-shrink:0;background:#142d4e;color:white;padding:25px 16px}
+.brand{padding:0 12px 25px;border-bottom:1px solid #ffffff25}
+.brand h2{margin:0 0 5px;font-size:25px;letter-spacing:1px}
+.brand p{margin:0;color:#c5d3e5;font-size:12px;line-height:1.5}
+.menu-title{margin:25px 12px 10px;color:#91a8c5;font-size:11px;text-transform:uppercase;letter-spacing:1px}
+nav a{display:block;color:#dce6f2;text-decoration:none;padding:12px;border-radius:8px;margin:4px 0;font-size:14px}
+nav a:hover,nav a.active{background:#25476e;color:white}
+main{flex:1;min-width:0}
+header{background:white;padding:20px 30px;border-bottom:1px solid #e5eaf1;display:flex;justify-content:space-between;align-items:center;gap:15px}
+header strong{font-size:15px}
+.role{color:#315b87;background:#eaf2fb;padding:8px 12px;border-radius:20px;font-size:12px}
+.content{padding:30px;max-width:1300px;margin:auto}
+.heading{margin-bottom:22px}
+.heading h1{margin:0 0 8px;font-size:25px;color:#183657}
+.heading p{margin:0;color:#718096;font-size:14px;line-height:1.6}
+.notice{background:#edf5ff;border:1px solid #cfe2fa;border-left:4px solid #3979b9;padding:16px 18px;border-radius:9px;margin-bottom:22px;font-size:13px;color:#294d72;line-height:1.6}
+.notice strong{display:block;margin-bottom:5px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.card,.panel{background:white;border:1px solid #e7ebf1;border-radius:12px;padding:19px;box-shadow:0 3px 12px #1b355008}
+.card span{font-size:12px;color:#78869a}
+.card h2{font-size:26px;color:#183657;margin:10px 0 4px}
+.card small{font-size:11px;color:#8793a4}
+.panel{margin-bottom:20px}
+.panel h2{font-size:17px;color:#203d5d;margin:0 0 8px}
+.panel>p{font-size:13px;color:#7a8798;line-height:1.6;margin:0 0 18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{border:1px solid #dce3ec;background:white;color:#526176;padding:10px 15px;border-radius:7px;cursor:pointer;font-size:13px}
+.tab.active{background:#183d65;color:white;border-color:#183d65}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+input,select{padding:11px 12px;border:1px solid #dce3ec;border-radius:7px;background:white;color:#34445a;font-size:13px;min-width:175px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th,td{padding:13px 12px;text-align:left;border-bottom:1px solid #edf0f4;font-size:13px}
+th{background:#f7f9fc;color:#617087;font-weight:600}
+td{color:#526176}
+.empty{text-align:center;padding:38px 15px;color:#8491a2}
+.empty strong{display:block;color:#53647a;margin-bottom:7px}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;background:#f0f2f5;color:#68778a}
+.tag.blue{background:#eaf2fb;color:#315b87}
+.tag.green{background:#e7f6ed;color:#287448}
+.tag.red{background:#fff0ef;color:#b34c46}
+.tag.orange{background:#fff5e6;color:#99651b}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.info-box{padding:15px;background:#f8fafc;border:1px solid #e9eef4;border-radius:9px}
+.info-box strong{display:block;color:#314c6b;font-size:13px;margin-bottom:6px}
+.info-box span{font-size:12px;color:#718096;line-height:1.5}
+.footer-note{font-size:12px;color:#8491a2;line-height:1.6;margin-top:15px}
+@media(max-width:950px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:850px){.layout{display:block}aside{width:100%}nav{display:grid;grid-template-columns:repeat(2,1fr)}.content{padding:20px 15px}header{padding:16px}}
+@media(max-width:560px){.cards,.info-grid{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}input,select{width:100%}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">
+    <h2>SIPPA</h2>
+    <p>Sistem Pendaftaran Pengawas Pemilu Adhoc</p>
+  </div>
+  <div class="menu-title">Menu Admin Kabupaten</div>
+  <nav>
+    <a href="index.html">Dashboard</a>
+    <a href="pelamar.html">Data Pelamar</a>
+    <a href="pendaftaran.html">Data Pendaftaran</a>
+    <a href="periode.html">Periode Rekrutmen</a>
+    <a href="wilayah.html">Wilayah dan TPS</a>
+    <a class="active" href="verifikasi.html">Verifikasi Administrasi</a>
+    <a href="tim-verifikasi.html">Tim Verifikasi</a>
+    <a href="pemulihan-akun.html">Pemulihan Akun</a>
+    <a href="admin-kecamatan.html">Admin Kecamatan</a>
+    <a href="laporan.html">Laporan</a>
+    <a href="pengaturan.html">Pengaturan</a>
+  </nav>
+</aside>
+
+<main>
+<header>
+  <strong>Portal Admin Kabupaten</strong>
+  <span class="role">ADMIN KABUPATEN</span>
+</header>
+
+<div class="content">
+  <div class="heading">
+    <h1>Verifikasi Administrasi</h1>
+    <p>Pemantauan hasil pemeriksaan dokumen fisik dan riwayat pengalaman calon Panwaslu Adhoc.</p>
+  </div>
+
+  <div class="notice">
+    <strong>Peran dan tanggung jawab Admin Kabupaten</strong>
+    Admin Kabupaten meninjau hasil Tim Verifikasi, memeriksa kembali dokumen fisik dan pengalaman,
+    mengoreksi hasil bila diperlukan, serta menetapkan status administrasi akhir untuk seleksi Panwaslu Kecamatan.
+    Hasil PKD dan PTPS dikelola oleh Admin Kecamatan masing-masing.
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <span>Pelamar Panwascam</span>
+      <h2>—</h2>
+      <small>Jumlah pendaftar pada periode aktif</small>
+    </div>
+    <div class="card">
+      <span>Menunggu Pemeriksaan Admin</span>
+      <h2>—</h2>
+      <small>Hasil Tim Verifikasi yang perlu ditinjau</small>
+    </div>
+    <div class="card">
+      <span>Sudah Ditetapkan Admin</span>
+      <h2>—</h2>
+      <small>Status administrasi akhir</small>
+    </div>
+    <div class="card">
+      <span>Belum Diperiksa Tim</span>
+      <h2>—</h2>
+      <small>Pemeriksaan item belum selesai</small>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2>Daftar Verifikasi Administrasi</h2>
+    <p>Pilih kategori untuk melihat cakupan kewenangan dan data pemeriksaan.</p>
+
+    <div class="tabs">
+      <button class="tab active" data-category="panwascam">Panwaslu Kecamatan</button>
+      <button class="tab" data-category="pkd">Panwaslu Desa (PKD)</button>
+      <button class="tab" data-category="ptps">Pengawas TPS (PTPS)</button>
+    </div>
+
+    <div class="notice" id="authorityNotice">
+      <strong>Panwaslu Kecamatan — kewenangan Admin Kabupaten</strong>
+      Admin Kabupaten meninjau hasil Tim Verifikasi Kabupaten dan menetapkan status administrasi akhir.
+    </div>
+
+    <div class="filters">
+      <input type="search" id="search" placeholder="Cari nama atau NIK...">
+      <select id="district">
+        <option value="">Semua kecamatan</option>
+        <option>Malaka Barat</option>
+        <option>Malaka Tengah</option>
+        <option>Malaka Timur</option>
+        <option>Wewiku</option>
+        <option>Rinhat</option>
+        <option>Io Kufeu</option>
+        <option>Botin Leobele</option>
+        <option>Laenmanen</option>
+        <option>Sasitamean</option>
+        <option>Weliman</option>
+        <option>Raihat</option>
+        <option>Kobalima</option>
+      </select>
+      <select id="reviewStatus">
+        <option value="">Semua status pemeriksaan</option>
+        <option value="belum">Belum diperiksa</option>
+        <option value="proses">Dalam pemeriksaan</option>
+        <option value="selesai">Pemeriksaan Tim selesai</option>
+        <option value="admin">Menunggu peninjauan Admin</option>
+        <option value="ditetapkan">Sudah ditetapkan Admin</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Nama Pelamar</th>
+            <th>NIK</th>
+            <th>Kecamatan</th>
+            <th>Dokumen Fisik</th>
+            <th>Pengalaman</th>
+            <th>Proses Pemeriksaan</th>
+            <th>Hasil Admin</th>
+          </tr>
+        </thead>
+        <tbody id="applicantBody">
+          <tr>
+            <td colspan="8" class="empty">
+              <strong>Belum ada data verifikasi</strong>
+              Data pelamar dan hasil pemeriksaan akan tampil setelah proses pendaftaran dan verifikasi berjalan.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer-note">
+      Data pada halaman ini belum terhubung dengan basis data. Tidak ada hasil pemeriksaan atau keputusan yang disimpan oleh prototipe ini.
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Pedoman Pemeriksaan</h2>
+    <p>Status pemeriksaan setiap item harus dibedakan dari hasil administrasi akhir pelamar.</p>
+    <div class="info-grid">
+      <div class="info-box">
+        <strong>1. Pemeriksaan dokumen fisik</strong>
+        <span>Setiap dokumen diberi status Memenuhi, Perlu perbaikan, Tidak memenuhi, atau Belum diperiksa.</span>
+      </div>
+      <div class="info-box">
+        <strong>2. Pemeriksaan pengalaman</strong>
+        <span>Setiap baris pengalaman diberi status MS, TMS, atau Belum diperiksa berdasarkan bukti fisik.</span>
+      </div>
+      <div class="info-box">
+        <strong>3. Peninjauan Admin</strong>
+        <span>Admin meninjau hasil Tim, memeriksa kembali dokumen fisik, dan dapat mengoreksi hasil dengan jejak audit.</span>
+      </div>
+      <div class="info-box">
+        <strong>4. Penetapan administrasi akhir</strong>
+        <span>Admin Kabupaten menetapkan MS atau TMS untuk Panwascam. Penetapan PKD dan PTPS dilakukan Admin Kecamatan.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Alur Setelah Penetapan Administrasi</h2>
+    <p>Hasil administrasi yang telah ditetapkan menjadi bahan penyampaian kepada Pimpinan untuk proses pleno di luar aplikasi.</p>
+    <div class="info-grid">
+      <div class="info-box">
+        <strong>Hasil pemeriksaan Tim</strong>
+        <span>Tim menyelesaikan pemeriksaan awal dan menyerahkan hasil kepada Admin.</span>
+      </div>
+      <div class="info-box">
+        <strong>Penetapan oleh Admin</strong>
+        <span>Admin menetapkan status administrasi akhir setelah melakukan peninjauan dan pemeriksaan ulang.</span>
+      </div>
+      <div class="info-box">
+        <strong>Proses pleno Pimpinan</strong>
+        <span>Hasil administrasi disampaikan kepada Pimpinan untuk proses pleno dan pengumuman di luar SIPPA.</span>
+      </div>
+      <div class="info-box">
+        <strong>Informasi kepada pelamar</strong>
+        <span>Portal pelamar menampilkan informasi administrasi resmi sesuai mekanisme pengumuman yang berlaku.</span>
+      </div>
+    </div>
+    <div class="footer-note">
+      SIPPA tidak menyediakan fitur pleno, pemungutan suara, penilaian CAT/wawancara, atau input hasil pengumuman pleno.
+    </div>
+  </section>
+</div>
+</main>
+</div>
+
+<script>
+const tabs = document.querySelectorAll(".tab");
+const notice = document.getElementById("authorityNotice");
+const search = document.getElementById("search");
+const district = document.getElementById("district");
+const reviewStatus = document.getElementById("reviewStatus");
+
+const categoryInfo = {
+  panwascam: {
+    title: "Panwaslu Kecamatan — kewenangan Admin Kabupaten",
+    text: "Admin Kabupaten meninjau hasil Tim Verifikasi Kabupaten, memeriksa ulang dokumen fisik dan pengalaman, serta menetapkan status administrasi akhir."
+  },
+  pkd: {
+    title: "Panwaslu Desa (PKD) — pemantauan Admin Kabupaten",
+    text: "Pemeriksaan dan penetapan administrasi akhir PKD menjadi kewenangan Admin Kecamatan masing-masing. Admin Kabupaten memantau rekapitulasi."
+  },
+  ptps: {
+    title: "Pengawas TPS (PTPS) — pemantauan Admin Kabupaten",
+    text: "Pemeriksaan dan penetapan administrasi akhir PTPS menjadi kewenangan Admin Kecamatan masing-masing. Admin Kabupaten memantau rekapitulasi."
+  }
+};
+
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    tabs.forEach(item => item.classList.remove("active"));
+    tab.classList.add("active");
+
+    const info = categoryInfo[tab.dataset.category];
+    notice.innerHTML = "<strong>" + info.title + "</strong>" + info.text;
+  });
+});
+
+// Filter disiapkan untuk data yang kelak terhubung ke sistem.
+// Prototipe saat ini belum memiliki data pelamar.
+function filterPlaceholder() {
+  const body = document.getElementById("applicantBody");
+  const row = body.querySelector("tr");
+  if (row) row.style.display = "";
+}
+
+search.addEventListener("input", filterPlaceholder);
+district.addEventListener("change", filterPlaceholder);
+reviewStatus.addEventListener("change", filterPlaceholder);
+</script>
+</body>
+</html>
