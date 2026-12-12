@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengaturan Akun - SIPPA</title>
+<style>
+:root {
+  --navy:#142b4a;
+  --navy2:#1d3c62;
+  --blue:#2563a6;
+  --gold:#d7a83e;
+  --bg:#f3f6fa;
+  --white:#fff;
+  --text:#243247;
+  --muted:#718096;
+  --line:#e4eaf1;
+  --green:#18845b;
+  --red:#bd4545;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:var(--navy);color:white;padding:25px 17px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px 24px;border-bottom:1px solid rgba(255,255,255,.14)}
+.brand-mark{width:42px;height:42px;border-radius:11px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:19px}
+.brand h2{margin:0;font-size:20px;letter-spacing:1px}
+.brand small{color:#c7d4e4;font-size:10px}
+.portal-label{margin:22px 9px 10px;color:#9fb4cc;font-size:10px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;line-height:1.6}
+.nav a{display:flex;align-items:center;gap:12px;padding:12px 13px;margin:5px 0;color:#d8e2ef;text-decoration:none;border-radius:8px;font-size:13px}
+.nav a:hover,.nav a.active{background:var(--navy2);color:white}
+.nav a.active{border-left:3px solid var(--gold)}
+.nav-icon{width:19px;text-align:center;font-size:16px}
+.sidebar-note{margin:28px 7px 0;padding:13px;border-radius:9px;background:rgba(255,255,255,.08);color:#cbd8e7;font-size:11px;line-height:1.6}
+.main{flex:1;min-width:0}
+.topbar{height:70px;background:white;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 30px}
+.topbar-title{font-size:13px;color:var(--muted)}
+.user-area{display:flex;align-items:center;gap:10px}
+.avatar{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#e7eef8;color:var(--navy);font-weight:bold}
+.user-info strong{display:block;font-size:12px}
+.user-info small{color:var(--muted);font-size:10px}
+.content{padding:28px 30px 40px;max-width:1250px;margin:auto}
+.breadcrumb{color:var(--muted);font-size:12px;margin-bottom:12px}
+.page-heading{margin-bottom:22px}
+h1{margin:0 0 8px;font-size:25px;color:var(--navy)}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.6}
+.notice{background:#fff9e9;border:1px solid #f0dfb5;border-left:4px solid var(--gold);border-radius:8px;padding:13px 15px;color:#72571d;font-size:12px;line-height:1.6;margin-bottom:20px}
+.profile-card{background:white;border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:20px;display:flex;align-items:center;gap:17px}
+.profile-avatar{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:#e8eff8;color:var(--navy);font-size:23px;font-weight:bold}
+.profile-summary h2{margin:0 0 6px;color:var(--navy);font-size:17px}
+.profile-summary p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#e8f5ef;color:var(--green);font-size:10px;font-weight:bold;margin-top:8px}
+.panel{background:white;border:1px solid var(--line);border-radius:10px;margin-bottom:20px;overflow:hidden}
+.panel-header{padding:17px 20px;border-bottom:1px solid var(--line)}
+.panel-header h3{margin:0;color:var(--navy);font-size:15px}
+.panel-header p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+.panel-body{padding:20px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.field label{display:block;color:#526176;font-size:11px;font-weight:bold;margin-bottom:7px}
+.field input{width:100%;height:40px;border:1px solid #dce3ec;border-radius:7px;padding:0 11px;font-size:12px;color:var(--text);background:#fff;outline:none}
+.field input:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(37,99,166,.08)}
+.field input[readonly]{background:#f5f7fa;color:#758397}
+.help{font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5}
+.actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}
+button{border:0;border-radius:7px;padding:0 17px;height:39px;font-size:12px;font-weight:bold;cursor:pointer}
+.btn-primary{background:var(--blue);color:white}
+.btn-light{background:#edf2f7;color:#34465d}
+.security-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid #edf0f4}
+.security-row:last-child{border-bottom:0}
+.security-row strong{display:block;font-size:12px;color:var(--navy);margin-bottom:5px}
+.security-row span{display:block;font-size:11px;color:var(--muted);line-height:1.5}
+.security-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:9px;background:#edf3fa;color:var(--blue);font-size:17px;flex-shrink:0}
+.security-content{display:flex;align-items:center;gap:12px;min-width:0}
+.status-box{background:#f7f9fc;border:1px solid #e7edf4;border-radius:8px;padding:13px;color:#53647a;font-size:11px;line-height:1.6}
+.footer-note{text-align:center;color:#8a97a8;font-size:10px;padding:12px}
+@media(max-width:700px){
+.layout{display:block}
+.sidebar{width:100%;padding:15px}
+.brand{padding-bottom:14px}
+.portal-label{margin-top:13px}
+.nav{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+.nav a{padding:10px 8px;font-size:11px}
+.sidebar-note{display:none}
+.topbar{height:60px;padding:0 16px}
+.content{padding:20px 14px 30px}
+.form-grid{grid-template-columns:1fr}
+.profile-card{padding:16px}
+.profile-avatar{width:54px;height:54px}
+.security-row{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-mark">S</div>
+    <div>
+      <h2>SIPPA</h2>
+      <small>Sistem Pendaftaran Pengawas Pemilu Adhoc</small>
+    </div>
+  </div>
+
+  <div class="portal-label">Portal Tim Verifikasi Kabupaten<br>Panwaslu Kecamatan</div>
+
+  <nav class="nav">
+    <a href="index.html"><span class="nav-icon">▦</span> Dashboard</a>
+    <a href="tugas.html"><span class="nav-icon">☷</span> Tugas Saya</a>
+    <a href="riwayat.html"><span class="nav-icon">◷</span> Riwayat Pemeriksaan</a>
+    <a class="active" href="pengaturan.html"><span class="nav-icon">⚙</span> Pengaturan Akun</a>
+  </nav>
+
+  <div class="sidebar-note">
+    <strong>Ruang lingkup tugas</strong><br>
+    Pemeriksaan awal dokumen fisik dan pengalaman kepemiluan pelamar Panwaslu Kecamatan yang ditugaskan kepada Anda.
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div class="topbar-title">SIPPA / Tim Verifikasi Kabupaten / Pengaturan Akun</div>
+  <div class="user-area">
+    <div class="avatar">TV</div>
+    <div class="user-info">
+      <strong>Anggota Tim Verifikasi</strong>
+      <small>Tim Verifikasi Kabupaten</small>
+    </div>
+  </div>
+</header>
+
+<section class="content">
+  <div class="breadcrumb">Dashboard &nbsp;›&nbsp; Pengaturan Akun</div>
+
+  <div class="page-heading">
+    <h1>Pengaturan Akun</h1>
+    <div class="subtitle">Kelola informasi kontak dan keamanan akun pribadi Anda.</div>
+  </div>
+
+  <div class="notice">
+    <strong>Batas kewenangan:</strong>
+    Halaman ini hanya untuk pengaturan akun pribadi. Perubahan nama, penetapan wilayah tugas,
+    penugasan pelamar, status keanggotaan tim, dan hak akses hanya dapat dikelola oleh Admin Kabupaten.
+  </div>
+
+  <div class="profile-card">
+    <div class="profile-avatar">TV</div>
+    <div class="profile-summary">
+      <h2>Anggota Tim Verifikasi</h2>
+      <p>Nama akun dan identitas anggota akan ditampilkan berdasarkan data akun yang dibuat oleh Admin Kabupaten.</p>
+      <span class="tag">Anggota Tim Verifikasi Kabupaten</span>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h3>Informasi Akun</h3>
+      <p>Informasi dasar akun anggota Tim Verifikasi Kabupaten.</p>
+    </div>
+    <div class="panel-body">
+      <form id="profileForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="fullName">Nama Lengkap</label>
+            <input id="fullName" type="text" value="" readonly placeholder="Diisi dari data akun">
+            <div class="help">Perubahan nama harus melalui Admin Kabupaten setelah konfirmasi identitas.</div>
+          </div>
+          <div class="field">
+            <label for="username">Nama Pengguna</label>
+            <input id="username" type="text" value="" readonly placeholder="Diisi dari data akun">
+          </div>
+          <div class="field">
+            <label for="email">Alamat Email</label>
+            <input id="email" type="email" placeholder="Alamat email akun">
+            <div class="help">Gunakan email yang aktif dan dapat Anda akses.</div>
+          </div>
+          <div class="field">
+            <label for="phone">Nomor Telepon</label>
+            <input id="phone" type="tel" placeholder="Nomor telepon aktif">
+          </div>
+          <div class="field">
+            <label for="role">Peran Akun</label>
+            <input id="role" type="text" value="Anggota Tim Verifikasi Kabupaten" readonly>
+          </div>
+          <div class="field">
+            <label for="scope">Ruang Lingkup Pemeriksaan</label>
+            <input id="scope" type="text" value="Panwaslu Kecamatan" readonly>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn-light" type="reset">Batalkan</button>
+          <button class="btn-primary" type="submit">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <h3>Keamanan Akun</h3>
+      <p>Pengaturan keamanan untuk menjaga akses akun pribadi.</p>
+    </div>
+    <div class="panel-body">
+      <div class="security-row">
+        <div class="security-content">
+          <div class="security-icon">🔒</div>
+          <div>
+            <strong>Kata Sandi</strong>
+            <span>Ganti kata sandi secara berkala dan jangan membagikannya kepada orang lain.</span>
+          </div>
+        </div>
+        <button class="btn-primary" type="button" onclick="showPasswordForm()">Ganti Kata Sandi</button>
+      </div>
+
+      <div id="passwordForm" style="display:none;margin-top:18px">
+        <form id="changePasswordForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="oldPassword">Kata Sandi Saat Ini</label>
+              <input id="oldPassword" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="field">
+              <label for="newPassword">Kata Sandi Baru</label>
+              <input id="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+              <div class="help">Minimal 8 karakter.</div>
+            </div>
+            <div class="field">
+              <label for="confirmPassword">Ulangi Kata Sandi Baru</label>
+              <input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn-light" type="button" onclick="hidePasswordForm()">Batal</button>
+            <button class="btn-primary" type="submit">Simpan Kata Sandi</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="security-row">
+        <div class="security-content">
+          <div class="security-icon">🛡</div>
+          <div>
+            <strong>Status Hak Akses</strong>
+            <span>Hak akses akun ditentukan dan dikelola oleh Admin Kabupaten.</span>
+          </div>
+        </div>
+        <span class="tag">Dikelola Admin</span>
+      </div>
+
+      <div class="security-row">
+        <div class="security-content">
+          <div class="security-icon">◷</div>
+          <div>
+            <strong>Aktivitas Akun</strong>
+            <span>Catatan masuk dan aktivitas pemeriksaan akan mengikuti pencatatan sistem.</span>
+          </div>
+        </div>
+        <span class="tag" style="background:#edf1f5;color:#66758a">Audit Sistem</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="status-box">
+    <strong>Catatan prototipe:</strong>
+    Pengaturan ini belum tersambung ke layanan akun atau database. Tombol simpan dan ganti kata sandi
+    belum melakukan perubahan data nyata. Setelah backend tersedia, perubahan akan memerlukan
+    autentikasi dan pencatatan audit.
+  </div>
+
+  <div class="footer-note">
+    SIPPA — Portal Tim Verifikasi Kabupaten · Pengaturan akun pribadi
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+document.getElementById("profileForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  alert("Pengaturan akun belum tersambung ke backend. Perubahan belum disimpan.");
+});
+
+function showPasswordForm() {
+  document.getElementById("passwordForm").style.display = "block";
+  document.getElementById("oldPassword").focus();
+}
+
+function hidePasswordForm() {
+  document.getElementById("passwordForm").style.display = "none";
+  document.getElementById("changePasswordForm").reset();
+}
+
+document.getElementById("changePasswordForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const oldPassword = document.getElementById("oldPassword").value;
+  const newPassword = document.getElementById("newPassword").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
+
+  if (!oldPassword || !newPassword || !confirmPassword) {
+    alert("Lengkapi seluruh kolom kata sandi.");
+    return;
+  }
+
+  if (newPassword.length < 8) {
+    alert("Kata sandi baru minimal 8 karakter.");
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    alert("Konfirmasi kata sandi baru tidak sama.");
+    return;
+  }
+
+  alert("Fitur ganti kata sandi belum tersambung ke backend. Kata sandi belum diubah.");
+});
+</script>
+</body>
+</html>
