@@ -67,8 +67,8 @@ main{padding:28px;max-width:1500px;width:100%;margin:auto}
 .btn-light{background:#edf4ef;color:var(--green)}
 .filter-actions{display:flex;gap:7px}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:850px}
-th{background:#edf4ef;color:#315a47;text-align:left;font-size:10px;padding:12px}
+table{width:100%;border-collapse:collapse;min-width:1150px}
+th{background:#edf4ef;color:#315a47;text-align:left;font-size:10px;padding:12px;white-space:nowrap}
 td{padding:12px;border-bottom:1px solid #edf0ed;font-size:10px;vertical-align:middle}
 .empty{text-align:center;padding:35px 15px;color:var(--muted);font-size:11px}
 .empty-icon{font-size:30px;margin-bottom:8px}
@@ -79,24 +79,27 @@ td{padding:12px;border-bottom:1px solid #edf0ed;font-size:10px;vertical-align:mi
 .tag-neutral{background:#edf0ee;color:#637067}
 .note{padding:13px 15px;border:1px solid #eddfbd;background:#fff8e9;color:#765e2d;border-radius:9px;font-size:10px;line-height:1.8}
 footer{background:#0d3028;color:#cbdcd1;text-align:center;padding:17px;font-size:10px}
-@media(max-width:1050px){.filters{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:1050px){
+  .filters{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
 @media(max-width:850px){
- .layout{grid-template-columns:1fr}
- .sidebar{padding:10px;border-right:0;border-bottom:1px solid var(--border)}
- .admin-profile{display:none}
- .menu{display:flex;overflow-x:auto;gap:4px}
- .menu-title{display:none}
- .menu a{white-space:nowrap}
- main{padding:20px 14px}
+  .layout{grid-template-columns:1fr}
+  .sidebar{padding:10px;border-right:0;border-bottom:1px solid var(--border)}
+  .admin-profile{display:none}
+  .menu{display:flex;overflow-x:auto;gap:4px}
+  .menu-title{display:none}
+  .menu a{white-space:nowrap}
+  main{padding:20px 14px}
 }
 @media(max-width:550px){
- header{padding:12px}
- .heading{flex-direction:column}
- .stats{gap:8px}
- .stat{padding:11px}
- .stat strong{font-size:20px}
- .filters{grid-template-columns:1fr}
- .filter-actions{flex-wrap:wrap}
+  header{padding:12px}
+  .heading{flex-direction:column}
+  .stats{gap:8px}
+  .stat{padding:11px}
+  .stat strong{font-size:20px}
+  .filters{grid-template-columns:1fr}
+  .filter-actions{flex-wrap:wrap}
 }
 </style>
 </head>
@@ -189,12 +192,12 @@ footer{background:#0d3028;color:#cbdcd1;text-align:center;padding:17px;font-size
 
   <section class="panel">
     <h3>Pencarian dan Filter Pelamar</h3>
-    <p class="desc">Pilih kategori dan wilayah atau masukkan nama pelamar untuk pencarian.</p>
+    <p class="desc">Pilih kategori dan wilayah atau masukkan nama, NIK, maupun agama untuk pencarian.</p>
 
     <div class="filters">
       <div class="field">
-        <label for="search">Nama atau NIK pelamar</label>
-        <input id="search" type="search" placeholder="Masukkan nama atau NIK">
+        <label for="search">Nama, NIK, atau agama pelamar</label>
+        <input id="search" type="search" placeholder="Masukkan nama, NIK, atau agama">
       </div>
 
       <div class="field">
@@ -237,26 +240,25 @@ footer{background:#0d3028;color:#cbdcd1;text-align:center;padding:17px;font-size
 
     <div class="table-wrap">
       <table>
-        
-<thead>
-  <tr>
-    <th>No.</th>
-    <th>Nama Pelamar</th>
-    <th>NIK</th>
-    <th>Umur</th>
-    <th>Agama</th>
-    <th>Jenis Kelamin</th>
-    <th>Kategori</th>
-    <th>Kecamatan</th>
-    <th>Desa / TPS</th>
-    <th>Status Administrasi</th>
-    <th>Detail</th>
-  </tr>
-</thead>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Nama Pelamar</th>
+            <th>NIK</th>
+            <th>Umur</th>
+            <th>Agama</th>
+            <th>Jenis Kelamin</th>
+            <th>Kategori</th>
+            <th>Kecamatan</th>
+            <th>Desa / TPS</th>
+            <th>Status Administrasi</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
 
         <tbody id="applicantRows">
           <tr>
-            <td colspan="8">
+            <td colspan="11">
               <div class="empty">
                 <div class="empty-icon">👥</div>
                 <strong>Belum ada data pelamar</strong>
@@ -319,7 +321,8 @@ footer{background:#0d3028;color:#cbdcd1;text-align:center;padding:17px;font-size
     1. Admin Kabupaten dapat melihat data pelamar seluruh kecamatan.<br>
     2. Koreksi identitas hanya dapat dilakukan setelah konfirmasi kepada pelamar dan harus tercatat dalam riwayat perubahan.<br>
     3. Pemeriksaan dokumen dilakukan berdasarkan berkas fisik yang diserahkan kepada panitia, bukan unggahan digital.<br>
-    4. Catatan internal pemeriksaan tidak ditampilkan kepada pelamar.
+    4. Catatan internal pemeriksaan tidak ditampilkan kepada pelamar.<br>
+    5. Umur ditampilkan berdasarkan tanggal acuan periode pendaftaran yang berlaku.
   </div>
 
 </main>
@@ -359,13 +362,60 @@ districts.forEach(name => {
   districtSelect.appendChild(option);
 });
 
-function renderRows(data){
+// Menghitung umur dari tanggal lahir berdasarkan tanggal acuan.
+// Integrasi database perlu menyediakan birthDate dan referenceDate.
+// Jika umur sudah dihitung backend, nilai age digunakan langsung.
+function calculateAge(item) {
+  if (Number.isInteger(item.age) && item.age >= 0) {
+    return item.age;
+  }
+
+  if (!item.birthDate || !item.referenceDate) {
+    return null;
+  }
+
+  const birth = new Date(item.birthDate + "T00:00:00");
+  const reference = new Date(item.referenceDate + "T00:00:00");
+
+  if (
+    Number.isNaN(birth.getTime()) ||
+    Number.isNaN(reference.getTime()) ||
+    birth > reference
+  ) {
+    return null;
+  }
+
+  let age = reference.getFullYear() - birth.getFullYear();
+
+  const birthdayNotReached =
+    reference.getMonth() < birth.getMonth() ||
+    (
+      reference.getMonth() === birth.getMonth() &&
+      reference.getDate() < birth.getDate()
+    );
+
+  if (birthdayNotReached) age--;
+
+  return age;
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function renderRows(data) {
   const tbody = document.getElementById("applicantRows");
 
-  if(data.length === 0){
+  if (data.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="8">
+        <td colspan="11">
           <div class="empty">
             <div class="empty-icon">👥</div>
             <strong>Belum ada data pelamar</strong>
@@ -376,28 +426,49 @@ function renderRows(data){
     return;
   }
 
-  tbody.innerHTML = data.map((item,index) => `
-    <tr>
-      <td>${index + 1}</td>
-      <td>${escapeHTML(item.name)}</td>
-      <td>${escapeHTML(item.nik)}</td>
-      <td>${escapeHTML(item.category)}</td>
-      <td>${escapeHTML(item.district)}</td>
-      <td>${escapeHTML(item.village || item.tps || "-")}</td>
-      <td>${escapeHTML(item.adminStatus)}</td>
-      <td><button class="btn btn-light" disabled>Detail</button></td>
-    </tr>
-  `).join("");
+  tbody.innerHTML = data.map((item, index) => {
+    const age = calculateAge(item);
+    const ageText = age === null ? "Belum tersedia" : age + " tahun";
+
+    const status = item.adminStatus || "Belum ditetapkan";
+    let statusClass = "tag-neutral";
+
+    if (status === "MS") statusClass = "tag-ms";
+    if (status === "TMS") statusClass = "tag-tms";
+    if (status === "Belum ditetapkan") statusClass = "tag-wait";
+
+    return `
+      <tr>
+        <td>${index + 1}</td>
+        <td>${escapeHTML(item.name || "-")}</td>
+        <td>${escapeHTML(item.nik || "-")}</td>
+        <td>${escapeHTML(ageText)}</td>
+        <td>${escapeHTML(item.religion || "-")}</td>
+        <td>${escapeHTML(item.gender || "-")}</td>
+        <td>${escapeHTML(item.category || "-")}</td>
+        <td>${escapeHTML(item.district || "-")}</td>
+        <td>${escapeHTML(item.village || item.tps || "-")}</td>
+        <td><span class="tag ${statusClass}">${escapeHTML(status)}</span></td>
+        <td><button class="btn btn-light" disabled>Detail</button></td>
+      </tr>
+    `;
+  }).join("");
 }
 
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#39;"
-  })[char]);
+function updateStatistics(data) {
+  document.getElementById("total").textContent = data.length;
+
+  document.getElementById("panwascam").textContent =
+    data.filter(item => item.category === "Panwaslu Kecamatan").length;
+
+  document.getElementById("pkd").textContent =
+    data.filter(item => item.category === "Panwaslu Desa (PKD)").length;
+
+  document.getElementById("ptps").textContent =
+    data.filter(item => item.category === "Pengawas TPS (PTPS)").length;
 }
 
-function applyFilter(){
+function applyFilter() {
   const keyword = document.getElementById("search").value.toLowerCase().trim();
   const category = document.getElementById("category").value;
   const district = document.getElementById("district").value;
@@ -406,26 +477,31 @@ function applyFilter(){
   const result = applicants.filter(item => {
     const matchKeyword =
       (item.name || "").toLowerCase().includes(keyword) ||
-      (item.nik || "").includes(keyword);
+      (item.nik || "").includes(keyword) ||
+      (item.religion || "").toLowerCase().includes(keyword);
 
     return matchKeyword &&
       (!category || item.category === category) &&
       (!district || item.district === district) &&
-      (!status || item.adminStatus === status);
+      (!status || (item.adminStatus || "Belum ditetapkan") === status);
   });
 
   renderRows(result);
+  updateStatistics(result);
 }
 
-function resetFilter(){
+function resetFilter() {
   document.getElementById("search").value = "";
   document.getElementById("category").value = "";
   document.getElementById("district").value = "";
   document.getElementById("status").value = "";
+
   renderRows(applicants);
+  updateStatistics(applicants);
 }
 
 renderRows(applicants);
+updateStatistics(applicants);
 </script>
 
 </body>
