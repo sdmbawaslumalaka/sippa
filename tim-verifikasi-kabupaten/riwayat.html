@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat Pemeriksaan - SIPPA</title>
+  <style>
+    :root {
+      --navy: #142b4a;
+      --navy2: #1d3c62;
+      --blue: #2563a6;
+      --gold: #d7a83e;
+      --bg: #f3f6fa;
+      --white: #fff;
+      --text: #243247;
+      --muted: #718096;
+      --line: #e4eaf1;
+      --green: #18845b;
+      --orange: #b7791f;
+      --red: #bd4545;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: 250px;
+      background: var(--navy);
+      color: white;
+      padding: 25px 17px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 0 8px 24px;
+      border-bottom: 1px solid rgba(255,255,255,.14);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--gold);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 19px;
+    }
+
+    .brand h2 { margin: 0; font-size: 20px; letter-spacing: 1px; }
+    .brand small { color: #c7d4e4; font-size: 10px; }
+
+    .portal-label {
+      margin: 22px 9px 10px;
+      color: #9fb4cc;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      line-height: 1.6;
+    }
+
+    .nav a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 13px;
+      margin: 5px 0;
+      color: #d8e2ef;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .nav a:hover, .nav a.active {
+      background: var(--navy2);
+      color: white;
+    }
+
+    .nav a.active { border-left: 3px solid var(--gold); }
+    .nav-icon { width: 19px; text-align: center; font-size: 16px; }
+
+    .sidebar-note {
+      margin: 28px 7px 0;
+      padding: 13px;
+      border-radius: 9px;
+      background: rgba(255,255,255,.08);
+      color: #cbd8e7;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .main { flex: 1; min-width: 0; }
+
+    .topbar {
+      height: 70px;
+      background: white;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 30px;
+    }
+
+    .topbar-title { font-size: 13px; color: var(--muted); }
+    .user-area { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #e7eef8;
+      color: var(--navy);
+      font-weight: bold;
+    }
+    .user-info strong { display: block; font-size: 12px; }
+    .user-info small { color: var(--muted); font-size: 10px; }
+
+    .content { padding: 28px 30px 40px; max-width: 1500px; margin: auto; }
+
+    .breadcrumb { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+    .page-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: 22px;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 25px; color: var(--navy); }
+    .subtitle { color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    .scope {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #eaf1fa;
+      color: #24558a;
+      border: 1px solid #d7e4f3;
+      border-radius: 20px;
+      padding: 8px 12px;
+      font-size: 11px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .notice {
+      background: #fff9e9;
+      border: 1px solid #f0dfb5;
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 13px 15px;
+      color: #72571d;
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .stat {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 17px;
+      box-shadow: 0 2px 7px rgba(20,43,74,.025);
+    }
+
+    .stat-label { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+    .stat-value { font-size: 25px; font-weight: bold; color: var(--navy); }
+    .stat-desc { font-size: 10px; color: var(--muted); margin-top: 6px; }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 17px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .panel-header h3 { margin: 0; color: var(--navy); font-size: 15px; }
+    .panel-header p { margin: 5px 0 0; color: var(--muted); font-size: 11px; }
+
+    .filters {
+      padding: 17px 20px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .field label {
+      display: block;
+      color: #526176;
+      font-size: 11px;
+      font-weight: bold;
+      margin-bottom: 7px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      height: 38px;
+      border: 1px solid #dce3ec;
+      border-radius: 7px;
+      padding: 0 10px;
+      font-size: 12px;
+      color: var(--text);
+      background: white;
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(37,99,166,.08);
+    }
+
+    button {
+      border: 0;
+      border-radius: 7px;
+      padding: 0 15px;
+      height: 38px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--blue); color: white; }
+    .btn-light { background: #edf2f7; color: #34465d; }
+
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 1000px; }
+    th {
+      background: #f7f9fc;
+      color: #64748b;
+      text-align: left;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .35px;
+      padding: 13px 12px;
+      white-space: nowrap;
+    }
+
+    td {
+      border-top: 1px solid #edf0f4;
+      padding: 14px 12px;
+      font-size: 11px;
+      color: #405067;
+      vertical-align: middle;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 45px 15px;
+      color: var(--muted);
+    }
+
+    .empty-icon { font-size: 29px; margin-bottom: 10px; }
+    .empty strong { display: block; color: var(--navy); font-size: 13px; margin-bottom: 6px; }
+    .empty span { font-size: 11px; }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 8px;
+      border-radius: 20px;
+      font-size: 10px;
+      background: #edf1f5;
+      color: #66758a;
+      white-space: nowrap;
+    }
+
+    .audit-info {
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 15px;
+    }
+
+    .audit-item {
+      background: #f8fafc;
+      border: 1px solid #e9eef4;
+      border-radius: 8px;
+      padding: 13px;
+    }
+
+    .audit-item strong { display: block; font-size: 12px; color: var(--navy); margin-bottom: 6px; }
+    .audit-item span { font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+    .footer-note {
+      text-align: center;
+      color: #8a97a8;
+      font-size: 10px;
+      padding: 12px;
+    }
+
+    @media(max-width: 1100px) {
+      .filters { grid-template-columns: repeat(2,1fr); }
+      .stats { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media(max-width: 700px) {
+      .layout { display: block; }
+      .sidebar { width: 100%; padding: 15px; }
+      .brand { padding-bottom: 14px; }
+      .portal-label { margin-top: 13px; }
+      .nav { display: grid; grid-template-columns: repeat(2,1fr); gap: 3px; }
+      .nav a { padding: 10px 8px; font-size: 11px; }
+      .sidebar-note { display: none; }
+      .topbar { height: 60px; padding: 0 16px; }
+      .content { padding: 20px 14px 30px; }
+      .page-heading { display: block; }
+      .scope { margin-top: 12px; }
+      .filters { grid-template-columns: 1fr; }
+      .stats { gap: 9px; }
+      .stat { padding: 13px; }
+      .stat-value { font-size: 21px; }
+      .audit-info { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <div>
+        <h2>SIPPA</h2>
+        <small>Sistem Pendaftaran Pengawas Pemilu Adhoc</small>
+      </div>
+    </div>
+
+    <div class="portal-label">Portal Tim Verifikasi Kabupaten<br>Panwaslu Kecamatan</div>
+
+    <nav class="nav">
+      <a href="index.html"><span class="nav-icon">▦</span> Dashboard</a>
+      <a href="tugas.html"><span class="nav-icon">☷</span> Tugas Saya</a>
+      <a class="active" href="riwayat.html"><span class="nav-icon">◷</span> Riwayat Pemeriksaan</a>
+      <a href="pengaturan.html"><span class="nav-icon">⚙</span> Pengaturan Akun</a>
+    </nav>
+
+    <div class="sidebar-note">
+      <strong>Ruang lingkup tugas</strong><br>
+      Pemeriksaan awal dokumen fisik dan pengalaman kepemiluan pelamar Panwaslu Kecamatan yang ditugaskan kepada Anda.
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-title">SIPPA / Tim Verifikasi Kabupaten / Riwayat Pemeriksaan</div>
+      <div class="user-area">
+        <div class="avatar">TV</div>
+        <div class="user-info">
+          <strong>Anggota Tim Verifikasi</strong>
+          <small>Tim Verifikasi Kabupaten</small>
+        </div>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="breadcrumb">Dashboard &nbsp;›&nbsp; Riwayat Pemeriksaan</div>
+
+      <div class="page-heading">
+        <div>
+          <h1>Riwayat Pemeriksaan</h1>
+          <div class="subtitle">
+            Catatan pekerjaan pemeriksaan awal yang pernah Anda lakukan terhadap pelamar Panwaslu Kecamatan.
+          </div>
+        </div>
+        <div class="scope">● Khusus Panwaslu Kecamatan</div>
+      </div>
+
+      <div class="notice">
+        <strong>Informasi kewenangan:</strong>
+        Halaman ini hanya menampilkan riwayat pemeriksaan milik akun Anda sendiri.
+        Anda dapat melihat catatan pekerjaan, tetapi tidak dapat mengubah hasil akhir
+        administrasi MS/TMS, melihat riwayat anggota lain, atau menghapus catatan audit.
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label">Total Riwayat Pemeriksaan</div>
+          <div class="stat-value">—</div>
+          <div class="stat-desc">Jumlah pekerjaan yang pernah diperiksa</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Pemeriksaan Selesai</div>
+          <div class="stat-value">—</div>
+          <div class="stat-desc">Pekerjaan yang telah diselesaikan</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Pemeriksaan Sebagian</div>
+          <div class="stat-value">—</div>
+          <div class="stat-desc">Pekerjaan yang belum tuntas</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Terakhir Bekerja</div>
+          <div class="stat-value">—</div>
+          <div class="stat-desc">Tanggal aktivitas pemeriksaan terakhir</div>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h3>Daftar Riwayat Pemeriksaan Saya</h3>
+            <p>Seluruh catatan pemeriksaan awal Panwaslu Kecamatan yang dilakukan oleh akun Anda.</p>
+          </div>
+          <span class="tag">Data pribadi petugas</span>
+        </div>
+
+        <div class="filters">
+          <div class="field">
+            <label for="searchName">Nama Pelamar</label>
+            <input id="searchName" type="search" placeholder="Cari nama pelamar...">
+          </div>
+          <div class="field">
+            <label for="district">Kecamatan</label>
+            <select id="district">
+              <option value="">Semua Kecamatan</option>
+              <option>Malaka Barat</option>
+              <option>Malaka Tengah</option>
+              <option>Wewiku</option>
+              <option>Rinhat</option>
+              <option>Io Kufeu</option>
+              <option>Sasitamean</option>
+              <option>Laenmanen</option>
+              <option>Botin Leobele</option>
+              <option>Malaka Timur</option>
+              <option>Kobalima</option>
+              <option>Kobalima Timur</option>
+              <option>Weliman</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="workStatus">Status Pekerjaan</label>
+            <select id="workStatus">
+              <option value="">Semua Status</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Sebagian">Sebagian</option>
+              <option value="Belum selesai">Belum selesai</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dateFilter">Tanggal Pemeriksaan</label>
+            <input id="dateFilter" type="date">
+          </div>
+          <button class="btn-primary" type="button" onclick="applyFilters()">Terapkan</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Nama Pelamar</th>
+                <th>Kecamatan</th>
+                <th>Mulai Diperiksa</th>
+                <th>Pemeriksaan Terakhir</th>
+                <th>Status Dokumen</th>
+                <th>Status Pengalaman</th>
+                <th>Status Pekerjaan</th>
+                <th>Detail</th>
+              </tr>
+            </thead>
+            <tbody id="historyTable">
+              <tr>
+                <td colspan="9">
+                  <div class="empty">
+                    <div class="empty-icon">◷</div>
+                    <strong>Belum ada riwayat pemeriksaan</strong>
+                    <span>Riwayat akan tampil setelah Anda mulai melakukan pemeriksaan tugas yang diberikan.</span>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h3>Catatan Audit Pemeriksaan</h3>
+            <p>Jejak perubahan status selama proses pemeriksaan awal.</p>
+          </div>
+        </div>
+        <div class="audit-info">
+          <div class="audit-item">
+            <strong>Identitas petugas</strong>
+            <span>Setiap aktivitas mencatat akun petugas yang melakukan pemeriksaan atau perubahan.</span>
+          </div>
+          <div class="audit-item">
+            <strong>Waktu dan perubahan</strong>
+            <span>Catatan memuat waktu, item yang diperiksa, serta status sebelum dan sesudah perubahan.</span>
+          </div>
+          <div class="audit-item">
+            <strong>Catatan pemeriksaan</strong>
+            <span>Keterangan pemeriksaan dicatat sebagai bagian dari jejak audit dan tidak dapat dihapus oleh anggota tim.</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-note">
+        SIPPA — Portal Tim Verifikasi Kabupaten · Khusus pemeriksaan awal Panwaslu Kecamatan
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  // Data riwayat akan diambil dari backend setelah integrasi.
+  // Tidak ada data contoh atau data pelamar fiktif pada prototipe ini.
+  const historyRecords = [];
+
+  function applyFilters() {
+    const name = document.getElementById("searchName").value.trim();
+    const district = document.getElementById("district").value;
+    const status = document.getElementById("workStatus").value;
+    const date = document.getElementById("dateFilter").value;
+
+    // Filter akan diaktifkan setelah data riwayat terhubung ke backend.
+    if (historyRecords.length === 0) {
+      document.getElementById("historyTable").innerHTML = `
+        <tr>
+          <td colspan="9">
+            <div class="empty">
+              <div class="empty-icon">◷</div>
+              <strong>Belum ada data riwayat</strong>
+              <span>Data riwayat pemeriksaan akan tersedia setelah integrasi backend.</span>
+            </div>
+          </td>
+        </tr>`;
+      return;
+    }
+
+    const filtered = historyRecords.filter(item => {
+      return (!name || item.name.toLowerCase().includes(name.toLowerCase())) &&
+        (!district || item.district === district) &&
+        (!status || item.status === status) &&
+        (!date || item.date === date);
+    });
+
+    renderHistory(filtered);
+  }
+
+  function renderHistory(records) {
+    const tbody = document.getElementById("historyTable");
+
+    if (!records.length) {
+      tbody.innerHTML = `
+        <tr><td colspan="9">
+          <div class="empty">
+            <strong>Tidak ada riwayat yang sesuai</strong>
+            <span>Silakan sesuaikan filter pencarian.</span>
+          </div>
+        </td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = records.map((item, index) => `
+      <tr>
+        <td>${index + 1}</td>
+        <td>${escapeHTML(item.name)}</td>
+        <td>${escapeHTML(item.district)}</td>
+        <td>${escapeHTML(item.startedAt || "—")}</td>
+        <td>${escapeHTML(item.lastChecked || "—")}</td>
+        <td>${escapeHTML(item.documentStatus || "—")}</td>
+        <td>${escapeHTML(item.experienceStatus || "—")}</td>
+        <td><span class="tag">${escapeHTML(item.status || "—")}</span></td>
+        <td>—</td>
+      </tr>
+    `).join("");
+  }
+
+  function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    })[char]);
+  }
+</script>
+</body>
+</html>
