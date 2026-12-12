@@ -181,10 +181,20 @@ footer{background:#0d3028;color:#cbdcd1;text-align:center;padding:20px;font-size
           <input id="tempat" name="tempat" type="text" placeholder="Kabupaten/kota kelahiran" required>
         </div>
 
-        <div class="field">
-          <label for="tanggal">Tanggal lahir</label>
-          <input id="tanggal" name="tanggal" type="date" required>
-        </div>
+        
+<div class="field">
+  <label for="tanggal">Tanggal lahir</label>
+  <input id="tanggal" name="tanggal" type="date" required>
+</div>
+
+<div class="field">
+  <label for="umur">Deteksi umur otomatis</label>
+  <input id="umur" name="umur" type="text"
+         placeholder="Umur terdeteksi otomatis"
+         readonly>
+  <span class="help">Umur dihitung otomatis berdasarkan tanggal lahir.</span>
+</div>
+
 
         <div class="field full">
           <label for="alamat">Alamat lengkap</label>
