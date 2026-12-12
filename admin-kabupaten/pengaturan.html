@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengaturan | SIPPA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#263247}
+.layout{display:flex;min-height:100vh}
+aside{width:250px;flex-shrink:0;background:#142d4e;color:white;padding:25px 16px}
+.brand{padding:0 12px 25px;border-bottom:1px solid #ffffff25}
+.brand h2{margin:0 0 5px;font-size:25px;letter-spacing:1px}
+.brand p{margin:0;color:#c5d3e5;font-size:12px;line-height:1.5}
+.menu-title{margin:25px 12px 10px;color:#91a8c5;font-size:11px;text-transform:uppercase;letter-spacing:1px}
+nav a{display:block;color:#dce6f2;text-decoration:none;padding:12px;border-radius:8px;margin:4px 0;font-size:14px}
+nav a:hover,nav a.active{background:#25476e;color:white}
+main{flex:1;min-width:0}
+header{background:white;padding:20px 30px;border-bottom:1px solid #e5eaf1;display:flex;justify-content:space-between;align-items:center;gap:15px}
+header strong{font-size:15px}
+.role{color:#315b87;background:#eaf2fb;padding:8px 12px;border-radius:20px;font-size:12px}
+.content{padding:30px;max-width:1150px;margin:auto}
+.heading{margin-bottom:22px}
+.heading h1{margin:0 0 8px;font-size:25px;color:#183657}
+.heading p{margin:0;color:#718096;font-size:14px;line-height:1.6}
+.notice{background:#edf5ff;border:1px solid #cfe2fa;border-left:4px solid #3979b9;padding:16px 18px;border-radius:9px;margin-bottom:22px;font-size:13px;color:#294d72;line-height:1.6}
+.notice strong{display:block;margin-bottom:5px}
+.panel{background:white;border:1px solid #e7ebf1;border-radius:12px;padding:21px;margin-bottom:20px;box-shadow:0 3px 12px #1b355008}
+.panel h2{font-size:17px;color:#203d5d;margin:0 0 8px}
+.panel>p{font-size:13px;color:#7a8798;line-height:1.6;margin:0 0 18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.field label{display:block;font-size:12px;color:#617087;margin-bottom:7px}
+.field input,.field select{width:100%;padding:11px 12px;border:1px solid #dce3ec;border-radius:7px;background:white;color:#34445a;font-size:13px}
+.field input[readonly]{background:#f7f9fc;color:#7a8798}
+.help{font-size:11px;color:#8491a2;line-height:1.5;margin-top:6px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+button{border:0;border-radius:7px;padding:11px 16px;font-size:13px;cursor:pointer}
+.primary{background:#1d4d7a;color:white}
+.secondary{background:#edf2f7;color:#42566e}
+.info-list{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.info-box{padding:15px;background:#f8fafc;border:1px solid #e9eef4;border-radius:9px}
+.info-box strong{display:block;color:#314c6b;font-size:13px;margin-bottom:6px}
+.info-box span{font-size:12px;color:#718096;line-height:1.5}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px 0;border-bottom:1px solid #edf0f4}
+.toggle-row:last-child{border-bottom:0}
+.toggle-row strong{display:block;font-size:13px;color:#314c6b;margin-bottom:5px}
+.toggle-row small{font-size:11px;color:#8491a2;line-height:1.5}
+input[type=checkbox]{width:18px;height:18px;accent-color:#1d4d7a}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#fff5e6;color:#99651b;font-size:11px}
+.footer-note{font-size:12px;color:#8491a2;line-height:1.6;margin-top:15px}
+@media(max-width:850px){.layout{display:block}aside{width:100%}nav{display:grid;grid-template-columns:repeat(2,1fr)}.content{padding:20px 15px}header{padding:16px}}
+@media(max-width:560px){.form-grid,.info-list{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}.toggle-row{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">
+    <h2>SIPPA</h2>
+    <p>Sistem Pendaftaran Pengawas Pemilu Adhoc</p>
+  </div>
+  <div class="menu-title">Menu Admin Kabupaten</div>
+  <nav>
+    <a href="index.html">Dashboard</a>
+    <a href="pelamar.html">Data Pelamar</a>
+    <a href="pendaftaran.html">Data Pendaftaran</a>
+    <a href="periode.html">Periode Rekrutmen</a>
+    <a href="wilayah.html">Wilayah dan TPS</a>
+    <a href="verifikasi.html">Verifikasi Administrasi</a>
+    <a href="tim-verifikasi.html">Tim Verifikasi</a>
+    <a href="pemulihan-akun.html">Pemulihan Akun</a>
+    <a href="admin-kecamatan.html">Admin Kecamatan</a>
+    <a href="laporan.html">Laporan</a>
+    <a class="active" href="pengaturan.html">Pengaturan</a>
+  </nav>
+</aside>
+
+<main>
+<header>
+  <strong>Portal Admin Kabupaten</strong>
+  <span class="role">ADMIN KABUPATEN</span>
+</header>
+
+<div class="content">
+  <div class="heading">
+    <h1>Pengaturan</h1>
+    <p>Informasi akun dan preferensi penggunaan Portal Admin Kabupaten.</p>
+  </div>
+
+  <div class="notice">
+    <strong>Batas pengaturan Admin Kabupaten</strong>
+    Halaman ini hanya memuat pengaturan akun dan preferensi penggunaan.
+    Pengaturan periode rekrutmen, wilayah, jumlah TPS, serta kebutuhan pengawas tetap mengikuti kewenangan masing-masing.
+  </div>
+
+  <section class="panel">
+    <h2>Informasi Akun Admin</h2>
+    <p>Informasi akun yang sedang digunakan untuk mengakses Portal Admin Kabupaten.</p>
+    <div class="form-grid">
+      <div class="field">
+        <label>Nama Pengguna</label>
+        <input type="text" value="Admin Kabupaten" readonly>
+      </div>
+      <div class="field">
+        <label>Peran Pengguna</label>
+        <input type="text" value="ADMIN KABUPATEN" readonly>
+      </div>
+      <div class="field">
+        <label>Username</label>
+        <input type="text" value="Belum terhubung" readonly>
+      </div>
+      <div class="field">
+        <label>Email Akun</label>
+        <input type="text" value="Belum terhubung" readonly>
+      </div>
+    </div>
+    <div class="footer-note">Informasi akun sebenarnya akan ditampilkan setelah sistem autentikasi diintegrasikan.</div>
+  </section>
+
+  <section class="panel">
+    <h2>Preferensi Tampilan</h2>
+    <p>Pengaturan sederhana untuk kenyamanan penggunaan halaman administrasi.</p>
+    <div class="field">
+      <label>Ukuran Tampilan</label>
+      <select id="displaySize">
+        <option value="normal">Normal</option>
+        <option value="large">Lebih besar</option>
+      </select>
+      <div class="help">Pengaturan ini masih berupa simulasi dan belum disimpan secara permanen.</div>
+    </div>
+    <div class="actions">
+      <button class="primary" onclick="applyDisplay()">Terapkan Tampilan</button>
+      <button class="secondary" onclick="resetDisplay()">Kembalikan Normal</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Preferensi Notifikasi</h2>
+    <p>Pengaturan jenis pemberitahuan yang ingin ditampilkan kepada Admin Kabupaten.</p>
+
+    <div class="toggle-row">
+      <div>
+        <strong>Pemberitahuan pendaftaran baru</strong>
+        <small>Informasi ketika terdapat pendaftaran pelamar baru.</small>
+      </div>
+      <input type="checkbox" id="notifRegistration" checked>
+    </div>
+
+    <div class="toggle-row">
+      <div>
+        <strong>Pemberitahuan hasil pemeriksaan Tim</strong>
+        <small>Informasi ketika Tim Verifikasi menyelesaikan pemeriksaan dan menyerahkan hasil.</small>
+      </div>
+      <input type="checkbox" id="notifVerification" checked>
+    </div>
+
+    <div class="toggle-row">
+      <div>
+        <strong>Pemberitahuan permintaan pemulihan akun</strong>
+        <small>Informasi ketika ada pelamar meminta bantuan pemulihan akun.</small>
+      </div>
+      <input type="checkbox" id="notifRecovery" checked>
+    </div>
+
+    <div class="actions">
+      <button class="primary" onclick="saveNotifications()">Simpan Preferensi</button>
+    </div>
+    <div id="notificationMessage" class="footer-note"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Keamanan Akun</h2>
+    <p>Informasi pengamanan akses akun Admin Kabupaten.</p>
+    <div class="info-list">
+      <div class="info-box">
+        <strong>Kata Sandi</strong>
+        <span>Perubahan kata sandi dilakukan melalui mekanisme keamanan akun yang terintegrasi.</span>
+      </div>
+      <div class="info-box">
+        <strong>Riwayat Akses</strong>
+        <span>Riwayat waktu masuk, aktivitas, dan perubahan akun nantinya dicatat oleh sistem.</span>
+      </div>
+      <div class="info-box">
+        <strong>Hak Akses</strong>
+        <span>Akses Admin Kabupaten dibatasi sesuai peran dan kewenangan yang telah ditetapkan.</span>
+      </div>
+      <div class="info-box">
+        <strong>Perlindungan Data</strong>
+        <span>Data pelamar dan dokumen administrasi hanya dapat diakses oleh pengguna yang memiliki kewenangan.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Informasi Sistem</h2>
+    <div class="form-grid">
+      <div class="field">
+        <label>Nama Aplikasi</label>
+        <input value="SIPPA" readonly>
+      </div>
+      <div class="field">
+        <label>Kepanjangan</label>
+        <input value="Sistem Pendaftaran Pengawas Pemilu Adhoc" readonly>
+      </div>
+      <div class="field">
+        <label>Status Pengembangan</label>
+        <input value="Prototipe Front-end" readonly>
+      </div>
+      <div class="field">
+        <label>Status Integrasi Database</label>
+        <input value="Belum terintegrasi" readonly>
+      </div>
+    </div>
+    <div class="footer-note">
+      Halaman ini merupakan bagian dari prototipe SIPPA. Informasi sistem akan diperbarui setelah integrasi aplikasi selesai.
+    </div>
+  </section>
+</div>
+</main>
+</div>
+
+<script>
+function applyDisplay(){
+  const size=document.getElementById("displaySize").value;
+  document.body.style.fontSize=size==="large"?"17px":"14px";
+  alert("Preferensi tampilan diterapkan sementara.");
+}
+
+function resetDisplay(){
+  document.getElementById("displaySize").value="normal";
+  document.body.style.fontSize="14px";
+}
+
+function saveNotifications(){
+  const settings={
+    registration:document.getElementById("notifRegistration").checked,
+    verification:document.getElementById("notifVerification").checked,
+    recovery:document.getElementById("notifRecovery").checked
+  };
+
+  document.getElementById("notificationMessage").textContent=
+    "Preferensi telah diterapkan sementara pada simulasi ini. Belum disimpan ke database.";
+
+  console.log("Simulasi preferensi notifikasi:",settings);
+}
+</script>
+</body>
+</html>
