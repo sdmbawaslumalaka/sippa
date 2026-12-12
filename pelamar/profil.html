@@ -305,6 +305,44 @@ footer{background:#0d3028;color:#cbdcd1;text-align:center;padding:20px;font-size
 </footer>
 
 <script>
+  
+const tanggalLahir = document.getElementById("tanggal");
+const kolomUmur = document.getElementById("umur");
+
+function hitungUmur() {
+  const nilai = tanggalLahir.value;
+
+  if (!nilai) {
+    kolomUmur.value = "";
+    return;
+  }
+
+  const lahir = new Date(nilai + "T00:00:00");
+  const sekarang = new Date();
+
+  if (Number.isNaN(lahir.getTime()) || lahir > sekarang) {
+    kolomUmur.value = "";
+    tanggalLahir.setCustomValidity("Tanggal lahir tidak boleh melebihi hari ini.");
+    return;
+  }
+
+  tanggalLahir.setCustomValidity("");
+
+  let umur = sekarang.getFullYear() - lahir.getFullYear();
+
+  const belumUlangTahun =
+    sekarang.getMonth() < lahir.getMonth() ||
+    (sekarang.getMonth() === lahir.getMonth() &&
+     sekarang.getDate() < lahir.getDate());
+
+  if (belumUlangTahun) umur--;
+
+  kolomUmur.value = umur + " tahun";
+}
+
+tanggalLahir.addEventListener("change", hitungUmur);
+tanggalLahir.addEventListener("input", hitungUmur);
+
 document.getElementById("profileForm").addEventListener("submit",function(e){
   e.preventDefault();
 
