@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b32">
+<title>Tinjau Pendaftaran | SIPPA</title>
+
+<style>
+:root{
+  --green:#123b32;
+  --green2:#205c49;
+  --gold:#d8b66a;
+  --bg:#f4f7f5;
+  --text:#263b33;
+  --muted:#718078;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:var(--green);color:white;padding:15px 6%;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:43px;height:43px;border:2px solid var(--gold);border-radius:11px;display:grid;place-items:center;color:#e5c77f;font-size:23px;font-weight:bold}
+.brand h1{font-size:21px;letter-spacing:2px}
+.brand p{font-size:11px;color:#d3e2d9}
+header a{color:#e5eee8;text-decoration:none;font-size:12px}
+.layout{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 73px)}
+.sidebar{background:white;border-right:1px solid #e3eae5;padding:25px 16px}
+.profile-mini{text-align:center;padding:10px 5px 24px;border-bottom:1px solid #e7ece8;margin-bottom:18px}
+.avatar{width:62px;height:62px;border-radius:50%;background:#e8f1eb;display:grid;place-items:center;margin:0 auto 10px;color:var(--green);font-size:27px}
+.profile-mini h3{font-size:14px;color:var(--green)}
+.profile-mini p{font-size:11px;color:var(--muted)}
+.menu-title{font-size:10px;color:#a0aaa3;letter-spacing:1px;margin:18px 10px 8px;font-weight:bold}
+.menu a{display:block;padding:11px 12px;margin-bottom:4px;color:#52645a;text-decoration:none;border-radius:8px;font-size:12px}
+.menu a.active,.menu a:hover{background:#edf5ef;color:#174638;font-weight:bold}
+main{padding:30px;max-width:950px;width:100%;margin:auto}
+.breadcrumb{font-size:11px;color:var(--muted);margin-bottom:18px}
+.heading{margin-bottom:22px}
+.heading h2{font-size:25px;color:var(--green)}
+.heading p{font-size:13px;color:var(--muted);margin-top:5px}
+.card{background:white;border:1px solid #e3ebe5;border-radius:13px;padding:24px;margin-bottom:19px}
+.card h3{font-size:16px;color:var(--green);margin-bottom:5px}
+.desc{font-size:11px;color:var(--muted);margin-bottom:18px}
+.status{display:inline-block;background:#edf5ef;color:#205c49;padding:5px 11px;border-radius:20px;font-size:10px;font-weight:bold}
+table{width:100%;border-collapse:collapse}
+td{padding:13px 8px;border-bottom:1px solid #edf0ed;font-size:12px;vertical-align:top}
+td:first-child{width:40%;color:var(--muted)}
+td:last-child{font-weight:bold;color:var(--green)}
+.notice{background:#fff8e9;border:1px solid #eddfbd;border-radius:10px;padding:15px;color:#765e2d;font-size:11px;line-height:1.8;margin-top:20px}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:20px}
+button{border:0;border-radius:8px;padding:12px 19px;background:#174638;color:white;font-size:12px;font-weight:bold;cursor:pointer}
+button.secondary{background:white;color:#174638;border:1px solid #174638}
+button:hover{opacity:.9}
+footer{background:#0d3028;color:#cbdcd1;text-align:center;padding:20px;font-size:11px}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr}
+.sidebar{border-right:0;border-bottom:1px solid #e3eae5;padding:12px}
+.profile-mini{display:none}
+.menu{display:flex;overflow-x:auto;gap:5px}
+.menu-title{display:none}
+.menu a{white-space:nowrap}
+main{padding:22px 15px}
+}
+@media(max-width:550px){
+.card{padding:17px}
+.heading h2{font-size:22px}
+td{display:block;width:100%;padding:7px 5px}
+td:first-child{width:100%;padding-top:13px;border:0}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">S</div>
+    <div><h1>SIPPA</h1><p>Tinjau Pendaftaran</p></div>
+  </div>
+  <a href="dashboard.html">← Dashboard</a>
+</header>
+
+<div class="layout">
+<aside class="sidebar">
+  <div class="profile-mini">
+    <div class="avatar">👤</div>
+    <h3>Contoh Pelamar</h3>
+    <p>Mode simulasi</p>
+  </div>
+  <div class="menu-title">MENU UTAMA</div>
+  <nav class="menu">
+    <a href="dashboard.html">▦ Dashboard</a>
+    <a href="profil.html">♙ Profil Pelamar</a>
+    <a href="pengalaman.html">▤ Riwayat Pengalaman</a>
+    <a href="pendaftaran.html">✚ Formulir Pendaftaran</a>
+    <a href="tinjau.html" class="active">▣ Tinjau Pendaftaran</a>
+    <a href="status.html">◷ Status Pendaftaran</a>
+    <a href="notifikasi.html">♧ Notifikasi</a>
+  </nav>
+  <div class="menu-title">AKUN</div>
+  <nav class="menu"><a href="index.html">↪ Keluar</a></nav>
+</aside>
+
+<main>
+  <div class="breadcrumb">Portal Pelamar / Formulir / Tinjau Pendaftaran</div>
+
+  <div class="heading">
+    <h2>Tinjau Pendaftaran</h2>
+    <p>Periksa kembali pilihan kategori dan wilayah sebelum melanjutkan.</p>
+  </div>
+
+  <section class="card">
+    <h3>Ringkasan Pilihan Pendaftaran</h3>
+    <p class="desc">Berikut adalah informasi yang dipilih pada formulir pendaftaran.</p>
+
+    <span class="status">PEMERIKSAAN DATA</span>
+
+    <table>
+      <tr><td>Kategori Rekrutmen</td><td id="kategori">Belum diisi</td></tr>
+      <tr><td>Kecamatan</td><td id="kecamatan">Belum diisi</td></tr>
+      <tr id="desaRow" hidden><td>Desa/Kelurahan</td><td id="desa">-</td></tr>
+      <tr id="tpsRow" hidden><td>Nomor TPS</td><td id="tps">-</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h3>Pernyataan Pelamar</h3>
+    <p class="desc">
+      Sebelum pendaftaran dikirim, pastikan informasi yang ditampilkan
+      telah sesuai dengan pilihan Anda.
+    </p>
+
+    <div class="notice">
+      Pengiriman pendaftaran pada sistem sebenarnya akan membuat
+      catatan pendaftaran tersendiri sesuai kategori, periode, dan
+      wilayah. Pendaftaran tidak dapat dianggap sah hanya dengan
+      membuka halaman tinjau ini.
+    </div>
+
+    <div class="actions">
+      <button type="button" class="secondary" onclick="history.back()">
+        ← Kembali Perbaiki
+      </button>
+      <button type="button" id="sendButton">
+        Konfirmasi Pendaftaran
+      </button>
+    </div>
+  </section>
+
+  <div class="notice">
+    <strong>Informasi prototipe:</strong>
+    Halaman ini belum terhubung ke database. Tombol konfirmasi hanya
+    menampilkan simulasi dan belum membuat pendaftaran resmi.
+  </div>
+</main>
+</div>
+
+<footer>
+  <strong>SIPPA — Sistem Pendaftaran Pengawas Pemilu Adhoc</strong>
+  <br>Prototipe Inovasi Digital | 2026
+</footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+const kategori = params.get("kategori") || "";
+const kecamatan = params.get("kecamatan") || "";
+const desa = params.get("desa") || "";
+const tps = params.get("tps") || "";
+
+document.getElementById("kategori").textContent = kategori || "Belum diisi";
+document.getElementById("kecamatan").textContent = kecamatan || "Belum diisi";
+
+if(desa){
+  document.getElementById("desaRow").hidden = false;
+  document.getElementById("desa").textContent = desa;
+}
+
+if(tps){
+  document.getElementById("tpsRow").hidden = false;
+  document.getElementById("tps").textContent = tps;
+}
+
+document.getElementById("sendButton").addEventListener("click",function(){
+  if(!kategori || !kecamatan){
+    alert("Data pendaftaran belum lengkap. Silakan kembali ke formulir.");
+    return;
+  }
+
+  alert(
+    "Konfirmasi simulasi berhasil.\n\n" +
+    "Kategori: " + kategori +
+    "\nKecamatan: " + kecamatan +
+    (desa ? "\nDesa: " + desa : "") +
+    (tps ? "\nNomor TPS: " + tps : "") +
+    "\n\nPendaftaran belum disimpan ke database."
+  );
+});
+</script>
+</body>
+</html>
