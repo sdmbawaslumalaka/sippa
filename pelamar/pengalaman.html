@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b32">
+<title>Riwayat Pengalaman | SIPPA</title>
+
+<style>
+:root{
+  --green:#123b32;
+  --green2:#205c49;
+  --gold:#d8b66a;
+  --bg:#f4f7f5;
+  --text:#263b33;
+  --muted:#718078;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:var(--green);color:white;padding:15px 6%;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:43px;height:43px;border:2px solid var(--gold);border-radius:11px;display:grid;place-items:center;color:#e5c77f;font-size:23px;font-weight:bold}
+.brand h1{font-size:21px;letter-spacing:2px}
+.brand p{font-size:11px;color:#d3e2d9}
+header a{color:#e5eee8;text-decoration:none;font-size:12px}
+.layout{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 73px)}
+.sidebar{background:white;border-right:1px solid #e3eae5;padding:25px 16px}
+.profile-mini{text-align:center;padding:10px 5px 24px;border-bottom:1px solid #e7ece8;margin-bottom:18px}
+.avatar{width:62px;height:62px;border-radius:50%;background:#e8f1eb;display:grid;place-items:center;margin:0 auto 10px;color:var(--green);font-size:27px}
+.profile-mini h3{font-size:14px;color:var(--green)}
+.profile-mini p{font-size:11px;color:var(--muted)}
+.menu-title{font-size:10px;color:#a0aaa3;letter-spacing:1px;margin:18px 10px 8px;font-weight:bold}
+.menu a{display:block;padding:11px 12px;margin-bottom:4px;color:#52645a;text-decoration:none;border-radius:8px;font-size:12px}
+.menu a.active,.menu a:hover{background:#edf5ef;color:#174638;font-weight:bold}
+main{padding:30px;max-width:1150px;width:100%;margin:auto}
+.breadcrumb{font-size:11px;color:var(--muted);margin-bottom:18px}
+.page-heading{margin-bottom:22px}
+.page-heading h2{font-size:25px;color:var(--green)}
+.page-heading p{font-size:13px;color:var(--muted);margin-top:5px}
+.card{background:white;border:1px solid #e3ebe5;border-radius:13px;padding:24px;margin-bottom:19px}
+.card h3{font-size:16px;color:var(--green);margin-bottom:5px}
+.card-desc{font-size:11px;color:var(--muted);margin-bottom:20px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th{background:#edf4ef;color:#315a47;font-size:12px;text-align:left;padding:13px 12px;border-bottom:1px solid #dce7df}
+td{padding:10px 12px;border-bottom:1px solid #edf0ed;font-size:12px}
+td:first-child,th:first-child{text-align:center;width:55px}
+td input{width:100%;padding:10px;border:1px solid #d8e1da;border-radius:7px;font-size:12px;outline:none}
+td input:focus{border-color:#28634e}
+.counter{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:17px;font-size:12px;color:var(--muted)}
+.counter strong{color:var(--green)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px}
+button{border:0;border-radius:8px;padding:11px 17px;background:#174638;color:white;font-size:12px;font-weight:bold;cursor:pointer}
+button:hover{background:#24634f}
+button.secondary{background:white;color:#174638;border:1px solid #174638}
+button:disabled{opacity:.45;cursor:not-allowed}
+.notice{background:#fff8e9;border:1px solid #eddfbd;border-radius:10px;padding:15px;color:#765e2d;font-size:11px;line-height:1.8;margin-top:20px}
+footer{background:#0d3028;color:#cbdcd1;text-align:center;padding:20px;font-size:11px}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr}
+.sidebar{border-right:0;border-bottom:1px solid #e3eae5;padding:12px}
+.profile-mini{display:none}
+.menu{display:flex;overflow-x:auto;gap:5px}
+.menu-title{display:none}
+.menu a{white-space:nowrap}
+main{padding:22px 15px}
+}
+@media(max-width:550px){
+.card{padding:16px}
+.page-heading h2{font-size:22px}
+.counter{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <h1>SIPPA</h1>
+      <p>Riwayat Pengalaman Kepemiluan</p>
+    </div>
+  </div>
+  <a href="dashboard.html">← Dashboard</a>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="profile-mini">
+    <div class="avatar">👤</div>
+    <h3>Contoh Pelamar</h3>
+    <p>Mode simulasi</p>
+  </div>
+
+  <div class="menu-title">MENU UTAMA</div>
+  <nav class="menu">
+    <a href="dashboard.html">▦ Dashboard</a>
+    <a href="profil.html">♙ Profil Pelamar</a>
+    <a href="pengalaman.html" class="active">▤ Riwayat Pengalaman</a>
+    <a href="pendaftaran.html">✚ Formulir Pendaftaran</a>
+    <a href="status.html">◷ Status Pendaftaran</a>
+    <a href="notifikasi.html">♧ Notifikasi</a>
+  </nav>
+
+  <div class="menu-title">AKUN</div>
+  <nav class="menu">
+    <a href="index.html">↪ Keluar</a>
+  </nav>
+</aside>
+
+<main>
+  <div class="breadcrumb">Portal Pelamar / Riwayat Pengalaman</div>
+
+  <div class="page-heading">
+    <h2>Riwayat Pengalaman Kepemiluan</h2>
+    <p>Catat pengalaman Anda sebagai penyelenggara atau pengawas pemilu.</p>
+  </div>
+
+  <section class="card">
+    <h3>Daftar Pengalaman</h3>
+    <p class="card-desc">
+      Isi pengalaman kepemiluan yang pernah Anda miliki.
+      Maksimal 10 riwayat pengalaman.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Nama Penyelenggara</th>
+            <th>Jabatan</th>
+            <th>Tahun</th>
+          </tr>
+        </thead>
+        <tbody id="experienceRows"></tbody>
+      </table>
+    </div>
+
+    <div class="counter">
+      <span>Jumlah baris terisi: <strong id="filledCount">0</strong> dari 10</span>
+      <span id="rowCount">1 baris tersedia</span>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="secondary" id="addRow">+ Tambah Baris</button>
+      <button type="button" id="saveButton">Simpan Riwayat</button>
+    </div>
+  </section>
+
+  <div class="notice">
+    <strong>Informasi penting:</strong>
+    Riwayat pengalaman ini merupakan bagian dari profil utama
+    pelamar dan dapat digunakan kembali pada pendaftaran kategori
+    Panwaslu Kecamatan, Panwaslu Desa, maupun Pengawas TPS.
+    Bukti pengalaman diserahkan secara fisik kepada panitia untuk
+    diperiksa. Tidak ada fitur unggah dokumen pada halaman ini.
+    Status pemeriksaan pengalaman akan diberikan oleh petugas
+    verifikasi setelah memeriksa dokumen fisik.
+  </div>
+
+  <div class="notice">
+    <strong>Informasi prototipe:</strong>
+    Halaman ini masih berupa simulasi. Data yang dimasukkan belum
+    tersimpan ke database dan tidak boleh diisi menggunakan
+    identitas atau pengalaman sebenarnya.
+  </div>
+</main>
+</div>
+
+<footer>
+  <strong>SIPPA — Sistem Pendaftaran Pengawas Pemilu Adhoc</strong>
+  <br>Prototipe Inovasi Digital | 2026
+</footer>
+
+<script>
+const tbody = document.getElementById("experienceRows");
+const addButton = document.getElementById("addRow");
+const filledCount = document.getElementById("filledCount");
+const rowCount = document.getElementById("rowCount");
+const saveButton = document.getElementById("saveButton");
+
+const MAX_ROWS = 10;
+
+function createRow(number) {
+  const tr = document.createElement("tr");
+
+  const no = document.createElement("td");
+  no.textContent = number;
+
+  const organizerCell = document.createElement("td");
+  const organizer = document.createElement("input");
+  organizer.type = "text";
+  organizer.placeholder = "Nama penyelenggara";
+  organizer.maxLength = 150;
+  organizer.setAttribute("aria-label", "Nama Penyelenggara baris " + number);
+  organizerCell.appendChild(organizer);
+
+  const positionCell = document.createElement("td");
+  const position = document.createElement("input");
+  position.type = "text";
+  position.placeholder = "Jabatan";
+  position.maxLength = 100;
+  position.setAttribute("aria-label", "Jabatan baris " + number);
+  positionCell.appendChild(position);
+
+  const yearCell = document.createElement("td");
+  const year = document.createElement("input");
+  year.type = "number";
+  year.min = "1900";
+  year.max = "2100";
+  year.placeholder = "Tahun";
+  year.setAttribute("aria-label", "Tahun baris " + number);
+  yearCell.appendChild(year);
+
+  tr.append(no, organizerCell, positionCell, yearCell);
+  tbody.appendChild(tr);
+
+  [organizer, position, year].forEach(input => {
+    input.addEventListener("input", updateCount);
+  });
+}
+
+function updateCount() {
+  let filled = 0;
+
+  tbody.querySelectorAll("tr").forEach(row => {
+    const inputs = row.querySelectorAll("input");
+    const hasContent = Array.from(inputs).some(input => input.value.trim() !== "");
+    if (hasContent) filled++;
+  });
+
+  filledCount.textContent = filled;
+  rowCount.textContent = tbody.children.length + " baris tersedia";
+  addButton.disabled = tbody.children.length >= MAX_ROWS;
+  addButton.textContent = addButton.disabled ? "Batas 10 Baris Tercapai" : "+ Tambah Baris";
+}
+
+addButton.addEventListener("click", () => {
+  if (tbody.children.length >= MAX_ROWS) return;
+  createRow(tbody.children.length + 1);
+  updateCount();
+});
+
+saveButton.addEventListener("click", () => {
+  const entries = [];
+  let invalid = false;
+
+  tbody.querySelectorAll("tr").forEach(row => {
+    const inputs = row.querySelectorAll("input");
+    const organizer = inputs[0].value.trim();
+    const position = inputs[1].value.trim();
+    const year = inputs[2].value.trim();
+
+    if (!organizer && !position && !year) return;
+
+    if (!organizer || !position || !year) {
+      invalid = true;
+      return;
+    }
+
+    entries.push({organizer, position, year});
+  });
+
+  if (invalid) {
+    alert("Lengkapi semua kolom pada setiap baris pengalaman yang diisi.");
+    return;
+  }
+
+  alert("Simulasi selesai. " + entries.length +
+        " riwayat pengalaman telah diperiksa, tetapi belum disimpan ke database.");
+});
+
+createRow(1);
+updateCount();
+</script>
+
+</body>
+</html>
