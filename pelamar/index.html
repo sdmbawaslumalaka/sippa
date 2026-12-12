@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b32">
+<title>Portal Pelamar | SIPPA</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7f5;color:#263b33;line-height:1.6}
+header{background:#123b32;color:white;padding:17px 7%;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:43px;height:43px;border:2px solid #d8b66a;border-radius:11px;display:grid;place-items:center;color:#e5c77f;font-size:23px;font-weight:bold}
+.brand h1{font-size:21px;letter-spacing:2px}
+.brand p{font-size:11px;color:#d3e2d9}
+header a{color:#e5eee8;text-decoration:none;font-size:13px}
+main{max-width:1100px;margin:auto;padding:45px 22px}
+.breadcrumb{font-size:12px;color:#78867e;margin-bottom:22px}
+.breadcrumb a{color:#28634e;text-decoration:none}
+.hero{background:linear-gradient(120deg,#123b32,#24634f);color:white;border-radius:18px;padding:43px;margin-bottom:28px}
+.tag{display:inline-block;border:1px solid #d8b66a;color:#f0d99f;padding:5px 13px;border-radius:25px;font-size:10px;letter-spacing:1px;margin-bottom:17px}
+.hero h2{font-size:clamp(27px,4vw,39px);line-height:1.2;margin-bottom:13px}
+.hero p{max-width:650px;color:#e0eee7;font-size:14px;line-height:1.8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.card{background:white;border:1px solid #e2eae4;border-radius:15px;padding:28px;box-shadow:0 5px 18px rgba(20,50,35,.04)}
+.card h3{font-size:19px;color:#174638;margin-bottom:8px}
+.card>p{font-size:13px;color:#748078;margin-bottom:20px}
+.field{margin-bottom:14px}
+label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px;color:#42564b}
+input{width:100%;padding:12px;border:1px solid #d8e1da;border-radius:8px;font-size:13px;outline:none}
+input:focus{border-color:#28634e}
+button,.btn{display:inline-block;border:0;border-radius:8px;padding:12px 17px;background:#174638;color:white;font-size:13px;font-weight:bold;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{background:#24634f}
+.btn-outline{background:white;color:#174638;border:1px solid #174638}
+.btn-outline:hover{background:#edf5ef}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+.info{margin-top:23px;background:#fff8e9;border:1px solid #eddfbd;border-radius:11px;padding:16px;color:#765e2d;font-size:12px;line-height:1.8}
+footer{background:#0d3028;color:#cbdcd1;text-align:center;padding:25px;font-size:12px;margin-top:35px}
+@media(max-width:700px){header{padding:14px 5%}.grid{grid-template-columns:1fr}.hero{padding:30px 23px}main{padding:28px 16px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <h1>SIPPA</h1>
+      <p>Portal Pelamar</p>
+    </div>
+  </div>
+  <a href="../index.html">← Beranda Utama</a>
+</header>
+
+<main>
+  <div class="breadcrumb">
+    <a href="../index.html">Beranda</a> / Portal Pelamar
+  </div>
+
+  <section class="hero">
+    <span class="tag">PORTAL PELAMAR</span>
+    <h2>Selamat Datang di Portal Pelamar</h2>
+    <p>
+      Portal untuk calon Pengawas Pemilu Adhoc dalam mengelola
+      akun, melengkapi profil, mencatat pengalaman kepemiluan,
+      dan melakukan pendaftaran sesuai kategori rekrutmen yang dibuka.
+    </p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h3>Masuk ke Akun</h3>
+      <p>Gunakan akun yang telah didaftarkan untuk mengakses halaman pelamar.</p>
+
+      <div class="field">
+        <label for="login-id">Email atau nama pengguna</label>
+        <input id="login-id" type="text" placeholder="Masukkan email atau nama pengguna">
+      </div>
+
+      <div class="field">
+        <label for="login-password">Kata sandi</label>
+        <input id="login-password" type="password" placeholder="Masukkan kata sandi">
+      </div>
+
+      <button type="button" onclick="demoMessage()">Masuk</button>
+    </div>
+
+    <div class="card">
+      <h3>Belum Memiliki Akun?</h3>
+      <p>Buat akun terlebih dahulu sebelum mengisi formulir pendaftaran.</p>
+      <p>
+        Pendaftaran akun akan menggunakan identitas dan informasi
+        kontak pelamar. Setiap pelamar nantinya memiliki satu profil
+        utama yang dapat digunakan untuk pendaftaran berikutnya.
+      </p>
+      <div class="actions">
+        <a class="btn btn-outline" href="daftar.html">Buat Akun</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="info">
+    <strong>Informasi prototipe:</strong>
+    Portal ini masih dalam tahap pembangunan. Fungsi login dan
+    pendaftaran akun belum terhubung dengan backend maupun database.
+    Jangan masukkan NIK, kata sandi asli, atau data pribadi.
+  </div>
+</main>
+
+<footer>
+  <strong>SIPPA — Sistem Pendaftaran Pengawas Pemilu Adhoc</strong>
+  <p>Prototipe Inovasi Digital | 2026</p>
+</footer>
+
+<script>
+function demoMessage(){
+  alert("Fitur login masih dalam tahap pengembangan. Belum ada data yang dikirim atau disimpan.");
+}
+</script>
+
+</body>
+</html>
