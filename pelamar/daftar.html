@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendaftaran Akun | SIPPA</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7f5;color:#263b33;line-height:1.6}
+header{background:#123b32;color:white;padding:17px 7%;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:43px;height:43px;border:2px solid #d8b66a;border-radius:11px;display:grid;place-items:center;color:#e5c77f;font-size:23px;font-weight:bold}
+.brand h1{font-size:21px;letter-spacing:2px}
+.brand p{font-size:11px;color:#d3e2d9}
+header a{color:#e5eee8;text-decoration:none;font-size:13px}
+main{max-width:650px;margin:40px auto;padding:0 18px}
+.breadcrumb{font-size:12px;color:#718078;margin-bottom:20px}
+.breadcrumb a{color:#28634e;text-decoration:none}
+.card{background:white;border:1px solid #e1e9e4;border-radius:16px;padding:30px;box-shadow:0 8px 25px rgba(20,50,35,.05)}
+.tag{display:inline-block;background:#edf5ef;color:#28634e;padding:5px 12px;border-radius:20px;font-size:10px;margin-bottom:12px}
+h2{color:#174638;font-size:25px;margin-bottom:7px}
+.desc{color:#748078;font-size:13px;margin-bottom:24px}
+.field{margin-bottom:16px}
+label{display:block;font-size:12px;font-weight:bold;margin-bottom:6px;color:#42564b}
+input{width:100%;padding:12px;border:1px solid #d8e1da;border-radius:8px;font-size:13px;outline:none}
+input:focus{border-color:#28634e}
+.hint{font-size:11px;color:#859188;margin-top:5px}
+button{width:100%;padding:13px;border:0;border-radius:8px;background:#174638;color:white;font-weight:bold;font-size:14px;cursor:pointer;margin-top:8px}
+button:hover{background:#24634f}
+.notice{margin-top:19px;background:#fff8e9;border:1px solid #eddfbd;border-radius:10px;padding:14px;color:#765e2d;font-size:11px;line-height:1.8}
+.login{text-align:center;font-size:12px;color:#718078;margin-top:20px}
+.login a{color:#28634e;font-weight:bold;text-decoration:none}
+footer{text-align:center;background:#0d3028;color:#cbdcd1;padding:23px;font-size:12px;margin-top:40px}
+@media(max-width:500px){.card{padding:22px}header{padding:14px 5%}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <h1>SIPPA</h1>
+      <p>Pendaftaran Akun Pelamar</p>
+    </div>
+  </div>
+  <a href="index.html">← Kembali</a>
+</header>
+
+<main>
+  <div class="breadcrumb">
+    <a href="../index.html">Beranda</a> /
+    <a href="index.html">Portal Pelamar</a> /
+    Pendaftaran Akun
+  </div>
+
+  <div class="card">
+    <span class="tag">AKUN PELAMAR</span>
+    <h2>Buat Akun SIPPA</h2>
+    <p class="desc">
+      Buat akun untuk memulai proses pendaftaran sebagai calon
+      Pengawas Pemilu Adhoc.
+    </p>
+
+    <form id="registerForm">
+      <div class="field">
+        <label for="nama">Nama lengkap</label>
+        <input id="nama" type="text" placeholder="Masukkan nama lengkap" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Alamat email</label>
+        <input id="email" type="email" placeholder="contoh@email.com" required>
+      </div>
+
+      <div class="field">
+        <label for="username">Nama pengguna</label>
+        <input id="username" type="text" placeholder="Buat nama pengguna" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Kata sandi</label>
+        <input id="password" type="password" minlength="8" placeholder="Minimal 8 karakter" required>
+      </div>
+
+      <div class="field">
+        <label for="confirm">Konfirmasi kata sandi</label>
+        <input id="confirm" type="password" minlength="8" placeholder="Ulangi kata sandi" required>
+      </div>
+
+      <button type="submit">Daftar Akun</button>
+    </form>
+
+    <div class="notice">
+      <strong>Catatan prototipe:</strong>
+      Formulir ini hanya untuk demonstrasi tampilan.
+      Belum terhubung ke database dan tidak menyimpan data.
+      Jangan masukkan identitas, email, atau kata sandi asli.
+    </div>
+
+    <div class="login">
+      Sudah memiliki akun?
+      <a href="index.html">Kembali ke halaman masuk</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <strong>SIPPA</strong><br>
+  Sistem Pendaftaran Pengawas Pemilu Adhoc
+</footer>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const password=document.getElementById("password").value;
+  const confirm=document.getElementById("confirm").value;
+
+  if(password!==confirm){
+    alert("Konfirmasi kata sandi tidak sama.");
+    return;
+  }
+
+  alert("Ini masih prototipe. Pendaftaran akun belum diaktifkan dan data tidak disimpan.");
+});
+</script>
+
+</body>
+</html>
