@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tim Verifikasi Kabupaten | SIPPA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#263247}
+.layout{display:flex;min-height:100vh}
+aside{width:250px;flex-shrink:0;background:#142d4e;color:white;padding:25px 16px}
+.brand{padding:0 12px 25px;border-bottom:1px solid #ffffff25}
+.brand h2{margin:0 0 5px;font-size:25px;letter-spacing:1px}
+.brand p{margin:0;color:#c5d3e5;font-size:12px;line-height:1.5}
+.menu-title{margin:25px 12px 10px;color:#91a8c5;font-size:11px;text-transform:uppercase;letter-spacing:1px}
+nav a{display:block;color:#dce6f2;text-decoration:none;padding:12px;border-radius:8px;margin:4px 0;font-size:14px}
+nav a:hover,nav a.active{background:#25476e;color:white}
+main{flex:1;min-width:0}
+header{background:white;padding:20px 30px;border-bottom:1px solid #e5eaf1;display:flex;justify-content:space-between;align-items:center;gap:15px}
+header strong{font-size:15px}
+.role{color:#315b87;background:#eaf2fb;padding:8px 12px;border-radius:20px;font-size:12px}
+.content{padding:30px;max-width:1300px;margin:auto}
+.heading{margin-bottom:22px}
+.heading h1{margin:0 0 8px;font-size:25px;color:#183657}
+.heading p{margin:0;color:#718096;font-size:14px;line-height:1.6}
+.notice{background:#edf5ff;border:1px solid #cfe2fa;border-left:4px solid #3979b9;padding:16px 18px;border-radius:9px;margin-bottom:22px;font-size:13px;color:#294d72;line-height:1.6}
+.notice strong{display:block;margin-bottom:5px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.card,.panel{background:white;border:1px solid #e7ebf1;border-radius:12px;padding:20px;box-shadow:0 3px 12px #1b355008}
+.card span{font-size:12px;color:#78869a}
+.card h2{font-size:26px;color:#183657;margin:10px 0 4px}
+.card small{font-size:11px;color:#8793a4}
+.panel{margin-bottom:20px}
+.panel h2{font-size:17px;color:#203d5d;margin:0 0 8px}
+.panel>p{font-size:13px;color:#7a8798;line-height:1.6;margin:0 0 18px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+button{border:0;border-radius:7px;padding:11px 15px;font-size:13px;cursor:pointer}
+.primary{background:#1d4d7a;color:white}
+.secondary{background:#edf2f7;color:#42566e}
+.danger{background:#fff0ef;color:#b34c46}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+input,select{padding:11px 12px;border:1px solid #dce3ec;border-radius:7px;background:white;color:#34445a;font-size:13px;min-width:175px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:750px}
+th,td{padding:13px 12px;text-align:left;border-bottom:1px solid #edf0f4;font-size:13px}
+th{background:#f7f9fc;color:#617087;font-weight:600}
+td{color:#526176}
+.empty{text-align:center;padding:35px 15px;color:#8491a2}
+.empty strong{display:block;color:#53647a;margin-bottom:7px}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;background:#f0f2f5;color:#68778a}
+.tag.green{background:#e7f6ed;color:#287448}
+.tag.red{background:#fff0ef;color:#b34c46}
+.tag.blue{background:#eaf2fb;color:#315b87}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.field label{display:block;font-size:12px;color:#617087;margin-bottom:7px}
+.field input,.field select{width:100%}
+.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.help{font-size:11px;color:#8491a2;line-height:1.5;margin-top:6px}
+.assignment-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.assignment{border:1px solid #e6ebf1;border-radius:9px;padding:15px}
+.assignment strong{display:block;font-size:13px;color:#314c6b;margin-bottom:6px}
+.assignment p{font-size:12px;color:#718096;line-height:1.5;margin:0}
+.footer-note{font-size:12px;color:#8491a2;line-height:1.6;margin-top:15px}
+.hidden{display:none}
+@media(max-width:950px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:850px){.layout{display:block}aside{width:100%}nav{display:grid;grid-template-columns:repeat(2,1fr)}.content{padding:20px 15px}header{padding:16px}}
+@media(max-width:560px){.cards,.form-grid,.assignment-list{grid-template-columns:1fr}header{align-items:flex-start;flex-direction:column}input,select{width:100%}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">
+    <h2>SIPPA</h2>
+    <p>Sistem Pendaftaran Pengawas Pemilu Adhoc</p>
+  </div>
+  <div class="menu-title">Menu Admin Kabupaten</div>
+  <nav>
+    <a href="index.html">Dashboard</a>
+    <a href="pelamar.html">Data Pelamar</a>
+    <a href="pendaftaran.html">Data Pendaftaran</a>
+    <a href="periode.html">Periode Rekrutmen</a>
+    <a href="wilayah.html">Wilayah dan TPS</a>
+    <a href="verifikasi.html">Verifikasi Administrasi</a>
+    <a class="active" href="tim-verifikasi.html">Tim Verifikasi</a>
+    <a href="pemulihan-akun.html">Pemulihan Akun</a>
+    <a href="admin-kecamatan.html">Admin Kecamatan</a>
+    <a href="laporan.html">Laporan</a>
+    <a href="pengaturan.html">Pengaturan</a>
+  </nav>
+</aside>
+
+<main>
+<header>
+  <strong>Portal Admin Kabupaten</strong>
+  <span class="role">ADMIN KABUPATEN</span>
+</header>
+
+<div class="content">
+  <div class="heading">
+    <h1>Tim Verifikasi Kabupaten</h1>
+    <p>Pengelolaan anggota, penugasan pemeriksaan, dan pemantauan pekerjaan Tim Verifikasi Panwaslu Kecamatan.</p>
+  </div>
+
+  <div class="notice">
+    <strong>Batas kewenangan Tim Verifikasi Kabupaten</strong>
+    Tim hanya melakukan pemeriksaan awal terhadap pelamar Panwaslu Kecamatan yang ditugaskan.
+    Anggota dapat menyimpan hasil pemeriksaan sementara, tetapi tidak berwenang menetapkan hasil administrasi akhir MS/TMS,
+    mengubah pekerjaan anggota lain, atau mengelola akun anggota tim lainnya.
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <span>Jumlah Anggota Tim</span>
+      <h2 id="totalMembers">0</h2>
+      <small>Seluruh anggota terdaftar</small>
+    </div>
+    <div class="card">
+      <span>Anggota Aktif</span>
+      <h2 id="activeMembers">0</h2>
+      <small>Anggota yang dapat menerima tugas</small>
+    </div>
+    <div class="card">
+      <span>Penugasan Pelamar</span>
+      <h2 id="totalAssignments">0</h2>
+      <small>Penugasan yang tercatat</small>
+    </div>
+    <div class="card">
+      <span>Pemeriksaan Selesai</span>
+      <h2 id="completedAssignments">0</h2>
+      <small>Progres pemeriksaan awal</small>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="section-head">
+      <div>
+        <h2>Daftar Anggota Tim</h2>
+        <p>Setiap anggota memiliki akun sendiri dan tanggung jawab pemeriksaan masing-masing.</p>
+      </div>
+      <button class="primary" onclick="showMemberForm()">+ Tambah Anggota</button>
+    </div>
+
+    <div id="memberForm" class="hidden">
+      <div class="form-grid">
+        <div class="field">
+          <label>Nama Anggota</label>
+          <input id="memberName" placeholder="Masukkan nama anggota">
+        </div>
+        <div class="field">
+          <label>Username</label>
+          <input id="memberUsername" placeholder="Buat username akun">
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input id="memberEmail" type="email" placeholder="Alamat email anggota">
+        </div>
+        <div class="field">
+          <label>Status Akun</label>
+          <select id="memberStatus">
+            <option value="Aktif">Aktif</option>
+            <option value="Nonaktif">Nonaktif</option>
+          </select>
+        </div>
+      </div>
+      <div class="help">Pembuatan akun dan penyimpanan data pada tampilan ini masih simulasi. Pengaturan kredensial sebenarnya memerlukan integrasi sistem.</div>
+      <div class="form-actions">
+        <button class="primary" onclick="addMember()">Simpan Anggota</button>
+        <button class="secondary" onclick="hideMemberForm()">Batal</button>
+      </div>
+    </div>
+
+    <div class="filters">
+      <input type="search" id="memberSearch" placeholder="Cari nama atau username...">
+      <select id="memberFilter">
+        <option value="">Semua status</option>
+        <option value="Aktif">Aktif</option>
+        <option value="Nonaktif">Nonaktif</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Nama Anggota</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Status Akun</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="memberBody">
+          <tr><td colspan="6" class="empty"><strong>Belum ada anggota tim</strong>Tambahkan anggota Tim Verifikasi Kabupaten untuk memulai pengelolaan penugasan.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Penugasan Pemeriksaan</h2>
+    <p>Admin Kabupaten membagikan pelamar Panwascam kepada anggota tim. Satu pelamar dapat ditugaskan kepada anggota yang bertanggung jawab atas pemeriksaan tersebut.</p>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Anggota Tim</label>
+        <select id="assignMember">
+          <option value="">Pilih anggota aktif</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Identitas Pelamar</label>
+        <input id="applicantName" placeholder="Nama atau nomor pendaftaran pelamar">
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="primary" onclick="addAssignment()">Buat Penugasan</button>
+    </div>
+
+    <div class="filters" style="margin-top:20px">
+      <input id="assignmentSearch" type="search" placeholder="Cari nama pelamar atau anggota...">
+      <select id="assignmentFilter">
+        <option value="">Semua progres</option>
+        <option value="Belum dimulai">Belum dimulai</option>
+        <option value="Dalam pemeriksaan">Dalam pemeriksaan</option>
+        <option value="Selesai diperiksa">Selesai diperiksa</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Nama Pelamar</th>
+            <th>Anggota Pemeriksa</th>
+            <th>Kategori</th>
+            <th>Progres</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="assignmentBody">
+          <tr><td colspan="6" class="empty"><strong>Belum ada penugasan</strong>Penugasan pemeriksaan akan ditampilkan di sini.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Pemantauan Tanggung Jawab</h2>
+    <p>Admin Kabupaten dapat memantau keseluruhan pekerjaan tim dan mengambil tindakan pengelolaan jika diperlukan.</p>
+    <div class="assignment-list">
+      <div class="assignment">
+        <strong>Pengalihan Penugasan</strong>
+        <p>Admin dapat mengalihkan pelamar kepada anggota aktif lain apabila diperlukan. Riwayat penugasan sebelumnya harus tetap tercatat.</p>
+      </div>
+      <div class="assignment">
+        <strong>Aktivasi dan Nonaktivasi Anggota</strong>
+        <p>Admin dapat menonaktifkan anggota dan mengatur kembali tugas yang belum selesai.</p>
+      </div>
+      <div class="assignment">
+        <strong>Pemeriksaan Hasil Tim</strong>
+        <p>Hasil pemeriksaan anggota menjadi bahan peninjauan Admin Kabupaten sebelum penetapan administrasi akhir.</p>
+      </div>
+      <div class="assignment">
+        <strong>Akuntabilitas dan Riwayat</strong>
+        <p>Setiap perubahan anggota, penugasan, dan hasil pemeriksaan harus memiliki catatan pelaku, waktu, dan perubahan.</p>
+      </div>
+    </div>
+    <div class="footer-note">
+      Seluruh data pada prototipe ini hanya tersimpan sementara di halaman selama sesi berjalan. Belum ada database, autentikasi, atau audit trail permanen.
+    </div>
+  </section>
+</div>
+</main>
+</div>
+
+<script>
+let members = [];
+let assignments = [];
+
+function showMemberForm(){
+  document.getElementById("memberForm").classList.remove("hidden");
+}
+function hideMemberForm(){
+  document.getElementById("memberForm").classList.add("hidden");
+}
+function addMember(){
+  const name = document.getElementById("memberName").value.trim();
+  const username = document.getElementById("memberUsername").value.trim();
+  const email = document.getElementById("memberEmail").value.trim();
+  const status = document.getElementById("memberStatus").value;
+
+  if(!name || !username || !email){
+    alert("Lengkapi nama, username, dan email anggota.");
+    return;
+  }
+  if(members.some(m => m.username.toLowerCase() === username.toLowerCase())){
+    alert("Username sudah digunakan dalam simulasi ini.");
+    return;
+  }
+
+  members.push({id:Date.now(),name,username,email,status});
+  document.getElementById("memberName").value="";
+  document.getElementById("memberUsername").value="";
+  document.getElementById("memberEmail").value="";
+  hideMemberForm();
+  render();
+}
+function toggleMember(id){
+  const member = members.find(m=>m.id===id);
+  if(!member)return;
+  member.status = member.status==="Aktif" ? "Nonaktif" : "Aktif";
+  render();
+}
+function addAssignment(){
+  const memberId = Number(document.getElementById("assignMember").value);
+  const applicant = document.getElementById("applicantName").value.trim();
+  const member = members.find(m=>m.id===memberId && m.status==="Aktif");
+
+  if(!member){
+    alert("Pilih anggota tim yang berstatus aktif.");
+    return;
+  }
+  if(!applicant){
+    alert("Masukkan nama atau nomor pendaftaran pelamar.");
+    return;
+  }
+
+  assignments.push({
+    id:Date.now(),
+    applicant,
+    memberId,
+    memberName:member.name,
+    category:"Panwaslu Kecamatan",
+    progress:"Belum dimulai"
+  });
+  document.getElementById("applicantName").value="";
+  render();
+}
+function changeProgress(id){
+  const item = assignments.find(a=>a.id===id);
+  if(!item)return;
+  const options = ["Belum dimulai","Dalam pemeriksaan","Selesai diperiksa"];
+  const next = options[(options.indexOf(item.progress)+1)%options.length];
+  item.progress=next;
+  render();
+}
+function reassign(id){
+  const item = assignments.find(a=>a.id===id);
+  if(!item)return;
+  const active = members.filter(m=>m.status==="Aktif" && m.id!==item.memberId);
+  if(!active.length){
+    alert("Belum ada anggota aktif lain untuk menerima pengalihan.");
+    return;
+  }
+  const choice = prompt("Masukkan nomor anggota tujuan:\n"+active.map((m,i)=>(i+1)+". "+m.name).join("\n"));
+  const index = Number(choice)-1;
+  if(!Number.isInteger(index) || index<0 || index>=active.length)return;
+  item.memberId=active[index].id;
+  item.memberName=active[index].name;
+  render();
+}
+function render(){
+  const memberBody=document.getElementById("memberBody");
+  const memberSearch=document.getElementById("memberSearch").value.toLowerCase();
+  const memberFilter=document.getElementById("memberFilter").value;
+  const filteredMembers=members.filter(m=>
+    (m.name.toLowerCase().includes(memberSearch)||m.username.toLowerCase().includes(memberSearch)) &&
+    (!memberFilter||m.status===memberFilter)
+  );
+
+  memberBody.innerHTML=filteredMembers.length ? filteredMembers.map((m,i)=>`
+    <tr>
+      <td>${i+1}</td>
+      <td>${escapeHTML(m.name)}</td>
+      <td>${escapeHTML(m.username)}</td>
+      <td>${escapeHTML(m.email)}</td>
+      <td><span class="tag ${m.status==="Aktif"?"green":"red"}">${m.status}</span></td>
+      <td><button class="secondary" onclick="toggleMember(${m.id})">${m.status==="Aktif"?"Nonaktifkan":"Aktifkan"}</button></td>
+    </tr>`).join("") :
+    `<tr><td colspan="6" class="empty"><strong>Tidak ada anggota ditemukan</strong>Periksa kembali pencarian atau filter.</td></tr>`;
+
+  const assignSelect=document.getElementById("assignMember");
+  const selected=assignSelect.value;
+  assignSelect.innerHTML='<option value="">Pilih anggota aktif</option>'+
+    members.filter(m=>m.status==="Aktif").map(m=>`<option value="${m.id}">${escapeHTML(m.name)}</option>`).join("");
+  if(members.some(m=>String(m.id)===selected && m.status==="Aktif"))assignSelect.value=selected;
+
+  const assignmentSearch=document.getElementById("assignmentSearch").value.toLowerCase();
+  const assignmentFilter=document.getElementById("assignmentFilter").value;
+  const filteredAssignments=assignments.filter(a=>
+    (a.applicant.toLowerCase().includes(assignmentSearch)||a.memberName.toLowerCase().includes(assignmentSearch)) &&
+    (!assignmentFilter||a.progress===assignmentFilter)
+  );
+  const assignmentBody=document.getElementById("assignmentBody");
+  assignmentBody.innerHTML=filteredAssignments.length ? filteredAssignments.map((a,i)=>`
+    <tr>
+      <td>${i+1}</td>
+      <td>${escapeHTML(a.applicant)}</td>
+      <td>${escapeHTML(a.memberName)}</td>
+      <td>${a.category}</td>
+      <td><span class="tag ${a.progress==="Selesai diperiksa"?"green":a.progress==="Dalam pemeriksaan"?"blue":""}">${a.progress}</span></td>
+      <td>
+        <button class="secondary" onclick="changeProgress(${a.id})">Ubah progres</button>
+        <button class="secondary" onclick="reassign(${a.id})">Alihkan</button>
+      </td>
+    </tr>`).join("") :
+    `<tr><td colspan="6" class="empty"><strong>Belum ada penugasan</strong>Belum ada data yang sesuai dengan filter.</td></tr>`;
+
+  document.getElementById("totalMembers").textContent=members.length;
+  document.getElementById("activeMembers").textContent=members.filter(m=>m.status==="Aktif").length;
+  document.getElementById("totalAssignments").textContent=assignments.length;
+  document.getElementById("completedAssignments").textContent=assignments.filter(a=>a.progress==="Selesai diperiksa").length;
+}
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g, c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+document.getElementById("memberSearch").addEventListener("input",render);
+document.getElementById("memberFilter").addEventListener("change",render);
+document.getElementById("assignmentSearch").addEventListener("input",render);
+document.getElementById("assignmentFilter").addEventListener("change",render);
+render();
+</script>
+</body>
+</html>
