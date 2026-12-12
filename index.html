@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b32">
+  <title>SIPPA - Sistem Pendaftaran Pengawas Pemilu Adhoc</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7f5;
+      color: #24352f;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #123b32;
+      color: white;
+      padding: 22px 7%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border: 1px solid #b8d6c7;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 23px;
+      font-weight: bold;
+      color: #d9eee2;
+    }
+
+    header h1 {
+      font-size: 24px;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      font-size: 12px;
+      color: #d0e1d8;
+      margin-top: 4px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 65px 24px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #123b32, #24634f);
+      color: white;
+      border-radius: 20px;
+      padding: 55px 40px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(18,59,50,.12);
+    }
+
+    .tag {
+      display: inline-block;
+      border: 1px solid #a8d0b8;
+      color: #d9eee2;
+      padding: 7px 15px;
+      border-radius: 30px;
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero h2 {
+      font-size: clamp(30px, 5vw, 44px);
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: auto;
+      line-height: 1.8;
+      color: #e0eee7;
+      font-size: 15px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin: 48px 0 24px;
+      font-size: 23px;
+      color: #174638;
+    }
+
+    .modules {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .module {
+      background: white;
+      border: 1px solid #e1e9e4;
+      border-radius: 14px;
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    .module .symbol {
+      font-size: 30px;
+      margin-bottom: 14px;
+    }
+
+    .module h3 {
+      font-size: 15px;
+      margin-bottom: 9px;
+      color: #174638;
+    }
+
+    .module p {
+      font-size: 12px;
+      line-height: 1.6;
+      color: #718078;
+    }
+
+    .notice {
+      margin-top: 30px;
+      padding: 18px;
+      background: #fff8e8;
+      border: 1px solid #f0dfb8;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #765c25;
+      text-align: center;
+    }
+
+    footer {
+      margin-top: 55px;
+      background: #123b32;
+      color: #d0e1d8;
+      padding: 24px;
+      text-align: center;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 750px) {
+      .modules {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        padding: 40px 22px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .modules {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">S</div>
+    <div>
+      <h1>SIPPA</h1>
+      <p>Sistem Pendaftaran Pengawas Pemilu Adhoc</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="tag">PROTOTIPE INOVASI DIGITAL</span>
+      <h2>Selamat Datang di SIPPA</h2>
+      <p>
+        Platform pendukung administrasi pendaftaran,
+        pemeriksaan berkas, pengelolaan data pelamar,
+        dan pelaporan rekrutmen Pengawas Pemilu Adhoc.
+      </p>
+    </section>
+
+    <h2 class="section-title">Layanan Sistem</h2>
+
+    <section class="modules">
+      <div class="module">
+        <div class="symbol">👤</div>
+        <h3>Portal Pelamar</h3>
+        <p>Pendaftaran akun, profil, pengalaman, dan formulir pendaftaran.</p>
+      </div>
+
+      <div class="module">
+        <div class="symbol">🏢</div>
+        <h3>Admin Kabupaten</h3>
+        <p>Pengelolaan periode, pendaftaran, verifikasi, dan laporan.</p>
+      </div>
+
+      <div class="module">
+        <div class="symbol">📋</div>
+        <h3>Admin Kecamatan</h3>
+        <p>Pengelolaan pemeriksaan dan administrasi tingkat kecamatan.</p>
+      </div>
+
+      <div class="module">
+        <div class="symbol">📊</div>
+        <h3>Portal Pimpinan</h3>
+        <p>Monitoring kebutuhan personel dan rekapitulasi laporan.</p>
+      </div>
+    </section>
+
+    <div class="notice">
+      <strong>Informasi:</strong>
+      Halaman ini merupakan prototipe inovasi SIPPA.
+      Belum digunakan untuk pendaftaran resmi dan tidak
+      menerima data pelamar sebenarnya.
+    </div>
+  </main>
+
+  <footer>
+    <strong>SIPPA</strong><br>
+    Sistem Pendaftaran Pengawas Pemilu Adhoc<br>
+    Prototipe Pengembangan — 2026
+  </footer>
+
+</body>
+</html>
