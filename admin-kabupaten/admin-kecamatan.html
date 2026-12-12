@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Kecamatan | SIPPA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#263247}
+.layout{display:flex;min-height:100vh}
+aside{width:250px;flex-shrink:0;background:#142d4e;color:white;padding:25px 16px}
+.brand{padding:0 12px 25px;border-bottom:1px solid #ffffff25}
+.brand h2{margin:0 0 5px;font-size:25px;letter-spacing:1px}
+.brand p{margin:0;color:#c5d3e5;font-size:12px;line-height:1.5}
+.menu-title{margin:25px 12px 10px;color:#91a8c5;font-size:11px;text-transform:uppercase;letter-spacing:1px}
+nav a{display:block;color:#dce6f2;text-decoration:none;padding:12px;border-radius:8px;margin:4px 0;font-size:14px}
+nav a:hover,nav a.active{background:#25476e;color:white}
+main{flex:1;min-width:0}
+header{background:white;padding:20px 30px;border-bottom:1px solid #e5eaf1;display:flex;justify-content:space-between;align-items:center;gap:15px}
+header strong{font-size:15px}
+.role{color:#315b87;background:#eaf2fb;padding:8px 12px;border-radius:20px;font-size:12px}
+.content{padding:30px;max-width:1300px;margin:auto}
+.heading{margin-bottom:22px}
+.heading h1{margin:0 0 8px;font-size:25px;color:#183657}
+.heading p{margin:0;color:#718096;font-size:14px;line-height:1.6}
+.notice{background:#edf5ff;border:1px solid #cfe2fa;border-left:4px solid #3979b9;padding:16px 18px;border-radius:9px;margin-bottom:22px;font-size:13px;color:#294d72;line-height:1.6}
+.notice strong{display:block;margin-bottom:5px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.card,.panel{background:white;border:1px solid #e7ebf1;border-radius:12px;padding:20px;box-shadow:0 3px 12px #1b355008}
+.card span{font-size:12px;color:#78869a}
+.card h2{font-size:26px;color:#183657;margin:10px 0 4px}
+.card small{font-size:11px;color:#8793a4}
+.panel{margin-bottom:20px}
+.panel h2{font-size:17px;color:#203d5d;margin:0 0 8px}
+.panel>p{font-size:13px;color:#7a8798;line-height:1.6;margin:0 0 18px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+button{border:0;border-radius:7px;padding:11px 15px;font-size:13px;cursor:pointer}
+.primary{background:#1d4d7a;color:white}
+.secondary{background:#edf2f7;color:#42566e}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+input,select{padding:11px 12px;border:1px solid #dce3ec;border-radius:7px;background:white;color:#34445a;font-size:13px;min-width:175px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.field label{display:block;font-size:12px;color:#617087;margin-bottom:7px}
+.field input,.field select{width:100%}
+.field.full{grid-column:1/-1}
+.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.help{font-size:11px;color:#8491a2;line-height:1.5;margin-top:6px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:750px}
+th,td{padding:13px 12px;text-align:left;border-bottom:1px solid #edf0f4;font-size:13px}
+th{background:#f7f9fc;color:#617087;font-weight:600}
+td{color:#526176}
+.empty{text-align:center;padding:35px 15px;color:#8491a2}
+.empty strong{display:block;color:#53647a;margin-bottom:7px}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;background:#f0f2f5;color:#68778a}
+.tag.green{background:#e7f6ed;color:#287448}
+.tag.red{background:#fff0ef;color:#b34c46}
+.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.info-box{padding:15px;background:#f8fafc;border:1px solid #e9eef4;border-radius:9px}
+.info-box strong{display:block;color:#314c6b;font-size:13px;margin-bottom:6px}
+.info-box span{font-size:12px;color:#718096;line-height:1.5}
+.hidden{display:none}
+.footer-note{font-size:12px;color:#8491a2;line-height:1.6;margin-top:15px}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+@media(max-width:850px){.layout{display:block}aside{width:100%}nav{display:grid;grid-template-columns:repeat(2,1fr)}.content{padding:20px 15px}header{padding:16px}}
+@media(max-width:560px){.form-grid,.info-grid{grid-template-columns:1fr}.field.full{grid-column:auto}header{align-items:flex-start;flex-direction:column}.filters input,.filters select{width:100%}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">
+    <h2>SIPPA</h2>
+    <p>Sistem Pendaftaran Pengawas Pemilu Adhoc</p>
+  </div>
+  <div class="menu-title">Menu Admin Kabupaten</div>
+  <nav>
+    <a href="index.html">Dashboard</a>
+    <a href="pelamar.html">Data Pelamar</a>
+    <a href="pendaftaran.html">Data Pendaftaran</a>
+    <a href="periode.html">Periode Rekrutmen</a>
+    <a href="wilayah.html">Wilayah dan TPS</a>
+    <a href="verifikasi.html">Verifikasi Administrasi</a>
+    <a href="tim-verifikasi.html">Tim Verifikasi</a>
+    <a href="pemulihan-akun.html">Pemulihan Akun</a>
+    <a class="active" href="admin-kecamatan.html">Admin Kecamatan</a>
+    <a href="laporan.html">Laporan</a>
+    <a href="pengaturan.html">Pengaturan</a>
+  </nav>
+</aside>
+
+<main>
+<header>
+  <strong>Portal Admin Kabupaten</strong>
+  <span class="role">ADMIN KABUPATEN</span>
+</header>
+
+<div class="content">
+  <div class="heading">
+    <h1>Pengelolaan Admin Kecamatan</h1>
+    <p>Pengelolaan akun, penempatan wilayah, dan status akses Admin Kecamatan.</p>
+  </div>
+
+  <div class="notice">
+    <strong>Kewenangan Admin Kabupaten</strong>
+    Admin Kabupaten membuat akun Admin Kecamatan, menentukan satu kecamatan untuk setiap akun,
+    serta mengaktifkan atau menonaktifkan aksesnya. Satu kecamatan dapat memiliki lebih dari satu akun Admin Kecamatan.
+    Admin Kecamatan tidak dapat mengakses data kecamatan lain.
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <span>Total Akun Admin Kecamatan</span>
+      <h2 id="totalAccounts">0</h2>
+      <small>Seluruh akun yang tercatat</small>
+    </div>
+    <div class="card">
+      <span>Akun Aktif</span>
+      <h2 id="activeAccounts">0</h2>
+      <small>Akun dengan akses aktif</small>
+    </div>
+    <div class="card">
+      <span>Kecamatan Terwakili</span>
+      <h2 id="representedDistricts">0</h2>
+      <small>Kecamatan yang memiliki akun</small>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="section-head">
+      <div>
+        <h2>Daftar Akun Admin Kecamatan</h2>
+        <p>Setiap akun memiliki wilayah tugas yang ditetapkan oleh Admin Kabupaten.</p>
+      </div>
+      <button class="primary" onclick="showForm()">+ Tambah Admin Kecamatan</button>
+    </div>
+
+    <div id="accountForm" class="hidden">
+      <div class="form-grid">
+        <div class="field">
+          <label>Nama Admin Kecamatan</label>
+          <input id="adminName" placeholder="Masukkan nama lengkap">
+        </div>
+        <div class="field">
+          <label>Username</label>
+          <input id="username" placeholder="Buat username akun">
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input id="email" type="email" placeholder="Alamat email">
+        </div>
+        <div class="field">
+          <label>Kecamatan Penugasan</label>
+          <select id="district">
+            <option value="">Pilih kecamatan</option>
+            <option>Malaka Barat</option>
+            <option>Malaka Tengah</option>
+            <option>Malaka Timur</option>
+            <option>Wewiku</option>
+            <option>Rinhat</option>
+            <option>Io Kufeu</option>
+            <option>Botin Leobele</option>
+            <option>Laenmanen</option>
+            <option>Sasitamean</option>
+            <option>Weliman</option>
+            <option>Raihat</option>
+            <option>Kobalima</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Status Akun</label>
+          <select id="accountStatus">
+            <option value="Aktif">Aktif</option>
+            <option value="Nonaktif">Nonaktif</option>
+          </select>
+        </div>
+      </div>
+      <div class="help">
+        Akun nyata dan kata sandi awal nantinya dibuat melalui sistem autentikasi.
+        Jangan menggunakan kata sandi bersama atau mencatat kata sandi dalam halaman ini.
+      </div>
+      <div class="form-actions">
+        <button class="primary" onclick="addAccount()">Simpan Akun</button>
+        <button class="secondary" onclick="hideForm()">Batal</button>
+      </div>
+    </div>
+
+    <div class="filters">
+      <input type="search" id="search" placeholder="Cari nama atau username...">
+      <select id="districtFilter">
+        <option value="">Semua kecamatan</option>
+        <option>Malaka Barat</option>
+        <option>Malaka Tengah</option>
+        <option>Malaka Timur</option>
+        <option>Wewiku</option>
+        <option>Rinhat</option>
+        <option>Io Kufeu</option>
+        <option>Botin Leobele</option>
+        <option>Laenmanen</option>
+        <option>Sasitamean</option>
+        <option>Weliman</option>
+        <option>Raihat</option>
+        <option>Kobalima</option>
+      </select>
+      <select id="statusFilter">
+        <option value="">Semua status</option>
+        <option>Aktif</option>
+        <option>Nonaktif</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Nama Admin</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Kecamatan</th>
+            <th>Status Akun</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="accountBody">
+          <tr>
+            <td colspan="7" class="empty">
+              <strong>Belum ada akun Admin Kecamatan</strong>
+              Tambahkan akun Admin Kecamatan untuk mengelola wilayah tugasnya.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer-note">
+      Tampilan ini masih prototipe. Penambahan akun dan perubahan status belum terhubung ke sistem autentikasi atau database.
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Pembagian Kewenangan Admin Kecamatan</h2>
+    <p>Setelah akun dibuat, Admin Kecamatan bertanggung jawab atas pengelolaan kegiatan verifikasi di wilayah yang ditetapkan.</p>
+    <div class="info-grid">
+      <div class="info-box">
+        <strong>Pengelolaan Tim Verifikasi Kecamatan</strong>
+        <span>Membuat akun anggota tim, menetapkan penugasan, mengaktifkan atau menonaktifkan anggota, serta mengalihkan tugas.</span>
+      </div>
+      <div class="info-box">
+        <strong>Verifikasi PKD dan PTPS</strong>
+        <span>Meninjau hasil pemeriksaan awal Tim Verifikasi, memeriksa ulang dokumen fisik dan pengalaman, serta menetapkan hasil administrasi akhir.</span>
+      </div>
+      <div class="info-box">
+        <strong>Pemantauan Wilayah Sendiri</strong>
+        <span>Melihat pelamar, pendaftaran, progres pemeriksaan, dan laporan dalam kecamatan yang menjadi wilayah tugasnya.</span>
+      </div>
+      <div class="info-box">
+        <strong>Batas Kewenangan</strong>
+        <span>Tidak dapat mengakses kecamatan lain, mengubah identitas pelamar, mengatur periode rekrutmen, atau mengubah kebutuhan TPS.</span>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+</div>
+
+<script>
+let accounts=[];
+
+function showForm(){
+  document.getElementById("accountForm").classList.remove("hidden");
+}
+function hideForm(){
+  document.getElementById("accountForm").classList.add("hidden");
+}
+function clearForm(){
+  ["adminName","username","email","district"].forEach(id=>{
+    document.getElementById(id).value="";
+  });
+  document.getElementById("accountStatus").value="Aktif";
+}
+function addAccount(){
+  const name=document.getElementById("adminName").value.trim();
+  const username=document.getElementById("username").value.trim();
+  const email=document.getElementById("email").value.trim();
+  const district=document.getElementById("district").value;
+  const status=document.getElementById("accountStatus").value;
+
+  if(!name||!username||!email||!district){
+    alert("Lengkapi nama, username, email, dan kecamatan.");
+    return;
+  }
+  if(accounts.some(a=>a.username.toLowerCase()===username.toLowerCase())){
+    alert("Username sudah digunakan dalam simulasi ini.");
+    return;
+  }
+
+  accounts.push({
+    id:Date.now(),
+    name,username,email,district,status
+  });
+
+  clearForm();
+  hideForm();
+  render();
+}
+function toggleStatus(id){
+  const account=accounts.find(a=>a.id===id);
+  if(!account)return;
+  account.status=account.status==="Aktif"?"Nonaktif":"Aktif";
+  render();
+}
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+function render(){
+  const keyword=document.getElementById("search").value.toLowerCase();
+  const district=document.getElementById("districtFilter").value;
+  const status=document.getElementById("statusFilter").value;
+
+  const filtered=accounts.filter(a=>
+    (a.name.toLowerCase().includes(keyword)||a.username.toLowerCase().includes(keyword)) &&
+    (!district||a.district===district) &&
+    (!status||a.status===status)
+  );
+
+  const body=document.getElementById("accountBody");
+  body.innerHTML=filtered.length?filtered.map((a,i)=>`
+    <tr>
+      <td>${i+1}</td>
+      <td>${escapeHTML(a.name)}</td>
+      <td>${escapeHTML(a.username)}</td>
+      <td>${escapeHTML(a.email)}</td>
+      <td>${escapeHTML(a.district)}</td>
+      <td><span class="tag ${a.status==="Aktif"?"green":"red"}">${a.status}</span></td>
+      <td><button class="secondary" onclick="toggleStatus(${a.id})">${a.status==="Aktif"?"Nonaktifkan":"Aktifkan"}</button></td>
+    </tr>
+  `).join(""):`<tr><td colspan="7" class="empty"><strong>Tidak ada akun ditemukan</strong>Periksa kembali pencarian atau filter.</td></tr>`;
+
+  document.getElementById("totalAccounts").textContent=accounts.length;
+  document.getElementById("activeAccounts").textContent=accounts.filter(a=>a.status==="Aktif").length;
+  document.getElementById("representedDistricts").textContent=new Set(accounts.map(a=>a.district)).size;
+}
+
+["search","districtFilter","statusFilter"].forEach(id=>{
+  document.getElementById(id).addEventListener(id==="search"?"input":"change",render);
+});
+render();
+</script>
+</body>
+</html>
