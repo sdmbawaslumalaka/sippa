@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wilayah dan TPS | SIPPA</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6fa;
+      color: #263247;
+    }
+    .layout { display: flex; min-height: 100vh; }
+    aside {
+      width: 250px;
+      background: #142d4e;
+      color: white;
+      padding: 25px 16px;
+      flex-shrink: 0;
+    }
+    .brand { padding: 0 12px 25px; border-bottom: 1px solid #ffffff25; }
+    .brand h2 { margin: 0 0 5px; font-size: 25px; letter-spacing: 1px; }
+    .brand p { margin: 0; color: #c5d3e5; font-size: 12px; line-height: 1.5; }
+    .menu-title {
+      margin: 25px 12px 10px;
+      color: #91a8c5;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    nav a {
+      display: block;
+      color: #dce6f2;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 4px 0;
+      font-size: 14px;
+    }
+    nav a:hover, nav a.active { background: #25476e; color: white; }
+    main { flex: 1; min-width: 0; }
+    header {
+      background: white;
+      padding: 20px 30px;
+      border-bottom: 1px solid #e5eaf1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+    header strong { font-size: 15px; }
+    .role {
+      color: #315b87;
+      background: #eaf2fb;
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+    .content { padding: 30px; max-width: 1250px; margin: auto; }
+    .heading { margin-bottom: 22px; }
+    .heading h1 { margin: 0 0 8px; font-size: 25px; color: #183657; }
+    .heading p { margin: 0; color: #718096; font-size: 14px; line-height: 1.6; }
+    .notice {
+      background: #edf5ff;
+      border: 1px solid #cfe2fa;
+      border-left: 4px solid #3979b9;
+      padding: 16px 18px;
+      border-radius: 9px;
+      margin-bottom: 22px;
+      line-height: 1.6;
+      font-size: 13px;
+      color: #294d72;
+    }
+    .notice strong { display: block; margin-bottom: 4px; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+    .card, .panel {
+      background: white;
+      border: 1px solid #e7ebf1;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 3px 12px #1b355008;
+    }
+    .card span { color: #78869a; font-size: 13px; }
+    .card h2 { margin: 10px 0 5px; font-size: 27px; color: #183657; }
+    .card small { color: #8793a4; font-size: 12px; }
+    .panel { margin-bottom: 20px; }
+    .panel h2 { font-size: 17px; margin: 0 0 8px; color: #203d5d; }
+    .panel > p { color: #7a8798; font-size: 13px; line-height: 1.6; margin: 0 0 18px; }
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    input, select {
+      padding: 11px 12px;
+      border: 1px solid #dce3ec;
+      border-radius: 7px;
+      background: white;
+      color: #34445a;
+      font-size: 13px;
+      min-width: 180px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 650px; }
+    th, td {
+      padding: 13px 12px;
+      text-align: left;
+      border-bottom: 1px solid #edf0f4;
+      font-size: 13px;
+    }
+    th { background: #f7f9fc; color: #617087; font-weight: 600; }
+    td { color: #526176; }
+    .empty { text-align: center; padding: 35px 15px; color: #8491a2; }
+    .empty strong { display: block; color: #53647a; margin-bottom: 7px; }
+    .tag {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      background: #f0f2f5;
+      color: #68778a;
+    }
+    .footer-note {
+      font-size: 12px;
+      color: #8491a2;
+      line-height: 1.6;
+      margin-top: 15px;
+    }
+    @media (max-width: 850px) {
+      .layout { display: block; }
+      aside { width: 100%; }
+      nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; }
+      .menu-title { margin-top: 18px; }
+      .content { padding: 20px 15px; }
+      header { padding: 16px; }
+    }
+    @media (max-width: 560px) {
+      .cards { grid-template-columns: 1fr; }
+      header { align-items: flex-start; flex-direction: column; }
+      nav { grid-template-columns: 1fr 1fr; }
+      input, select { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="brand">
+      <h2>SIPPA</h2>
+      <p>Sistem Pendaftaran Pengawas Pemilu Adhoc</p>
+    </div>
+
+    <div class="menu-title">Menu Admin Kabupaten</div>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="pelamar.html">Data Pelamar</a>
+      <a href="pendaftaran.html">Data Pendaftaran</a>
+      <a href="periode.html">Periode Rekrutmen</a>
+      <a class="active" href="wilayah.html">Wilayah dan TPS</a>
+      <a href="verifikasi.html">Verifikasi Administrasi</a>
+      <a href="tim-verifikasi.html">Tim Verifikasi</a>
+      <a href="pemulihan-akun.html">Pemulihan Akun</a>
+      <a href="admin-kecamatan.html">Admin Kecamatan</a>
+      <a href="laporan.html">Laporan</a>
+      <a href="pengaturan.html">Pengaturan</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <strong>Portal Admin Kabupaten</strong>
+      <span class="role">ADMIN KABUPATEN</span>
+    </header>
+
+    <div class="content">
+      <div class="heading">
+        <h1>Wilayah dan TPS</h1>
+        <p>Informasi wilayah kecamatan, desa, dan jumlah TPS yang telah ditetapkan oleh Ketua.</p>
+      </div>
+
+      <div class="notice">
+        <strong>Informasi kewenangan</strong>
+        Admin Kabupaten hanya dapat melihat data wilayah dan jumlah TPS.
+        Pengaturan atau perubahan jumlah TPS serta kebutuhan pengawas merupakan kewenangan Ketua melalui Portal Pimpinan.
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <span>Jumlah Kecamatan</span>
+          <h2>12</h2>
+          <small>Cakupan wilayah Kabupaten Malaka</small>
+        </div>
+        <div class="card">
+          <span>Jumlah Desa</span>
+          <h2>127</h2>
+          <small>Cakupan wilayah Kabupaten Malaka</small>
+        </div>
+        <div class="card">
+          <span>Data TPS</span>
+          <h2>—</h2>
+          <small>Menunggu data penetapan Ketua</small>
+        </div>
+      </div>
+
+      <section class="panel">
+        <h2>Daftar Wilayah dan Jumlah TPS</h2>
+        <p>
+          Data jumlah TPS akan ditampilkan setelah ditetapkan dan disahkan oleh Ketua.
+          Halaman ini tidak menyediakan fasilitas untuk mengubah data.
+        </p>
+
+        <div class="filters">
+          <input type="search" id="search" placeholder="Cari kecamatan atau desa...">
+          <select id="filterStatus">
+            <option value="">Semua status data</option>
+            <option value="tersedia">Data tersedia</option>
+            <option value="belum">Belum tersedia</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Kecamatan</th>
+                <th>Desa</th>
+                <th>Jumlah TPS</th>
+                <th>Status Data</th>
+              </tr>
+            </thead>
+            <tbody id="wilayahBody">
+              <tr data-status="belum">
+                <td colspan="5" class="empty">
+                  <strong>Data wilayah dan TPS belum dimuat</strong>
+                  Data penetapan dari Portal Pimpinan akan ditampilkan di sini.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="footer-note">
+          Tampilan ini masih berupa prototipe. Data belum terhubung dengan basis data dan tidak menyimpan perubahan.
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Informasi Penetapan</h2>
+        <p>Ringkasan versi dan pengesahan data wilayah yang nantinya dapat dilihat oleh Admin Kabupaten.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Informasi</th>
+                <th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Status penetapan</td>
+                <td><span class="tag">Belum tersedia</span></td>
+              </tr>
+              <tr>
+                <td>Versi data</td>
+                <td>Belum tersedia</td>
+              </tr>
+              <tr>
+                <td>Tanggal pengesahan</td>
+                <td>Belum tersedia</td>
+              </tr>
+              <tr>
+                <td>Penanggung jawab penetapan</td>
+                <td>Ketua melalui Portal Pimpinan</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script>
+  const search = document.getElementById("search");
+  const filterStatus = document.getElementById("filterStatus");
+  const rows = document.querySelectorAll("#wilayahBody tr");
+
+  function filterTable() {
+    const keyword = search.value.toLowerCase();
+    const status = filterStatus.value;
+
+    rows.forEach(row => {
+      const text = row.textContent.toLowerCase();
+      const rowStatus = row.dataset.status || "";
+      const matchText = text.includes(keyword);
+      const matchStatus = !status || rowStatus === status;
+      row.style.display = matchText && matchStatus ? "" : "none";
+    });
+  }
+
+  search.addEventListener("input", filterTable);
+  filterStatus.addEventListener("change", filterTable);
+</script>
+</body>
+</html>
