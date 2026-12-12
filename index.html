@@ -2,233 +2,487 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123b32">
-  <title>SIPPA - Sistem Pendaftaran Pengawas Pemilu Adhoc</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b32">
+<meta name="description" content="SIPPA - Sistem Pendaftaran Pengawas Pemilu Adhoc">
+<title>SIPPA | Sistem Pendaftaran Pengawas Pemilu Adhoc</title>
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f7f5;
-      color: #24352f;
-      min-height: 100vh;
-    }
+<style>
+:root {
+  --green: #123b32;
+  --green2: #205c49;
+  --gold: #d8b66a;
+  --bg: #f5f8f6;
+  --text: #263b33;
+  --muted: #718078;
+  --white: #ffffff;
+}
 
-    header {
-      background: #123b32;
-      color: white;
-      padding: 22px 7%;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    .logo {
-      width: 48px;
-      height: 48px;
-      border: 1px solid #b8d6c7;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 23px;
-      font-weight: bold;
-      color: #d9eee2;
-    }
+html { scroll-behavior: smooth; }
 
-    header h1 {
-      font-size: 24px;
-      letter-spacing: 2px;
-    }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
 
-    header p {
-      font-size: 12px;
-      color: #d0e1d8;
-      margin-top: 4px;
-    }
+/* HEADER */
+header {
+  background: var(--green);
+  color: white;
+  padding: 15px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 3px 15px rgba(0,0,0,.12);
+}
 
-    main {
-      max-width: 1100px;
-      margin: auto;
-      padding: 65px 24px;
-    }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 
-    .hero {
-      background: linear-gradient(135deg, #123b32, #24634f);
-      color: white;
-      border-radius: 20px;
-      padding: 55px 40px;
-      text-align: center;
-      box-shadow: 0 12px 30px rgba(18,59,50,.12);
-    }
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-size: 25px;
+  font-weight: bold;
+}
 
-    .tag {
-      display: inline-block;
-      border: 1px solid #a8d0b8;
-      color: #d9eee2;
-      padding: 7px 15px;
-      border-radius: 30px;
-      font-size: 12px;
-      margin-bottom: 22px;
-    }
+.brand h1 {
+  font-size: 23px;
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
 
-    .hero h2 {
-      font-size: clamp(30px, 5vw, 44px);
-      margin-bottom: 16px;
-    }
+.brand p {
+  color: #d3e2d9;
+  font-size: 11px;
+  margin-top: 4px;
+}
 
-    .hero p {
-      max-width: 650px;
-      margin: auto;
-      line-height: 1.8;
-      color: #e0eee7;
-      font-size: 15px;
-    }
+nav {
+  display: flex;
+  gap: 27px;
+}
 
-    .section-title {
-      text-align: center;
-      margin: 48px 0 24px;
-      font-size: 23px;
-      color: #174638;
-    }
+nav a {
+  text-decoration: none;
+  color: #e5eee8;
+  font-size: 13px;
+  transition: .2s;
+}
 
-    .modules {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
+nav a:hover { color: var(--gold); }
 
-    .module {
-      background: white;
-      border: 1px solid #e1e9e4;
-      border-radius: 14px;
-      padding: 24px 16px;
-      text-align: center;
-    }
+/* HERO */
+.hero-wrap {
+  padding: 48px 7% 25px;
+}
 
-    .module .symbol {
-      font-size: 30px;
-      margin-bottom: 14px;
-    }
+.hero {
+  max-width: 1250px;
+  margin: auto;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(216,182,106,.18), transparent 28%),
+    linear-gradient(120deg, #123b32, #24634f);
+  color: white;
+  padding: 70px 55px;
+  border-radius: 22px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 16px 35px rgba(18,59,50,.15);
+}
 
-    .module h3 {
-      font-size: 15px;
-      margin-bottom: 9px;
-      color: #174638;
-    }
+.hero-content {
+  max-width: 720px;
+  position: relative;
+  z-index: 1;
+}
 
-    .module p {
-      font-size: 12px;
-      line-height: 1.6;
-      color: #718078;
-    }
+.tag {
+  display: inline-block;
+  border: 1px solid rgba(216,182,106,.8);
+  color: #f0d99f;
+  padding: 7px 15px;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  margin-bottom: 23px;
+}
 
-    .notice {
-      margin-top: 30px;
-      padding: 18px;
-      background: #fff8e8;
-      border: 1px solid #f0dfb8;
-      border-radius: 12px;
-      font-size: 13px;
-      line-height: 1.7;
-      color: #765c25;
-      text-align: center;
-    }
+.hero h2 {
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.16;
+  margin-bottom: 20px;
+}
 
-    footer {
-      margin-top: 55px;
-      background: #123b32;
-      color: #d0e1d8;
-      padding: 24px;
-      text-align: center;
-      font-size: 12px;
-      line-height: 1.8;
-    }
+.hero h2 span { color: #e5c77f; }
 
-    @media (max-width: 750px) {
-      .modules {
-        grid-template-columns: repeat(2, 1fr);
-      }
+.hero p {
+  font-size: 16px;
+  color: #e1eee7;
+  max-width: 650px;
+  line-height: 1.9;
+}
 
-      .hero {
-        padding: 40px 22px;
-      }
-    }
+.hero-note {
+  margin-top: 27px;
+  display: inline-block;
+  color: #e6f0e9;
+  font-size: 12px;
+  border-left: 3px solid var(--gold);
+  padding-left: 12px;
+}
 
-    @media (max-width: 420px) {
-      .modules {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+/* SECTION */
+section.content {
+  max-width: 1250px;
+  margin: auto;
+  padding: 40px 7%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.section-heading small {
+  color: #a17d35;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  color: var(--green);
+  font-size: 27px;
+  margin-top: 7px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 7px;
+}
+
+/* SERVICE CARDS */
+.services {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.service-card {
+  background: white;
+  border: 1px solid #e3ebe5;
+  border-radius: 15px;
+  padding: 27px 21px;
+  transition: .25s;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(24,64,48,.08);
+}
+
+.service-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  background: #edf5ef;
+  border-radius: 13px;
+  font-size: 25px;
+  margin-bottom: 17px;
+}
+
+.service-card h3 {
+  font-size: 16px;
+  color: var(--green);
+  margin-bottom: 9px;
+}
+
+.service-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 18px;
+  background: #f2f4f2;
+  color: #68766e;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+}
+
+/* ABOUT */
+.about {
+  background: white;
+  border: 1px solid #e5ece7;
+  border-radius: 17px;
+  padding: 35px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.about h2 {
+  color: var(--green);
+  font-size: 23px;
+  margin-bottom: 13px;
+}
+
+.about p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.about-list {
+  display: grid;
+  gap: 12px;
+}
+
+.about-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f5f8f6;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: var(--green);
+}
+
+.about-item span {
+  color: #a17d35;
+  font-size: 18px;
+}
+
+/* NOTICE */
+.notice {
+  max-width: 1250px;
+  margin: 10px auto 45px;
+  padding: 19px 24px;
+  background: #fff8e9;
+  border: 1px solid #eddfbd;
+  border-radius: 12px;
+  color: #785f2b;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* FOOTER */
+footer {
+  background: #0d3028;
+  color: #d2e1d8;
+  padding: 35px 7%;
+  text-align: center;
+}
+
+footer h2 {
+  color: white;
+  letter-spacing: 3px;
+  font-size: 22px;
+}
+
+footer p {
+  font-size: 12px;
+  margin-top: 7px;
+  color: #bdcfc4;
+}
+
+footer .copyright {
+  margin-top: 23px;
+  padding-top: 17px;
+  border-top: 1px solid rgba(255,255,255,.13);
+  font-size: 11px;
+  color: #9db5a7;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+  .services { grid-template-columns: repeat(2, 1fr); }
+  nav { gap: 14px; }
+}
+
+@media(max-width: 600px) {
+  header {
+    padding: 13px 5%;
+    flex-wrap: wrap;
+  }
+
+  .brand h1 { font-size: 20px; }
+
+  nav {
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 12px;
+    gap: 8px;
+  }
+
+  nav a { font-size: 11px; }
+
+  .hero-wrap { padding: 25px 5%; }
+
+  .hero {
+    padding: 45px 25px;
+    border-radius: 16px;
+  }
+
+  .hero p { font-size: 14px; }
+
+  section.content { padding: 30px 5%; }
+
+  .services { gap: 11px; }
+
+  .service-card { padding: 20px 14px; }
+
+  .service-card h3 { font-size: 14px; }
+
+  .about {
+    grid-template-columns: 1fr;
+    padding: 24px;
+    gap: 23px;
+  }
+
+  .notice { margin: 10px 5% 35px; }
+}
+</style>
 </head>
+
 <body>
 
-  <header>
-    <div class="logo">S</div>
+<header>
+  <div class="brand">
+    <div class="brand-mark">S</div>
     <div>
       <h1>SIPPA</h1>
       <p>Sistem Pendaftaran Pengawas Pemilu Adhoc</p>
     </div>
-  </header>
+  </div>
 
-  <main>
-    <section class="hero">
+  <nav>
+    <a href="#beranda">Beranda</a>
+    <a href="#layanan">Layanan</a>
+    <a href="#tentang">Tentang SIPPA</a>
+  </nav>
+</header>
+
+<div class="hero-wrap" id="beranda">
+  <div class="hero">
+    <div class="hero-content">
       <span class="tag">PROTOTIPE INOVASI DIGITAL</span>
-      <h2>Selamat Datang di SIPPA</h2>
+      <h2>Selamat Datang di <span>SIPPA</span></h2>
       <p>
-        Platform pendukung administrasi pendaftaran,
-        pemeriksaan berkas, pengelolaan data pelamar,
-        dan pelaporan rekrutmen Pengawas Pemilu Adhoc.
+        Sistem pendukung administrasi pendaftaran Pengawas Pemilu Adhoc
+        untuk membantu pengelolaan data pelamar, pemeriksaan berkas,
+        riwayat pengalaman kepemiluan, dan penyusunan laporan.
       </p>
-    </section>
-
-    <h2 class="section-title">Layanan Sistem</h2>
-
-    <section class="modules">
-      <div class="module">
-        <div class="symbol">👤</div>
-        <h3>Portal Pelamar</h3>
-        <p>Pendaftaran akun, profil, pengalaman, dan formulir pendaftaran.</p>
+      <div class="hero-note">
+        Sederhana dalam proses, tertata dalam administrasi.
       </div>
-
-      <div class="module">
-        <div class="symbol">🏢</div>
-        <h3>Admin Kabupaten</h3>
-        <p>Pengelolaan periode, pendaftaran, verifikasi, dan laporan.</p>
-      </div>
-
-      <div class="module">
-        <div class="symbol">📋</div>
-        <h3>Admin Kecamatan</h3>
-        <p>Pengelolaan pemeriksaan dan administrasi tingkat kecamatan.</p>
-      </div>
-
-      <div class="module">
-        <div class="symbol">📊</div>
-        <h3>Portal Pimpinan</h3>
-        <p>Monitoring kebutuhan personel dan rekapitulasi laporan.</p>
-      </div>
-    </section>
-
-    <div class="notice">
-      <strong>Informasi:</strong>
-      Halaman ini merupakan prototipe inovasi SIPPA.
-      Belum digunakan untuk pendaftaran resmi dan tidak
-      menerima data pelamar sebenarnya.
     </div>
-  </main>
+  </div>
+</div>
 
-  <footer>
-    <strong>SIPPA</strong><br>
-    Sistem Pendaftaran Pengawas Pemilu Adhoc<br>
-    Prototipe Pengembangan — 2026
-  </footer>
+<section class="content" id="layanan">
+  <div class="section-heading">
+    <small>MODUL APLIKASI</small>
+    <h2>Layanan Sistem</h2>
+    <p>Empat kelompok layanan utama dalam SIPPA.</p>
+  </div>
+
+  <div class="services">
+    <div class="service-card">
+      <div class="service-icon">👤</div>
+      <h3>Portal Pelamar</h3>
+      <p>Pendaftaran akun, pengisian profil, riwayat pengalaman, dan formulir pendaftaran.</p>
+      <span class="status">Dalam pengembangan</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🏢</div>
+      <h3>Admin Kabupaten</h3>
+      <p>Pengelolaan periode rekrutmen, data pendaftaran, verifikasi Panwascam, dan laporan.</p>
+      <span class="status">Dalam pengembangan</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">📋</div>
+      <h3>Admin Kecamatan</h3>
+      <p>Pengelolaan pemeriksaan PKD dan PTPS, tim verifikasi, serta laporan kecamatan.</p>
+      <span class="status">Dalam pengembangan</span>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Portal Pimpinan</h3>
+      <p>Penetapan kebutuhan personel, monitoring, dan rekapitulasi laporan.</p>
+      <span class="status">Dalam pengembangan</span>
+    </div>
+  </div>
+</section>
+
+<section class="content" id="tentang">
+  <div class="about">
+    <div>
+      <h2>Tentang SIPPA</h2>
+      <p>
+        SIPPA merupakan prototipe inovasi digital yang dirancang
+        untuk mendukung pekerjaan administrasi pendaftaran dan
+        pemeriksaan berkas calon Pengawas Pemilu Adhoc.
+        Sistem ini berfokus pada penataan data, pembagian pekerjaan
+        verifikasi, dan penyediaan laporan yang lebih terstruktur.
+      </p>
+    </div>
+
+    <div class="about-list">
+      <div class="about-item"><span>✓</span> Pengelolaan data pelamar</div>
+      <div class="about-item"><span>✓</span> Pemeriksaan persyaratan fisik</div>
+      <div class="about-item"><span>✓</span> Pengelolaan pengalaman kepemiluan</div>
+      <div class="about-item"><span>✓</span> Rekapitulasi dan laporan</div>
+    </div>
+  </div>
+</section>
+
+<div class="notice">
+  <strong>Informasi prototipe:</strong>
+  SIPPA saat ini masih dalam tahap pengembangan dan demonstrasi.
+  Halaman ini belum digunakan untuk pendaftaran resmi serta belum
+  menerima data pelamar sebenarnya.
+</div>
+
+<footer>
+  <h2>SIPPA</h2>
+  <p>Sistem Pendaftaran Pengawas Pemilu Adhoc</p>
+  <p>Prototipe Inovasi Digital</p>
+  <div class="copyright">
+    © 2026 SIPPA. Prototipe pengembangan.
+  </div>
+</footer>
 
 </body>
 </html>
