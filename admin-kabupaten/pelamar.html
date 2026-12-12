@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Pelamar | SIPPA</title>
+<style>
+:root{
+  --green:#123b32;--green2:#205c49;--gold:#d8b66a;
+  --bg:#f4f7f5;--text:#263b33;--muted:#718078;
+  --border:#e3ebe5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{
+  background:var(--green);color:white;padding:14px 25px;
+  display:flex;justify-content:space-between;align-items:center
+}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+  width:42px;height:42px;border:2px solid var(--gold);
+  border-radius:11px;display:grid;place-items:center;
+  color:#e5c77f;font-size:22px;font-weight:bold
+}
+.brand h1{font-size:20px;letter-spacing:2px}
+.brand p{font-size:10px;color:#d3e2d9}
+.header-right{font-size:11px;text-align:right;color:#e0ebe4}
+.header-right strong{display:block;color:white}
+.header-right a{color:#f2d891;text-decoration:none}
+.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 70px)}
+.sidebar{background:white;border-right:1px solid var(--border);padding:22px 15px}
+.admin-profile{text-align:center;padding:12px 8px 22px;border-bottom:1px solid var(--border);margin-bottom:18px}
+.avatar{width:58px;height:58px;border-radius:50%;background:#e8f1eb;display:grid;place-items:center;margin:0 auto 9px;font-size:25px}
+.admin-profile strong{display:block;font-size:13px;color:var(--green)}
+.admin-profile small{font-size:10px;color:var(--muted)}
+.menu-title{font-size:9px;color:#9aa69e;letter-spacing:1.2px;font-weight:bold;margin:17px 10px 8px}
+.menu a{display:flex;align-items:center;gap:10px;padding:11px 12px;margin-bottom:4px;border-radius:8px;text-decoration:none;color:#52645a;font-size:11px}
+.menu a.active,.menu a:hover{background:#edf5ef;color:#174638;font-weight:bold}
+.menu-icon{width:18px;text-align:center;font-size:14px}
+main{padding:28px;max-width:1500px;width:100%;margin:auto}
+.breadcrumb{font-size:10px;color:var(--muted);margin-bottom:14px}
+.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}
+.heading h2{font-size:24px;color:var(--green)}
+.heading p{font-size:12px;color:var(--muted);margin-top:4px}
+.back{background:white;border:1px solid var(--border);padding:9px 13px;border-radius:8px;text-decoration:none;color:var(--green);font-size:11px}
+.intro{background:linear-gradient(115deg,#123b32,#23654e);color:white;border-radius:13px;padding:21px 24px;margin-bottom:20px}
+.intro small{color:#e5c77f;font-size:10px;letter-spacing:1px}
+.intro h3{font-size:19px;margin:6px 0}
+.intro p{font-size:11px;color:#e1eee6;max-width:750px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stat{background:white;border:1px solid var(--border);border-radius:10px;padding:15px}
+.stat small{font-size:10px;color:var(--muted)}
+.stat strong{display:block;color:var(--green);font-size:23px;margin-top:5px}
+.panel{background:white;border:1px solid var(--border);border-radius:11px;padding:19px;margin-bottom:17px}
+.panel h3{font-size:14px;color:var(--green);margin-bottom:4px}
+.desc{font-size:10px;color:var(--muted);margin-bottom:16px}
+.filters{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr auto;gap:10px;align-items:end}
+.field label{display:block;font-size:10px;font-weight:bold;color:#52645a;margin-bottom:6px}
+.field input,.field select{
+  width:100%;padding:11px;border:1px solid #dce5de;
+  border-radius:7px;background:white;color:var(--text);font-size:11px;outline:none
+}
+.field input:focus,.field select:focus{border-color:var(--green2)}
+.btn{border:0;border-radius:7px;padding:11px 15px;font-size:10px;font-weight:bold;cursor:pointer}
+.btn-primary{background:var(--green);color:white}
+.btn-light{background:#edf4ef;color:var(--green)}
+.filter-actions{display:flex;gap:7px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th{background:#edf4ef;color:#315a47;text-align:left;font-size:10px;padding:12px}
+td{padding:12px;border-bottom:1px solid #edf0ed;font-size:10px;vertical-align:middle}
+.empty{text-align:center;padding:35px 15px;color:var(--muted);font-size:11px}
+.empty-icon{font-size:30px;margin-bottom:8px}
+.tag{display:inline-block;padding:4px 8px;border-radius:20px;font-size:9px;font-weight:bold}
+.tag-ms{background:#e5f4e9;color:#23643b}
+.tag-tms{background:#fdeaea;color:#a33c3c}
+.tag-wait{background:#fff4db;color:#88631b}
+.tag-neutral{background:#edf0ee;color:#637067}
+.note{padding:13px 15px;border:1px solid #eddfbd;background:#fff8e9;color:#765e2d;border-radius:9px;font-size:10px;line-height:1.8}
+footer{background:#0d3028;color:#cbdcd1;text-align:center;padding:17px;font-size:10px}
+@media(max-width:1050px){.filters{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .sidebar{padding:10px;border-right:0;border-bottom:1px solid var(--border)}
+ .admin-profile{display:none}
+ .menu{display:flex;overflow-x:auto;gap:4px}
+ .menu-title{display:none}
+ .menu a{white-space:nowrap}
+ main{padding:20px 14px}
+}
+@media(max-width:550px){
+ header{padding:12px}
+ .heading{flex-direction:column}
+ .stats{gap:8px}
+ .stat{padding:11px}
+ .stat strong{font-size:20px}
+ .filters{grid-template-columns:1fr}
+ .filter-actions{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <h1>SIPPA</h1>
+      <p>Portal Administrasi Kabupaten</p>
+    </div>
+  </div>
+  <div class="header-right">
+    Masuk sebagai
+    <strong>ADMIN KABUPATEN</strong>
+    <a href="../index.html">Keluar ↗</a>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="admin-profile">
+    <div class="avatar">🏢</div>
+    <strong>Admin Kabupaten</strong>
+    <small>Pengelola SIPPA</small>
+  </div>
+
+  <div class="menu-title">MENU UTAMA</div>
+  <nav class="menu">
+    <a href="index.html"><span class="menu-icon">▦</span>Dashboard</a>
+    <a href="pelamar.html" class="active"><span class="menu-icon">♙</span>Data Pelamar</a>
+    <a href="pendaftaran.html"><span class="menu-icon">▤</span>Pendaftaran</a>
+    <a href="periode.html"><span class="menu-icon">◷</span>Periode Rekrutmen</a>
+    <a href="wilayah.html"><span class="menu-icon">⌖</span>Wilayah dan TPS</a>
+    <a href="verifikasi.html"><span class="menu-icon">✓</span>Verifikasi Dokumen</a>
+    <a href="tim-verifikasi.html"><span class="menu-icon">♧</span>Tim Verifikasi</a>
+    <a href="pemulihan-akun.html"><span class="menu-icon">⌑</span>Pemulihan Akun</a>
+    <a href="admin-kecamatan.html"><span class="menu-icon">▣</span>Admin Kecamatan</a>
+    <a href="laporan.html"><span class="menu-icon">▥</span>Laporan</a>
+    <a href="pengaturan.html"><span class="menu-icon">⚙</span>Pengaturan Sistem</a>
+  </nav>
+
+  <div class="menu-title">AKUN</div>
+  <nav class="menu">
+    <a href="../index.html"><span class="menu-icon">↪</span>Keluar</a>
+  </nav>
+</aside>
+
+<main>
+  <div class="breadcrumb">SIPPA / Admin Kabupaten / Data Pelamar</div>
+
+  <div class="heading">
+    <div>
+      <h2>Data Pelamar</h2>
+      <p>Kelola dan pantau data pendaftar dari seluruh wilayah Kabupaten Malaka.</p>
+    </div>
+    <a class="back" href="index.html">← Kembali ke Dashboard</a>
+  </div>
+
+  <section class="intro">
+    <small>PENGELOLAAN DATA PELAMAR</small>
+    <h3>Seluruh Data Pendaftar SIPPA</h3>
+    <p>
+      Halaman ini menampilkan data pelamar Panwaslu Kecamatan, Panwaslu Desa,
+      dan Pengawas TPS. Gunakan filter untuk menemukan data sesuai kategori
+      dan wilayah pendaftaran.
+    </p>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <small>Total Pelamar</small>
+      <strong id="total">0</strong>
+    </div>
+    <div class="stat">
+      <small>Panwaslu Kecamatan</small>
+      <strong id="panwascam">0</strong>
+    </div>
+    <div class="stat">
+      <small>Panwaslu Desa (PKD)</small>
+      <strong id="pkd">0</strong>
+    </div>
+    <div class="stat">
+      <small>Pengawas TPS (PTPS)</small>
+      <strong id="ptps">0</strong>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>Pencarian dan Filter Pelamar</h3>
+    <p class="desc">Pilih kategori dan wilayah atau masukkan nama pelamar untuk pencarian.</p>
+
+    <div class="filters">
+      <div class="field">
+        <label for="search">Nama atau NIK pelamar</label>
+        <input id="search" type="search" placeholder="Masukkan nama atau NIK">
+      </div>
+
+      <div class="field">
+        <label for="category">Kategori rekrutmen</label>
+        <select id="category">
+          <option value="">Semua kategori</option>
+          <option>Panwaslu Kecamatan</option>
+          <option>Panwaslu Desa (PKD)</option>
+          <option>Pengawas TPS (PTPS)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="district">Kecamatan</label>
+        <select id="district">
+          <option value="">Semua kecamatan</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="status">Status administrasi</label>
+        <select id="status">
+          <option value="">Semua status</option>
+          <option value="MS">MS</option>
+          <option value="TMS">TMS</option>
+          <option value="Belum ditetapkan">Belum ditetapkan</option>
+        </select>
+      </div>
+
+      <div class="filter-actions">
+        <button class="btn btn-primary" onclick="applyFilter()">Cari</button>
+        <button class="btn btn-light" onclick="resetFilter()">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>Daftar Pelamar</h3>
+    <p class="desc">Daftar pelamar berdasarkan hasil pencarian dan filter yang dipilih.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Nama Pelamar</th>
+            <th>NIK</th>
+            <th>Kategori</th>
+            <th>Kecamatan</th>
+            <th>Desa / TPS</th>
+            <th>Status Administrasi</th>
+            <th>Detail</th>
+          </tr>
+        </thead>
+        <tbody id="applicantRows">
+          <tr>
+            <td colspan="8">
+              <div class="empty">
+                <div class="empty-icon">👥</div>
+                <strong>Belum ada data pelamar</strong>
+                <p>Data akan ditampilkan setelah terhubung dengan sistem pendaftaran.</p>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>Informasi Status Pemeriksaan</h3>
+    <p class="desc">Status administrasi keseluruhan berbeda dari status setiap item pemeriksaan.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Jenis pemeriksaan</th>
+            <th>Status yang digunakan</th>
+            <th>Keterangan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Dokumen fisik</td>
+            <td>
+              <span class="tag tag-ms">Memenuhi</span>
+              <span class="tag tag-wait">Perlu perbaikan</span>
+              <span class="tag tag-tms">Tidak memenuhi</span>
+              <span class="tag tag-neutral">Belum diperiksa</span>
+            </td>
+            <td>Status setiap dokumen yang diperiksa.</td>
+          </tr>
+          <tr>
+            <td>Riwayat pengalaman</td>
+            <td>
+              <span class="tag tag-ms">MS</span>
+              <span class="tag tag-tms">TMS</span>
+              <span class="tag tag-neutral">Belum diperiksa</span>
+            </td>
+            <td>Status setiap baris pengalaman kepemiluan.</td>
+          </tr>
+          <tr>
+            <td>Hasil administrasi keseluruhan</td>
+            <td>
+              <span class="tag tag-ms">MS</span>
+              <span class="tag tag-tms">TMS</span>
+            </td>
+            <td>Ditetapkan oleh Admin sesuai lingkup kewenangannya.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="note">
+    <strong>Ketentuan pengelolaan data:</strong><br>
+    1. Admin Kabupaten dapat melihat data pelamar seluruh kecamatan.<br>
+    2. Koreksi identitas hanya dapat dilakukan setelah konfirmasi kepada pelamar dan harus tercatat dalam riwayat perubahan.<br>
+    3. Pemeriksaan dokumen dilakukan berdasarkan berkas fisik yang diserahkan kepada panitia, bukan unggahan digital.<br>
+    4. Catatan internal pemeriksaan tidak ditampilkan kepada pelamar.
+  </div>
+
+</main>
+</div>
+
+<footer>
+  <strong>SIPPA — Sistem Pendaftaran Pengawas Pemilu Adhoc</strong>
+  <br>Portal Administrasi Kabupaten
+</footer>
+
+<script>
+// Data akan diisi dari database ketika integrasi sistem dilakukan.
+// Jangan memasukkan data pelamar sebenarnya ke dalam contoh prototipe.
+const applicants = [];
+
+const districts = [
+  "Malaka Barat",
+  "Malaka Tengah",
+  "Malaka Timur",
+  "Wewiku",
+  "Weliman",
+  "Rinhat",
+  "Io Kufeu",
+  "Sasitamean",
+  "Laenmanen",
+  "Botin Leobele",
+  "Kobalima",
+  "Kobalima Timur"
+];
+
+const districtSelect = document.getElementById("district");
+
+districts.forEach(name => {
+  const option = document.createElement("option");
+  option.value = name;
+  option.textContent = name;
+  districtSelect.appendChild(option);
+});
+
+function renderRows(data){
+  const tbody = document.getElementById("applicantRows");
+
+  if(data.length === 0){
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="8">
+          <div class="empty">
+            <div class="empty-icon">👥</div>
+            <strong>Belum ada data pelamar</strong>
+            <p>Data akan ditampilkan setelah terhubung dengan sistem pendaftaran.</p>
+          </div>
+        </td>
+      </tr>`;
+    return;
+  }
+
+  tbody.innerHTML = data.map((item,index) => `
+    <tr>
+      <td>${index + 1}</td>
+      <td>${escapeHTML(item.name)}</td>
+      <td>${escapeHTML(item.nik)}</td>
+      <td>${escapeHTML(item.category)}</td>
+      <td>${escapeHTML(item.district)}</td>
+      <td>${escapeHTML(item.village || item.tps || "-")}</td>
+      <td>${escapeHTML(item.adminStatus)}</td>
+      <td><button class="btn btn-light" disabled>Detail</button></td>
+    </tr>
+  `).join("");
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[char]);
+}
+
+function applyFilter(){
+  const keyword = document.getElementById("search").value.toLowerCase().trim();
+  const category = document.getElementById("category").value;
+  const district = document.getElementById("district").value;
+  const status = document.getElementById("status").value;
+
+  const result = applicants.filter(item => {
+    const matchKeyword =
+      (item.name || "").toLowerCase().includes(keyword) ||
+      (item.nik || "").includes(keyword);
+
+    return matchKeyword &&
+      (!category || item.category === category) &&
+      (!district || item.district === district) &&
+      (!status || item.adminStatus === status);
+  });
+
+  renderRows(result);
+}
+
+function resetFilter(){
+  document.getElementById("search").value = "";
+  document.getElementById("category").value = "";
+  document.getElementById("district").value = "";
+  document.getElementById("status").value = "";
+  renderRows(applicants);
+}
+
+renderRows(applicants);
+</script>
+
+</body>
+</html>
