@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin Kecamatan | SIPPA</title>
+<style>
+:root{--navy:#142b4a;--blue:#1d4e89;--gold:#d8a83e;--bg:#f3f6fa;--ink:#243247;--muted:#718096;--line:#e5eaf1;--white:#fff;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+.layout{display:flex;min-height:100vh}.sidebar{width:252px;background:var(--navy);color:#fff;padding:25px 17px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:12px;padding:0 9px 25px;border-bottom:1px solid #ffffff24}.logo{width:42px;height:42px;border-radius:12px;background:var(--gold);display:grid;place-items:center;color:var(--navy);font-weight:900;font-size:19px}.brand strong{display:block;font-size:18px;letter-spacing:.5px}.brand small{color:#c4d1e1;font-size:11px}
+.navlabel{font-size:10px;letter-spacing:1.5px;color:#9fb0c5;margin:25px 10px 9px}.nav a{display:flex;gap:12px;align-items:center;padding:11px 12px;margin:4px 0;border-radius:9px;color:#d8e2ee;text-decoration:none;font-size:13px}.nav a.active,.nav a:hover{background:#ffffff19;color:#fff}.nav .ico{width:18px;text-align:center;font-size:16px}.side-note{margin:35px 5px 0;padding:13px;border:1px solid #ffffff25;border-radius:10px;color:#c4d1e1;font-size:11px;line-height:1.6}
+main{flex:1;min-width:0}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.crumb{font-size:12px;color:var(--muted)}.user{display:flex;align-items:center;gap:10px;font-size:12px}.avatar{width:34px;height:34px;border-radius:50%;background:#e8eef6;color:var(--blue);display:grid;place-items:center;font-weight:800}
+.content{padding:30px 34px;max-width:1400px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:23px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}.heading h1{margin:7px 0 6px;font-size:27px;color:var(--navy)}.heading p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}.scope{background:#eaf1fa;color:var(--blue);border:1px solid #d6e3f3;padding:10px 14px;border-radius:9px;font-size:12px;font-weight:700;white-space:nowrap}
+.notice{background:#fff8e9;border:1px solid #f1dfb7;border-left:4px solid var(--gold);padding:13px 16px;border-radius:8px;color:#70531c;font-size:12px;line-height:1.6;margin-bottom:22px}
+.section-title{font-size:15px;color:var(--navy);margin:25px 0 13px;font-weight:800}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.metric,.panel{background:var(--white);border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 12px #182b4610}.metric{padding:17px}.metric-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.metric-icon{width:34px;height:34px;border-radius:10px;background:#edf3fa;display:grid;place-items:center;color:var(--blue);font-size:17px}.metric strong{display:block;font-size:28px;color:var(--navy);margin:12px 0 4px}.metric small{color:var(--muted);font-size:11px}
+.columns{display:grid;grid-template-columns:1.15fr .85fr;gap:15px}.panel{padding:19px}.panel h3{font-size:14px;color:var(--navy);margin:0 0 5px}.sub{font-size:11px;color:var(--muted);margin:0 0 16px}.barrow{margin:15px 0}.barlabel{display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px}.barlabel span:last-child{color:var(--muted)}.track{height:8px;background:#edf1f6;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:var(--blue);border-radius:20px}
+.empty{border:1px dashed #cbd5e1;background:#fafbfd;border-radius:9px;padding:18px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}.empty strong{display:block;color:#526176;margin-bottom:4px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.quick a{border:1px solid var(--line);border-radius:10px;padding:14px;text-decoration:none;color:var(--ink);background:#fff}.quick a:hover{border-color:#9bb6d7;background:#fafdff}.quick b{display:block;font-size:12px;color:var(--navy);margin-bottom:5px}.quick span{font-size:11px;color:var(--muted);line-height:1.5}
+.footer{padding:22px 0 5px;color:#8995a5;font-size:10px;text-align:center}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}}@media(max-width:700px){.layout{display:block}.sidebar{width:100%;padding:15px}.brand{padding-bottom:12px}.nav{display:flex;overflow:auto;gap:5px}.navlabel,.side-note{display:none}.nav a{white-space:nowrap;padding:9px}.topbar{padding:0 17px}.content{padding:22px 16px}.heading{display:block}.scope{display:inline-block;margin-top:12px}.quick{grid-template-columns:1fr}.grid{gap:10px}.metric{padding:13px}.metric strong{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">S</div><div><strong>SIPPA</strong><small>Sistem Pendaftaran Pengawas Pemilu Adhoc</small></div></div>
+  <div class="navlabel">MENU KECAMATAN</div>
+  <nav class="nav">
+    <a class="active" href="index.html"><span class="ico">▦</span>Dashboard</a>
+    <a href="pelamar.html"><span class="ico">♙</span>Data Pelamar</a>
+    <a href="verifikasi.html"><span class="ico">✓</span>Verifikasi Administrasi</a>
+    <a href="tim-verifikasi.html"><span class="ico">♧</span>Tim Verifikasi</a>
+    <a href="laporan.html"><span class="ico">▤</span>Laporan</a>
+    <a href="pengaturan.html"><span class="ico">⚙</span>Pengaturan Akun</a>
+  </nav>
+  <div class="side-note">Akses Admin Kecamatan hanya untuk data PKD dan PTPS pada kecamatan yang ditetapkan. Data Panwaslu Kecamatan tidak ditampilkan di portal ini.</div>
+</aside>
+<main>
+  <header class="topbar"><div class="crumb">SIPPA / Admin Kecamatan / Dashboard</div><div class="user"><div class="avatar">AK</div><div><b>Admin Kecamatan</b><br><span style="color:#8491a2">Kecamatan yang ditetapkan</span></div></div></header>
+  <div class="content">
+    <div class="heading"><div><div class="eyebrow">Portal Admin Kecamatan</div><h1>Dashboard</h1><p>Ringkasan pendaftaran dan pekerjaan verifikasi PKD serta PTPS pada wilayah kecamatan Anda.</p></div><div class="scope">⌖ Wilayah: Kecamatan yang ditetapkan</div></div>
+    <div class="notice"><b>Catatan prototipe:</b> Halaman ini merupakan rancangan antarmuka. Data pelamar, akun, penugasan, dan progres belum terhubung ke basis data. Angka ditampilkan sebagai “—” agar tidak disalahartikan sebagai data riil.</div>
+    <div class="section-title">Ringkasan Pendaftaran</div>
+    <div class="grid">
+      <div class="metric"><div class="metric-top">Pelamar PKD <span class="metric-icon">♙</span></div><strong>—</strong><small>Dalam kecamatan ini</small></div>
+      <div class="metric"><div class="metric-top">Pelamar PTPS <span class="metric-icon">▣</span></div><strong>—</strong><small>Dalam kecamatan ini</small></div>
+      <div class="metric"><div class="metric-top">Administrasi MS <span class="metric-icon">✓</span></div><strong>—</strong><small>Hasil akhir pemeriksaan Admin</small></div>
+      <div class="metric"><div class="metric-top">Administrasi TMS <span class="metric-icon">!</span></div><strong>—</strong><small>Hasil akhir pemeriksaan Admin</small></div>
+    </div>
+    <div class="section-title">Pemantauan Verifikasi</div>
+    <div class="columns">
+      <section class="panel"><h3>Progres pekerjaan tim</h3><p class="sub">Rekap seluruh Tim Verifikasi Kecamatan, bukan hanya pekerjaan akun Admin.</p>
+        <div class="empty"><strong>Belum ada data progres</strong>Progres akan tampil setelah penugasan dan pencatatan pemeriksaan terhubung ke sistem.</div>
+        <div class="barrow"><div class="barlabel"><span>Tugas selesai</span><span>—</span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="barrow"><div class="barlabel"><span>Tugas dalam proses</span><span>—</span></div><div class="track"><div class="fill"></div></div></div>
+        <div class="barrow"><div class="barlabel"><span>Tugas belum dimulai</span><span>—</span></div><div class="track"><div class="fill"></div></div></div>
+      </section>
+      <section class="panel"><h3>Status pemeriksaan administrasi</h3><p class="sub">Pemantauan hasil pemeriksaan dokumen fisik dan pengalaman kepemiluan.</p>
+        <div class="empty"><strong>Belum ada rekap pemeriksaan</strong>Rincian status akan tersedia setelah data verifikasi dicatat.</div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:15px">
+          <span style="font-size:11px;background:#edf7f2;color:#16734f;padding:7px 9px;border-radius:7px">MS: —</span>
+          <span style="font-size:11px;background:#fff0ef;color:#a43c36;padding:7px 9px;border-radius:7px">TMS: —</span>
+          <span style="font-size:11px;background:#f1f3f6;color:#5c6878;padding:7px 9px;border-radius:7px">Belum diputuskan: —</span>
+        </div>
+      </section>
+    </div>
+    <div class="section-title">Akses Cepat</div>
+    <div class="quick">
+      <a href="pelamar.html"><b>Data Pelamar PKD/PTPS</b><span>Lihat daftar pelamar dalam wilayah kecamatan.</span></a>
+      <a href="verifikasi.html"><b>Verifikasi Administrasi</b><span>Tinjau hasil tim dan tetapkan status akhir administrasi.</span></a>
+      <a href="tim-verifikasi.html"><b>Kelola Tim Verifikasi</b><span>Atur anggota, penugasan, dan pemantauan pekerjaan tim.</span></a>
+    </div>
+    <div class="footer">SIPPA • Rancangan prototipe independen • Hak akses wilayah wajib ditegakkan kembali pada backend.</div>
+  </div>
+</main>
+</div>
+</body>
+</html>
