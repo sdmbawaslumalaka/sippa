@@ -1,0 +1,560 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan SIPPA - Admin Kabupaten</title>
+<style>
+:root {
+  --navy:#142b4a; --blue:#245b91; --gold:#d5a743;
+  --bg:#f3f6fa; --line:#e1e7ef; --muted:#66758a;
+  --green:#16845b; --red:#bd4545;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:#243247}
+header{background:var(--navy);color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+header h1{font-size:21px;margin:0 0 6px}
+header p{margin:0;color:#d6e1ed;font-size:13px}
+header a{color:white;text-decoration:none;border:1px solid #8298b1;padding:9px 13px;border-radius:8px;font-size:13px}
+main{max-width:1200px;margin:25px auto;padding:0 18px}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:21px;margin-bottom:19px;box-shadow:0 3px 12px #172b4410}
+.panel h2{font-size:18px;margin:0 0 7px;color:var(--navy)}
+.desc{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.field label{display:block;font-size:12px;font-weight:bold;color:#526176;margin-bottom:7px}
+select{width:100%;padding:11px;border:1px solid #cfd8e3;border-radius:8px;background:white;color:#26374c}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px}
+button{border:0;border-radius:8px;padding:11px 17px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--blue);color:white}
+.secondary{background:#eaf0f7;color:var(--navy)}
+.gold{background:var(--gold);color:#33250a}
+.status{padding:13px 15px;border-radius:9px;background:#fff7e4;border:1px solid #f0dfb3;color:#72551c;font-size:13px;line-height:1.6;margin-top:15px}
+.status.ready{background:#eaf7f0;border-color:#b9e4cb;color:#176441}
+.status.error{background:#fff0f0;border-color:#efc3c3;color:#9b3030}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.metric{padding:15px;border:1px solid var(--line);border-radius:10px}
+.metric small{display:block;color:var(--muted);font-size:12px;margin-bottom:8px}
+.metric strong{font-size:22px;color:var(--navy)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f3f6fa;color:#43536a;white-space:nowrap}
+.empty{text-align:center;color:var(--muted);padding:25px}
+.note{font-size:12px;color:var(--muted);line-height:1.6}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+#reportPrint{display:none}
+@media(max-width:760px){
+ .grid{grid-template-columns:1fr 1fr}
+ .cards{grid-template-columns:1fr 1fr}
+ header{padding:18px}
+}
+@media(max-width:480px){
+ .grid{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr 1fr}
+ .panel{padding:15px}
+}
+@media print{
+ body{background:white}
+ header,main,.no-print,footer{display:none!important}
+ #reportPrint{display:block!important;padding:10px;color:#111}
+ #reportPrint h1{font-size:18px}
+ #reportPrint p{font-size:11px}
+ #reportPrint table{font-size:9px}
+ #reportPrint th,#reportPrint td{padding:5px;border:1px solid #aaa}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Laporan dan Rekapitulasi SIPPA</h1>
+    <p>Portal Admin Kabupaten · Sistem Pendaftaran Pengawas Pemilu Adhoc</p>
+  </div>
+  <a href="index.html">← Kembali ke Dashboard</a>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>Filter Laporan</h2>
+    <p class="desc">Tentukan periode dan wilayah untuk membatasi data laporan yang akan ditampilkan atau diunduh.</p>
+    <div class="grid">
+      <div class="field">
+        <label>Periode Rekrutmen</label>
+        <select id="period">
+          <option value="">Semua Periode</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Kategori Rekrutmen</label>
+        <select id="category">
+          <option value="">Semua Kategori</option>
+          <option value="Panwascam">Panwaslu Kecamatan</option>
+          <option value="PKD">Panwaslu Desa (PKD)</option>
+          <option value="PTPS">Pengawas TPS (PTPS)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Kecamatan</label>
+        <select id="district">
+          <option value="">Semua Kecamatan</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Desa/Kelurahan</label>
+        <select id="village">
+          <option value="">Semua Desa/Kelurahan</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Nomor TPS</label>
+        <select id="tps">
+          <option value="">Semua TPS</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Status Administrasi</label>
+        <select id="adminStatus">
+          <option value="">Semua Status</option>
+          <option value="MS">Memenuhi Syarat (MS)</option>
+          <option value="TMS">Tidak Memenuhi Syarat (TMS)</option>
+          <option value="BELUM_DIPUTUSKAN">Belum diputuskan</option>
+        </select>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="applyFilter">Terapkan Filter</button>
+      <button class="secondary" id="resetFilter">Reset Filter</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Ringkasan Data</h2>
+    <p class="desc">Angka berikut akan terisi setelah sumber data pelamar terhubung.</p>
+    <div class="cards">
+      <div class="metric"><small>Jumlah Pelamar</small><strong id="totalApplicants">—</strong></div>
+      <div class="metric"><small>Status MS</small><strong id="totalMS">—</strong></div>
+      <div class="metric"><small>Status TMS</small><strong id="totalTMS">—</strong></div>
+      <div class="metric"><small>Belum Diputuskan</small><strong id="totalPending">—</strong></div>
+    </div>
+    <div id="connectionStatus" class="status">
+      Sumber data belum terhubung. Fitur ekspor sudah disiapkan, tetapi belum dapat menghasilkan laporan rekrutmen sampai data pelamar nyata tersedia.
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Unduh Laporan</h2>
+    <p class="desc">Pilih jenis laporan dan format berkas. Laporan nominatif memuat seluruh pengalaman kepemiluan yang tercatat untuk setiap pelamar.</p>
+
+    <div class="grid">
+      <div class="field">
+        <label>Jenis Laporan</label>
+        <select id="reportType">
+          <option value="all">Nominatif Semua Pelamar</option>
+          <option value="status">Nominatif Berdasarkan Status Administrasi</option>
+          <option value="education">Rekapitulasi Pendidikan</option>
+          <option value="experience">Rekapitulasi Pengalaman Kepemiluan</option>
+          <option value="registration">Rekap Pendaftaran dan Hasil Administrasi</option>
+          <option value="region">Rekapitulasi Wilayah Kecamatan/Desa/TPS</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Format Laporan</label>
+        <select id="format">
+          <option value="xlsx">Excel (.xlsx)</option>
+          <option value="pdf">Cetak / Simpan PDF</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Nama Berkas</label>
+        <select id="fileName">
+          <option value="standard">Nama standar SIPPA</option>
+          <option value="detailed">Nama dengan kategori dan periode</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="gold" id="downloadButton" disabled>Unduh Laporan</button>
+      <button class="secondary" id="previewButton" disabled>Pratinjau Laporan</button>
+    </div>
+    <p class="note">Excel menggunakan berkas .xlsx. Pilihan PDF membuka dialog cetak browser; pilih “Save as PDF / Simpan sebagai PDF” untuk menyimpan dokumen.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Jenis dan Isi Laporan</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Jenis Laporan</th><th>Isi Utama</th></tr></thead>
+        <tbody>
+          <tr><td>Nominatif Semua Pelamar</td><td>Nama, umur, agama, jabatan yang dilamar, pendidikan, jurusan, pengalaman kepemiluan, dan status administrasi.</td></tr>
+          <tr><td>Nominatif Berdasarkan Status</td><td>Data nominatif pelamar yang difilter berdasarkan MS, TMS, atau belum diputuskan.</td></tr>
+          <tr><td>Rekap Pendidikan</td><td>Jumlah pelamar berdasarkan tingkat pendidikan dan jurusan. Hanya pelamar dengan status administrasi MS.</td></tr>
+          <tr><td>Rekap Pengalaman</td><td>Jumlah pengalaman berstatus MS, dikelompokkan berdasarkan nama penyelenggara dan jabatan. Hanya dari pelamar berstatus administrasi MS.</td></tr>
+          <tr><td>Rekap Pendaftaran dan Administrasi</td><td>Jumlah pendaftar dan hasil administrasi berdasarkan kategori dan wilayah.</td></tr>
+          <tr><td>Rekap Wilayah</td><td>Jumlah pendaftar berdasarkan kecamatan, desa/kelurahan, dan TPS sesuai kategori.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div id="reportPrint"></div>
+<footer>SIPPA · Sistem Pendaftaran Pengawas Pemilu Adhoc</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+/*
+FORMAT DATA YANG DIHARAPKAN DARI DATABASE:
+
+window.setSippaReportData([
+  {
+    id: "ID-001",
+    period: "Periode 2027",
+    category: "PKD",
+    name: "Nama Pelamar",
+    age: 30,
+    religion: "Agama",
+    position: "PKD",
+    district: "Malaka Tengah",
+    village: "Wehali",
+    tps: "",
+    education: "S1",
+    major: "Ilmu Pemerintahan",
+    adminStatus: "MS",
+    experiences: [
+      {
+        organizer: "Bawaslu Kabupaten",
+        role: "Staf",
+        year: "2024",
+        status: "MS"
+      }
+    ]
+  }
+]);
+
+Nilai adminStatus: MS, TMS, atau BELUM_DIPUTUSKAN.
+Nilai experience.status: MS, TMS, atau BELUM_DIPERIKSA.
+Jangan memasukkan data contoh sebagai data produksi.
+*/
+
+let reportData = [];
+let filteredData = [];
+
+const $ = id => document.getElementById(id);
+
+function normalize(value) {
+  return String(value ?? "").trim();
+}
+function statusLabel(value) {
+  if (value === "MS") return "Memenuhi Syarat (MS)";
+  if (value === "TMS") return "Tidak Memenuhi Syarat (TMS)";
+  return "Belum Diputuskan";
+}
+function safeFileName(value) {
+  return normalize(value).replace(/[^a-zA-Z0-9_-]+/g, "_");
+}
+function uniqueValues(items, key) {
+  return [...new Set(items.map(x => normalize(x[key])).filter(Boolean))].sort();
+}
+function fillSelect(id, values, defaultLabel) {
+  const el = $(id);
+  const current = el.value;
+  el.innerHTML = `<option value="">${defaultLabel}</option>`;
+  values.forEach(value => {
+    const option = document.createElement("option");
+    option.value = value;
+    option.textContent = value;
+    el.appendChild(option);
+  });
+  if (values.includes(current)) el.value = current;
+}
+function refreshFilterOptions() {
+  fillSelect("period", uniqueValues(reportData, "period"), "Semua Periode");
+  fillSelect("district", uniqueValues(reportData, "district"), "Semua Kecamatan");
+  fillSelect("village", uniqueValues(reportData, "village"), "Semua Desa/Kelurahan");
+  fillSelect("tps", uniqueValues(reportData, "tps"), "Semua TPS");
+}
+function applyFilters() {
+  const filters = {
+    period: $("period").value,
+    category: $("category").value,
+    district: $("district").value,
+    village: $("village").value,
+    tps: $("tps").value,
+    adminStatus: $("adminStatus").value
+  };
+
+  filteredData = reportData.filter(row =>
+    (!filters.period || normalize(row.period) === filters.period) &&
+    (!filters.category || normalize(row.category) === filters.category) &&
+    (!filters.district || normalize(row.district) === filters.district) &&
+    (!filters.village || normalize(row.village) === filters.village) &&
+    (!filters.tps || normalize(row.tps) === filters.tps) &&
+    (!filters.adminStatus || normalize(row.adminStatus || "BELUM_DIPUTUSKAN") === filters.adminStatus)
+  );
+
+  updateSummary();
+  updateButtons();
+}
+function updateSummary() {
+  $("totalApplicants").textContent = reportData.length ? filteredData.length : "—";
+  $("totalMS").textContent = reportData.length ? filteredData.filter(x => x.adminStatus === "MS").length : "—";
+  $("totalTMS").textContent = reportData.length ? filteredData.filter(x => x.adminStatus === "TMS").length : "—";
+  $("totalPending").textContent = reportData.length ? filteredData.filter(x => !["MS","TMS"].includes(x.adminStatus)).length : "—";
+}
+function updateButtons() {
+  const ready = reportData.length > 0 && filteredData.length > 0;
+  $("downloadButton").disabled = !ready;
+  $("previewButton").disabled = !ready;
+}
+function setData(data) {
+  if (!Array.isArray(data)) {
+    throw new Error("Data laporan harus berbentuk array.");
+  }
+  reportData = data;
+  refreshFilterOptions();
+  applyFilters();
+
+  const status = $("connectionStatus");
+  status.textContent = data.length
+    ? `Sumber data tersedia. ${data.length} data pelamar telah diterima untuk diproses sesuai filter.`
+    : "Belum ada data pelamar pada sumber data.";
+  status.className = data.length ? "status ready" : "status";
+}
+window.setSippaReportData = setData;
+
+function getReportRows() {
+  const type = $("reportType").value;
+  let rows = filteredData;
+
+  if (type === "status") {
+    const status = $("adminStatus").value;
+    if (!status) {
+      rows = filteredData;
+    }
+  }
+  if (type === "education" || type === "experience") {
+    rows = filteredData.filter(x => x.adminStatus === "MS");
+  }
+  return rows;
+}
+
+function nominativeRows(rows) {
+  const output = [];
+  rows.forEach((person, index) => {
+    const experiences = Array.isArray(person.experiences) ? person.experiences : [];
+    const base = {
+      "No": index + 1,
+      "Nama": normalize(person.name),
+      "Umur": normalize(person.age),
+      "Agama": normalize(person.religion),
+      "Jabatan Dilamar": normalize(person.position || person.category),
+      "Kategori": normalize(person.category),
+      "Pendidikan": normalize(person.education),
+      "Jurusan": normalize(person.major),
+      "Kecamatan": normalize(person.district),
+      "Desa/Kelurahan": normalize(person.village),
+      "TPS": normalize(person.tps),
+      "Status Administrasi": statusLabel(person.adminStatus)
+    };
+
+    if (!experiences.length) {
+      output.push({...base,
+        "Nama Penyelenggara":"", "Jabatan Pengalaman":"",
+        "Tahun Pengalaman":"", "Status Pengalaman":""
+      });
+    } else {
+      experiences.forEach(exp => {
+        output.push({...base,
+          "Nama Penyelenggara": normalize(exp.organizer),
+          "Jabatan Pengalaman": normalize(exp.role),
+          "Tahun Pengalaman": normalize(exp.year),
+          "Status Pengalaman": normalize(exp.status)
+        });
+      });
+    }
+  });
+  return output;
+}
+
+function educationRows(rows) {
+  const map = new Map();
+  rows.filter(x => x.adminStatus === "MS").forEach(person => {
+    const key = `${normalize(person.education) || "Tidak diisi"} - ${normalize(person.major) || "Jurusan tidak diisi"}`;
+    map.set(key, (map.get(key) || 0) + 1);
+  });
+  return [...map.entries()].map(([education, count], i) => ({
+    "No":i+1, "Pendidikan / Jurusan":education, "Jumlah Pelamar":count
+  }));
+}
+
+function experienceRows(rows) {
+  const map = new Map();
+  rows.filter(x => x.adminStatus === "MS").forEach(person => {
+    (person.experiences || []).filter(exp => exp.status === "MS").forEach(exp => {
+      const key = `${normalize(exp.organizer) || "Tidak diisi"}|||${normalize(exp.role) || "Tidak diisi"}`;
+      const item = map.get(key) || {
+        organizer: normalize(exp.organizer),
+        role: normalize(exp.role),
+        count: 0
+      };
+      item.count++;
+      map.set(key, item);
+    });
+  });
+  return [...map.values()].map((x,i) => ({
+    "No":i+1, "Nama Penyelenggara":x.organizer,
+    "Jabatan":x.role, "Jumlah Pengalaman MS":x.count
+  }));
+}
+
+function registrationRows(rows) {
+  const map = new Map();
+  rows.forEach(person => {
+    const key = `${normalize(person.category)}|||${normalize(person.adminStatus || "BELUM_DIPUTUSKAN")}`;
+    map.set(key, (map.get(key) || 0) + 1);
+  });
+  return [...map.entries()].map(([key,count],i) => {
+    const [category,status] = key.split("|||");
+    return {"No":i+1,"Kategori":category,"Status Administrasi":statusLabel(status),"Jumlah Pelamar":count};
+  });
+}
+
+function regionRows(rows) {
+  const map = new Map();
+  rows.forEach(person => {
+    const key = [
+      normalize(person.category),
+      normalize(person.district),
+      normalize(person.village),
+      normalize(person.tps)
+    ].join("|||");
+    map.set(key, (map.get(key) || 0) + 1);
+  });
+  return [...map.entries()].map(([key,count],i) => {
+    const [category,district,village,tps] = key.split("|||");
+    return {"No":i+1,"Kategori":category,"Kecamatan":district,"Desa/Kelurahan":village,"TPS":tps,"Jumlah Pelamar":count};
+  });
+}
+
+function buildReport() {
+  const rows = getReportRows();
+  const type = $("reportType").value;
+  let data;
+  let title;
+
+  switch(type) {
+    case "all":
+      title = "Nominatif Semua Pelamar";
+      data = nominativeRows(rows);
+      break;
+    case "status":
+      title = "Nominatif Pelamar Berdasarkan Status Administrasi";
+      data = nominativeRows(rows);
+      break;
+    case "education":
+      title = "Rekapitulasi Pendidikan Pelamar MS";
+      data = educationRows(rows);
+      break;
+    case "experience":
+      title = "Rekapitulasi Pengalaman Kepemiluan MS";
+      data = experienceRows(rows);
+      break;
+    case "registration":
+      title = "Rekap Pendaftaran dan Hasil Administrasi";
+      data = registrationRows(rows);
+      break;
+    default:
+      title = "Rekapitulasi Wilayah";
+      data = regionRows(rows);
+  }
+  return {title, data, peopleCount:rows.length};
+}
+
+function filterDescription() {
+  const parts = [];
+  const fields = [
+    ["period","Periode"],["category","Kategori"],["district","Kecamatan"],
+    ["village","Desa"],["tps","TPS"],["adminStatus","Status"]
+  ];
+  fields.forEach(([id,label]) => {
+    const value = $(id).value;
+    if (value) parts.push(`${label}: ${value}`);
+  });
+  return parts.length ? parts.join(" | ") : "Semua data";
+}
+
+function reportHtml(report) {
+  if (!report.data.length) return "<p>Tidak ada data untuk ditampilkan.</p>";
+  const columns = Object.keys(report.data[0]);
+  const head = columns.map(x => `<th>${escapeHtml(x)}</th>`).join("");
+  const body = report.data.map(row =>
+    `<tr>${columns.map(col => `<td>${escapeHtml(row[col])}</td>`).join("")}</tr>`
+  ).join("");
+  return `<table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+}
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[ch]);
+}
+function printReport() {
+  const report = buildReport();
+  $("reportPrint").innerHTML = `
+    <h1>${escapeHtml(report.title)}</h1>
+    <p>SIPPA · Sistem Pendaftaran Pengawas Pemilu Adhoc</p>
+    <p>Filter: ${escapeHtml(filterDescription())}</p>
+    <p>Jumlah pelamar: ${report.peopleCount} · Tanggal cetak: ${new Date().toLocaleDateString("id-ID")}</p>
+    ${reportHtml(report)}
+  `;
+  window.print();
+}
+function downloadExcel() {
+  if (!window.XLSX) {
+    alert("Pustaka Excel belum berhasil dimuat. Periksa koneksi internet, lalu coba kembali.");
+    return;
+  }
+  const report = buildReport();
+  if (!report.data.length) {
+    alert("Tidak ada data yang dapat diunduh.");
+    return;
+  }
+  const workbook = XLSX.utils.book_new();
+  const worksheet = XLSX.utils.json_to_sheet(report.data);
+  worksheet["!cols"] = Object.keys(report.data[0]).map(key => ({
+    wch: Math.min(Math.max(key.length + 5, 14), 32)
+  }));
+  XLSX.utils.book_append_sheet(workbook, worksheet, "Laporan");
+
+  const nameMode = $("fileName").value;
+  const suffix = nameMode === "detailed"
+    ? `_${safeFileName($("category").value || "SemuaKategori")}_${safeFileName($("period").value || "SemuaPeriode")}`
+    : "";
+  const file = `SIPPA_${safeFileName(report.title)}${suffix}.xlsx`;
+  XLSX.writeFile(workbook, file);
+}
+
+$("applyFilter").addEventListener("click", applyFilters);
+$("resetFilter").addEventListener("click", () => {
+  ["period","category","district","village","tps","adminStatus"].forEach(id => $(id).value = "");
+  applyFilters();
+});
+$("downloadButton").addEventListener("click", () => {
+  if ($("format").value === "xlsx") downloadExcel();
+  else printReport();
+});
+$("previewButton").addEventListener("click", printReport);
+
+/* Memuat data jika sudah disediakan oleh integrasi aplikasi. */
+if (Array.isArray(window.SIPPA_REPORT_DATA)) {
+  setData(window.SIPPA_REPORT_DATA);
+} else {
+  updateSummary();
+  updateButtons();
+}
+</script>
+</body>
+</html>
