@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pemulihan Akun Pelamar | SIPPA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#263247}
+.layout{display:flex;min-height:100vh}
+aside{width:250px;flex-shrink:0;background:#142d4e;color:white;padding:25px 16px}
+.brand{padding:0 12px 25px;border-bottom:1px solid #ffffff25}
+.brand h2{margin:0 0 5px;font-size:25px;letter-spacing:1px}
+.brand p{margin:0;color:#c5d3e5;font-size:12px;line-height:1.5}
+.menu-title{margin:25px 12px 10px;color:#91a8c5;font-size:11px;text-transform:uppercase;letter-spacing:1px}
+nav a{display:block;color:#dce6f2;text-decoration:none;padding:12px;border-radius:8px;margin:4px 0;font-size:14px}
+nav a:hover,nav a.active{background:#25476e;color:white}
+main{flex:1;min-width:0}
+header{background:white;padding:20px 30px;border-bottom:1px solid #e5eaf1;display:flex;justify-content:space-between;align-items:center;gap:15px}
+header strong{font-size:15px}
+.role{color:#315b87;background:#eaf2fb;padding:8px 12px;border-radius:20px;font-size:12px}
+.content{padding:30px;max-width:1250px;margin:auto}
+.heading{margin-bottom:22px}
+.heading h1{margin:0 0 8px;font-size:25px;color:#183657}
+.heading p{margin:0;color:#718096;font-size:14px;line-height:1.6}
+.notice{background:#edf5ff;border:1px solid #cfe2fa;border-left:4px solid #3979b9;padding:16px 18px;border-radius:9px;margin-bottom:22px;font-size:13px;color:#294d72;line-height:1.6}
+.notice strong{display:block;margin-bottom:5px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.card,.panel{background:white;border:1px solid #e7ebf1;border-radius:12px;padding:20px;box-shadow:0 3px 12px #1b355008}
+.card span{font-size:12px;color:#78869a}
+.card h2{font-size:26px;color:#183657;margin:10px 0 4px}
+.card small{font-size:11px;color:#8793a4}
+.panel{margin-bottom:20px}
+.panel h2{font-size:17px;color:#203d5d;margin:0 0 8px}
+.panel>p{font-size:13px;color:#7a8798;line-height:1.6;margin:0 0 18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.field label{display:block;font-size:12px;color:#617087;margin-bottom:7px}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #dce3ec;border-radius:7px;background:white;color:#34445a;font-size:13px}
+.field textarea{min-height:85px;resize:vertical}
+.field.full{grid-column:1/-1}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:7px;padding:11px 15px;font-size:13px;cursor:pointer}
+.primary{background:#1d4d7a;color:white}
+.secondary{background:#edf2f7;color:#42566e}
+.danger{background:#fff0ef;color:#b34c46}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.filters input,.filters select{padding:11px 12px;border:1px solid #dce3ec;border-radius:7px;background:white;font-size:13px;min-width:175px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{padding:13px 12px;text-align:left;border-bottom:1px solid #edf0f4;font-size:13px}
+th{background:#f7f9fc;color:#617087;font-weight:600}
+td{color:#526176}
+.empty{text-align:center;padding:35px 15px;color:#8491a2}
+.empty strong{display:block;color:#53647a;margin-bottom:7px}
+.tag{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;background:#f0f2f5;color:#68778a}
+.tag.green{background:#e7f6ed;color:#287448}
+.tag.orange{background:#fff5e6;color:#99651b}
+.tag.blue{background:#eaf2fb;color:#315b87}
+.tag.red{background:#fff0ef;color:#b34c46}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.step{background:#f8fafc;border:1px solid #e8edf3;border-radius:9px;padding:15px}
+.step strong{display:block;color:#314c6b;font-size:13px;margin-bottom:7px}
+.step p{font-size:12px;color:#718096;line-height:1.5;margin:0}
+.help{font-size:11px;color:#8491a2;line-height:1.5;margin-top:6px}
+.footer-note{font-size:12px;color:#8491a2;line-height:1.6;margin-top:15px}
+@media(max-width:900px){.cards,.steps{grid-template-columns:1fr}}
+@media(max-width:850px){.layout{display:block}aside{width:100%}nav{display:grid;grid-template-columns:repeat(2,1fr)}.content{padding:20px 15px}header{padding:16px}}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}header{align-items:flex-start;flex-direction:column}.field input,.field select{width:100%}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">
+    <h2>SIPPA</h2>
+    <p>Sistem Pendaftaran Pengawas Pemilu Adhoc</p>
+  </div>
+  <div class="menu-title">Menu Admin Kabupaten</div>
+  <nav>
+    <a href="index.html">Dashboard</a>
+    <a href="pelamar.html">Data Pelamar</a>
+    <a href="pendaftaran.html">Data Pendaftaran</a>
+    <a href="periode.html">Periode Rekrutmen</a>
+    <a href="wilayah.html">Wilayah dan TPS</a>
+    <a href="verifikasi.html">Verifikasi Administrasi</a>
+    <a href="tim-verifikasi.html">Tim Verifikasi</a>
+    <a class="active" href="pemulihan-akun.html">Pemulihan Akun</a>
+    <a href="admin-kecamatan.html">Admin Kecamatan</a>
+    <a href="laporan.html">Laporan</a>
+    <a href="pengaturan.html">Pengaturan</a>
+  </nav>
+</aside>
+
+<main>
+<header>
+  <strong>Portal Admin Kabupaten</strong>
+  <span class="role">ADMIN KABUPATEN</span>
+</header>
+
+<div class="content">
+  <div class="heading">
+    <h1>Pemulihan Akun Pelamar</h1>
+    <p>Pengelolaan permintaan bantuan akses akun bagi pelamar SIPPA.</p>
+  </div>
+
+  <div class="notice">
+    <strong>Keamanan akun pelamar</strong>
+    Admin tidak boleh meminta atau melihat kata sandi lama pelamar.
+    Identitas pemohon harus diverifikasi sebelum proses pemulihan dilakukan.
+    Kode OTP harus dikirim melalui saluran yang terdaftar dan tidak boleh dibagikan kepada pihak lain.
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <span>Total Permintaan</span>
+      <h2 id="totalRequests">0</h2>
+      <small>Permintaan pemulihan tercatat</small>
+    </div>
+    <div class="card">
+      <span>Menunggu Verifikasi</span>
+      <h2 id="pendingRequests">0</h2>
+      <small>Belum diperiksa Admin</small>
+    </div>
+    <div class="card">
+      <span>Selesai Diproses</span>
+      <h2 id="completedRequests">0</h2>
+      <small>Permintaan telah diselesaikan</small>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2>Catat Permintaan Pemulihan</h2>
+    <p>Gunakan bagian ini untuk mencatat permintaan bantuan yang disampaikan pelamar kepada Admin Kabupaten.</p>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Nama Pelamar</label>
+        <input id="applicantName" placeholder="Nama sesuai profil pelamar">
+      </div>
+      <div class="field">
+        <label>NIK atau Nomor Pendaftaran</label>
+        <input id="identity" placeholder="Identitas untuk pencarian akun">
+      </div>
+      <div class="field">
+        <label>Jenis Kendala</label>
+        <select id="problem">
+          <option value="">Pilih jenis kendala</option>
+          <option>Lupa kata sandi</option>
+          <option>Nomor telepon berubah</option>
+          <option>Email tidak dapat diakses</option>
+          <option>Akun tidak dapat dibuka</option>
+          <option>Kendala lainnya</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Kontak Terdaftar</label>
+        <input id="contact" placeholder="Nomor telepon atau email terdaftar">
+      </div>
+      <div class="field full">
+        <label>Catatan Permintaan</label>
+        <textarea id="notes" placeholder="Jelaskan kendala yang disampaikan pelamar"></textarea>
+      </div>
+    </div>
+
+    <div class="help">Jangan memasukkan kata sandi, kode OTP, atau informasi rahasia lainnya ke dalam catatan.</div>
+    <div class="actions">
+      <button class="primary" onclick="addRequest()">Catat Permintaan</button>
+      <button class="secondary" onclick="clearForm()">Kosongkan Formulir</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Daftar Permintaan Pemulihan</h2>
+    <p>Admin dapat memeriksa status permintaan dan mencatat tindak lanjutnya.</p>
+
+    <div class="filters">
+      <input type="search" id="search" placeholder="Cari nama atau identitas...">
+      <select id="statusFilter">
+        <option value="">Semua status</option>
+        <option>Menunggu verifikasi</option>
+        <option>Identitas terverifikasi</option>
+        <option>Proses pemulihan</option>
+        <option>Selesai</option>
+        <option>Ditolak</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Nama Pelamar</th>
+            <th>Identitas</th>
+            <th>Kendala</th>
+            <th>Tanggal</th>
+            <th>Status</th>
+            <th>Tindak Lanjut</th>
+          </tr>
+        </thead>
+        <tbody id="requestBody">
+          <tr><td colspan="7" class="empty"><strong>Belum ada permintaan</strong>Permintaan pemulihan akun akan ditampilkan di sini.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footer-note">Data pada halaman ini hanya simulasi dan tersimpan sementara di browser selama halaman belum dimuat ulang.</div>
+  </section>
+
+  <section class="panel">
+    <h2>Alur Pemulihan Akun</h2>
+    <p>Prosedur yang direncanakan untuk menjaga keamanan akun pelamar.</p>
+    <div class="steps">
+      <div class="step">
+        <strong>1. Penerimaan Permintaan</strong>
+        <p>Pelamar menyampaikan kendala akses akun melalui mekanisme bantuan yang tersedia.</p>
+      </div>
+      <div class="step">
+        <strong>2. Verifikasi Identitas</strong>
+        <p>Admin mencocokkan identitas pemohon dengan data akun yang terdaftar.</p>
+      </div>
+      <div class="step">
+        <strong>3. Pemulihan Akses</strong>
+        <p>Sistem mengirim kode OTP sekali pakai ke kontak terdaftar untuk membantu pelamar membuat kata sandi baru.</p>
+      </div>
+    </div>
+    <div class="footer-note">
+      Prototipe ini belum mengirim OTP, mengubah kata sandi, atau melakukan verifikasi identitas secara nyata.
+      Fitur tersebut memerlukan autentikasi dan integrasi backend.
+    </div>
+  </section>
+</div>
+</main>
+</div>
+
+<script>
+let requests=[];
+
+function addRequest(){
+  const name=document.getElementById("applicantName").value.trim();
+  const identity=document.getElementById("identity").value.trim();
+  const problem=document.getElementById("problem").value;
+  const contact=document.getElementById("contact").value.trim();
+  const notes=document.getElementById("notes").value.trim();
+
+  if(!name||!identity||!problem||!contact){
+    alert("Lengkapi nama, identitas, jenis kendala, dan kontak terdaftar.");
+    return;
+  }
+
+  requests.push({
+    id:Date.now(),
+    name,identity,problem,contact,notes,
+    date:new Date().toLocaleDateString("id-ID"),
+    status:"Menunggu verifikasi"
+  });
+
+  clearForm();
+  render();
+  alert("Permintaan berhasil dicatat dalam simulasi.");
+}
+
+function clearForm(){
+  ["applicantName","identity","problem","contact","notes"].forEach(id=>{
+    document.getElementById(id).value="";
+  });
+}
+
+function updateStatus(id){
+  const item=requests.find(r=>r.id===id);
+  if(!item)return;
+
+  const options=[
+    "Menunggu verifikasi",
+    "Identitas terverifikasi",
+    "Proses pemulihan",
+    "Selesai",
+    "Ditolak"
+  ];
+  const choice=prompt(
+    "Pilih status dengan memasukkan nomor:\n"+
+    options.map((s,i)=>(i+1)+". "+s).join("\n")
+  );
+  const index=Number(choice)-1;
+  if(!Number.isInteger(index)||index<0||index>=options.length)return;
+
+  item.status=options[index];
+  render();
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function render(){
+  const keyword=document.getElementById("search").value.toLowerCase();
+  const filter=document.getElementById("statusFilter").value;
+
+  const filtered=requests.filter(r=>
+    (r.name.toLowerCase().includes(keyword)||r.identity.toLowerCase().includes(keyword))&&
+    (!filter||r.status===filter)
+  );
+
+  const body=document.getElementById("requestBody");
+  body.innerHTML=filtered.length?filtered.map((r,i)=>`
+    <tr>
+      <td>${i+1}</td>
+      <td>${escapeHTML(r.name)}</td>
+      <td>${escapeHTML(r.identity)}</td>
+      <td>${escapeHTML(r.problem)}</td>
+      <td>${r.date}</td>
+      <td><span class="tag ${r.status==="Selesai"?"green":r.status==="Ditolak"?"red":r.status==="Menunggu verifikasi"?"orange":"blue"}">${r.status}</span></td>
+      <td><button class="secondary" onclick="updateStatus(${r.id})">Perbarui Status</button></td>
+    </tr>
+  `).join(""):`<tr><td colspan="7" class="empty"><strong>Tidak ada permintaan ditemukan</strong>Belum ada data yang sesuai dengan pencarian.</td></tr>`;
+
+  document.getElementById("totalRequests").textContent=requests.length;
+  document.getElementById("pendingRequests").textContent=requests.filter(r=>r.status==="Menunggu verifikasi").length;
+  document.getElementById("completedRequests").textContent=requests.filter(r=>r.status==="Selesai").length;
+}
+
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("statusFilter").addEventListener("change",render);
+render();
+</script>
+</body>
+</html>
