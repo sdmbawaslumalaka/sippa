@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b32">
+<title>Notifikasi Pelamar | SIPPA</title>
+
+<style>
+:root{
+  --green:#123b32;
+  --green2:#205c49;
+  --gold:#d8b66a;
+  --bg:#f4f7f5;
+  --text:#263b33;
+  --muted:#718078;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:var(--green);color:white;padding:15px 6%;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:43px;height:43px;border:2px solid var(--gold);border-radius:11px;display:grid;place-items:center;color:#e5c77f;font-size:23px;font-weight:bold}
+.brand h1{font-size:21px;letter-spacing:2px}
+.brand p{font-size:11px;color:#d3e2d9}
+header a{color:#e5eee8;text-decoration:none;font-size:12px}
+.layout{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 73px)}
+.sidebar{background:white;border-right:1px solid #e3eae5;padding:25px 16px}
+.profile-mini{text-align:center;padding:10px 5px 24px;border-bottom:1px solid #e7ece8;margin-bottom:18px}
+.avatar{width:62px;height:62px;border-radius:50%;background:#e8f1eb;display:grid;place-items:center;margin:0 auto 10px;color:var(--green);font-size:27px}
+.profile-mini h3{font-size:14px;color:var(--green)}
+.profile-mini p{font-size:11px;color:var(--muted)}
+.menu-title{font-size:10px;color:#a0aaa3;letter-spacing:1px;margin:18px 10px 8px;font-weight:bold}
+.menu a{display:block;padding:11px 12px;margin-bottom:4px;color:#52645a;text-decoration:none;border-radius:8px;font-size:12px}
+.menu a.active,.menu a:hover{background:#edf5ef;color:#174638;font-weight:bold}
+main{padding:30px;max-width:1050px;width:100%;margin:auto}
+.breadcrumb{font-size:11px;color:var(--muted);margin-bottom:18px}
+.heading{margin-bottom:22px}
+.heading h2{font-size:25px;color:var(--green)}
+.heading p{font-size:13px;color:var(--muted);margin-top:5px}
+.card{background:white;border:1px solid #e3ebe5;border-radius:13px;padding:22px;margin-bottom:15px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar p{font-size:12px;color:var(--muted)}
+button{border:0;border-radius:8px;padding:10px 14px;background:#174638;color:white;font-size:11px;font-weight:bold;cursor:pointer}
+button.secondary{background:white;color:#174638;border:1px solid #174638}
+.notice-item{display:flex;gap:15px;padding:17px 0;border-bottom:1px solid #edf0ed}
+.notice-item:last-child{border-bottom:0}
+.notice-icon{width:42px;height:42px;flex-shrink:0;border-radius:11px;background:#edf5ef;display:grid;place-items:center;font-size:19px}
+.notice-content{flex:1}
+.notice-content h3{font-size:13px;color:var(--green);margin-bottom:4px}
+.notice-content p{font-size:12px;color:#64736a;line-height:1.7}
+.notice-content small{display:block;color:#929d95;font-size:10px;margin-top:7px}
+.tag{display:inline-block;padding:4px 9px;border-radius:20px;font-size:9px;font-weight:bold;margin-top:8px}
+.tag.info{background:#e8f0fa;color:#315d89}
+.tag.warning{background:#fff4db;color:#88631b}
+.tag.success{background:#e5f4e9;color:#23643b}
+.tag.read{background:#edf0ee;color:#637067}
+.empty{text-align:center;padding:35px 15px;color:var(--muted);font-size:12px}
+.empty strong{display:block;font-size:14px;color:var(--green);margin-bottom:5px}
+footer{background:#0d3028;color:#cbdcd1;text-align:center;padding:20px;font-size:11px}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr}
+.sidebar{border-right:0;border-bottom:1px solid #e3eae5;padding:12px}
+.profile-mini{display:none}
+.menu{display:flex;overflow-x:auto;gap:5px}
+.menu-title{display:none}
+.menu a{white-space:nowrap}
+main{padding:22px 15px}
+}
+@media(max-width:550px){
+.card{padding:16px}
+.heading h2{font-size:22px}
+.notice-item{gap:10px}
+.notice-icon{width:35px;height:35px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <h1>SIPPA</h1>
+      <p>Notifikasi Pelamar</p>
+    </div>
+  </div>
+  <a href="dashboard.html">← Dashboard</a>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="profile-mini">
+    <div class="avatar">👤</div>
+    <h3>Contoh Pelamar</h3>
+    <p>Mode simulasi</p>
+  </div>
+
+  <div class="menu-title">MENU UTAMA</div>
+  <nav class="menu">
+    <a href="dashboard.html">▦ Dashboard</a>
+    <a href="profil.html">♙ Profil Pelamar</a>
+    <a href="pengalaman.html">▤ Riwayat Pengalaman</a>
+    <a href="pendaftaran.html">✚ Formulir Pendaftaran</a>
+    <a href="tinjau.html">▣ Tinjau Pendaftaran</a>
+    <a href="status.html">◷ Status Pendaftaran</a>
+    <a href="notifikasi.html" class="active">♧ Notifikasi</a>
+  </nav>
+
+  <div class="menu-title">AKUN</div>
+  <nav class="menu">
+    <a href="index.html">↪ Keluar</a>
+  </nav>
+</aside>
+
+<main>
+
+  <div class="breadcrumb">Portal Pelamar / Notifikasi</div>
+
+  <div class="heading">
+    <h2>Notifikasi</h2>
+    <p>Informasi perkembangan pendaftaran dan pemeriksaan administrasi Anda.</p>
+  </div>
+
+  <section class="card">
+    <div class="toolbar">
+      <p>Daftar pemberitahuan untuk pelamar.</p>
+      <button type="button" class="secondary" id="markAll">
+        Tandai Semua Dibaca
+      </button>
+    </div>
+
+    <div id="notificationList">
+
+      <article class="notice-item">
+        <div class="notice-icon">📨</div>
+        <div class="notice-content">
+          <h3>Pendaftaran Berhasil Diterima</h3>
+          <p>
+            Pendaftaran Anda telah diterima oleh sistem.
+            Silakan periksa kembali informasi pendaftaran melalui
+            halaman Status Pendaftaran.
+          </p>
+          <span class="tag success">Pendaftaran</span>
+          <small>Contoh pemberitahuan · Belum dibaca</small>
+        </div>
+      </article>
+
+      <article class="notice-item">
+        <div class="notice-icon">📋</div>
+        <div class="notice-content">
+          <h3>Pemeriksaan Berkas Sedang Berlangsung</h3>
+          <p>
+            Berkas persyaratan fisik yang Anda serahkan kepada panitia
+            sedang dalam proses pemeriksaan administrasi.
+          </p>
+          <span class="tag info">Pemeriksaan</span>
+          <small>Contoh pemberitahuan · Belum dibaca</small>
+        </div>
+      </article>
+
+      <article class="notice-item">
+        <div class="notice-icon">⚠️</div>
+        <div class="notice-content">
+          <h3>Perbaikan Dokumen Diperlukan</h3>
+          <p>
+            Terdapat dokumen yang perlu diperbaiki.
+            Silakan periksa status dan informasi dokumen melalui
+            halaman Status Pendaftaran serta ikuti petunjuk panitia.
+          </p>
+          <span class="tag warning">Perlu Perbaikan</span>
+          <small>Contoh pemberitahuan · Sudah dibaca</small>
+        </div>
+      </article>
+
+      <article class="notice-item">
+        <div class="notice-icon">✓</div>
+        <div class="notice-content">
+          <h3>Pemeriksaan Administrasi Selesai</h3>
+          <p>
+            Pemeriksaan administrasi pendaftaran Anda telah selesai.
+            Silakan melihat informasi hasil pemeriksaan melalui
+            halaman Status Pendaftaran.
+          </p>
+          <span class="tag success">Administrasi</span>
+          <small>Contoh pemberitahuan · Sudah dibaca</small>
+        </div>
+      </article>
+
+    </div>
+
+    <div id="emptyMessage" class="empty" hidden>
+      <strong>Belum Ada Notifikasi</strong>
+      Pemberitahuan akan ditampilkan apabila terdapat informasi
+      terkait pendaftaran Anda.
+    </div>
+
+  </section>
+
+  <div class="card">
+    <h3 style="font-size:14px;color:#123b32;margin-bottom:8px">
+      Informasi Notifikasi
+    </h3>
+    <p style="font-size:11px;color:#718078;line-height:1.8">
+      Notifikasi SIPPA hanya berkaitan dengan pendaftaran dan
+      pemeriksaan administrasi. Aplikasi tidak mengelola nilai CAT,
+      wawancara, keputusan pleno, maupun hasil seleksi akhir.
+    </p>
+  </div>
+
+  <div class="card" style="background:#fff8e9;border-color:#eddfbd">
+    <p style="font-size:11px;color:#765e2d;line-height:1.8">
+      <strong>Informasi prototipe:</strong>
+      Semua pemberitahuan di halaman ini merupakan contoh tampilan.
+      Belum ada pengiriman notifikasi otomatis atau penyimpanan
+      status baca ke database.
+    </p>
+  </div>
+
+</main>
+</div>
+
+<footer>
+  <strong>SIPPA — Sistem Pendaftaran Pengawas Pemilu Adhoc</strong>
+  <br>Prototipe Inovasi Digital | 2026
+</footer>
+
+<script>
+const markAll = document.getElementById("markAll");
+const notificationList = document.getElementById("notificationList");
+const emptyMessage = document.getElementById("emptyMessage");
+
+markAll.addEventListener("click",function(){
+  const items = notificationList.querySelectorAll(".notice-item");
+
+  if(items.length === 0){
+    emptyMessage.hidden = false;
+    return;
+  }
+
+  items.forEach(item => {
+    const small = item.querySelector("small");
+    small.textContent = "Contoh pemberitahuan · Sudah dibaca";
+
+    const tag = item.querySelector(".tag");
+    if(tag) tag.classList.remove("warning");
+  });
+
+  alert("Simulasi: semua notifikasi ditandai sudah dibaca.");
+});
+</script>
+
+</body>
+</html>
