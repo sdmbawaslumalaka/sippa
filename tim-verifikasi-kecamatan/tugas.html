@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tugas Saya | SIPPA</title>
+<style>
+:root{--navy:#142b4a;--blue:#1d4e89;--gold:#d8a83e;--bg:#f3f6fa;--ink:#243247;--muted:#718096;--line:#e5eaf1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:var(--navy);color:white;padding:24px 16px;flex-shrink:0}
+.brand{display:flex;gap:11px;align-items:center;padding:0 8px 22px;border-bottom:1px solid #ffffff24}
+.logo{width:41px;height:41px;border-radius:12px;background:var(--gold);display:grid;place-items:center;color:var(--navy);font-weight:900}
+.brand b{font-size:18px}.brand small{display:block;color:#c4d1e1;font-size:10px}
+.navlabel{font-size:10px;letter-spacing:1.4px;color:#9fb0c5;margin:24px 10px 9px}
+.nav a{display:flex;gap:11px;padding:11px 12px;margin:4px 0;border-radius:8px;color:#d8e2ee;text-decoration:none;font-size:13px}
+.nav a.active,.nav a:hover{background:#ffffff19;color:white}
+.nav span{width:18px;text-align:center}
+.side-note{margin:30px 5px 0;padding:12px;border:1px solid #ffffff25;border-radius:9px;color:#c4d1e1;font-size:11px;line-height:1.6}
+main{flex:1;min-width:0}
+.topbar{height:68px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px}
+.crumb{font-size:12px;color:var(--muted)}
+.user{font-size:12px;display:flex;align-items:center;gap:9px}
+.avatar{width:35px;height:35px;border-radius:50%;background:#e8eef6;color:var(--blue);display:grid;place-items:center;font-weight:800}
+.content{max-width:1400px;margin:auto;padding:29px 32px}
+.heading{display:flex;justify-content:space-between;gap:18px;align-items:flex-start}
+.eyebrow{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+.heading h1{font-size:26px;color:var(--navy);margin:7px 0}
+.heading p{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
+.scope{background:#eaf1fa;color:var(--blue);border:1px solid #d6e3f3;padding:10px 13px;border-radius:8px;font-size:12px;font-weight:700}
+.notice{margin:20px 0;background:#fff8e9;border:1px solid #f1dfb7;border-left:4px solid var(--gold);padding:12px 15px;border-radius:8px;color:#70531c;font-size:12px;line-height:1.6}
+.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:19px;margin-bottom:17px;box-shadow:0 3px 12px #182b4609}
+.panel h2{font-size:15px;color:var(--navy);margin:0 0 6px}
+.sub{font-size:11px;color:var(--muted);margin:0 0 16px;line-height:1.5}
+.filters{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:11px;align-items:end}
+.field label{display:block;font-size:11px;color:#58677b;font-weight:700;margin-bottom:6px}
+.field input,.field select{width:100%;height:39px;border:1px solid #d8e0ea;border-radius:7px;padding:0 10px;font-size:12px;background:white;color:var(--ink)}
+.btn{min-height:38px;border:0;border-radius:7px;background:var(--blue);color:white;font-size:12px;font-weight:700;padding:0 14px;cursor:pointer}
+.btn.secondary{background:#edf2f8;color:var(--blue);border:1px solid #dce5ef}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:16px 0}
+.metric{background:white;border:1px solid var(--line);border-radius:11px;padding:16px}
+.metric small{font-size:11px;color:var(--muted)}
+.metric strong{display:block;font-size:26px;color:var(--navy);margin:9px 0 3px}
+.metric span{font-size:10px;color:var(--muted)}
+.tablewrap{overflow:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;min-width:850px}
+th{background:#f5f7fa;color:#59677a;font-size:11px;text-align:left;padding:12px 10px;white-space:nowrap}
+td{border-top:1px solid var(--line);padding:13px 10px;font-size:12px;color:#536176}
+.emptycell{text-align:center;padding:32px 15px;color:var(--muted);line-height:1.7}
+.badge{display:inline-block;padding:5px 8px;border-radius:6px;background:#f1f3f6;color:#647184;font-size:10px}
+.badge.blue{background:#eaf1fa;color:var(--blue)}
+.badge.gold{background:#fff5df;color:#8a6418}
+.badge.green{background:#e9f6ef;color:#16734f}
+.empty{border:1px dashed #cbd5e1;background:#fafbfd;border-radius:9px;padding:20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}
+.footer{text-align:center;color:#8995a5;font-size:10px;padding:20px 0 5px}
+@media(max-width:950px){.filters{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+.layout{display:block}.sidebar{width:100%;padding:14px}.brand{padding-bottom:12px}
+.nav{display:flex;overflow:auto;gap:4px}.navlabel,.side-note{display:none}
+.nav a{white-space:nowrap;padding:9px}.topbar{padding:0 15px}
+.content{padding:21px 14px}.heading{display:block}.scope{display:inline-block;margin-top:12px}
+.filters{grid-template-columns:1fr}.grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+<div class="brand"><div class="logo">S</div><div><b>SIPPA</b><small>Sistem Pendaftaran Pengawas Pemilu Adhoc</small></div></div>
+<div class="navlabel">MENU TIM VERIFIKASI</div>
+<nav class="nav">
+<a href="index.html"><span>▦</span>Dashboard</a>
+<a class="active" href="tugas.html"><span>♙</span>Tugas Saya</a>
+<a href="riwayat.html"><span>◷</span>Riwayat Pemeriksaan</a>
+<a href="pengaturan.html"><span>⚙</span>Pengaturan Akun</a>
+</nav>
+<div class="side-note">Anda hanya dapat melihat pelamar yang ditugaskan kepada akun Anda. Penugasan dikelola oleh Admin Kecamatan.</div>
+</aside>
+
+<main>
+<header class="topbar">
+<div class="crumb">SIPPA / Tim Verifikasi Kecamatan / Tugas Saya</div>
+<div class="user"><div class="avatar">TV</div><div><b>Tim Verifikasi</b><br><span style="color:#8491a2">Kecamatan penugasan</span></div></div>
+</header>
+
+<div class="content">
+<div class="heading">
+<div>
+<div class="eyebrow">Daftar Penugasan</div>
+<h1>Tugas Saya</h1>
+<p>Daftar pelamar yang ditugaskan kepada Anda untuk pemeriksaan administrasi awal.</p>
+</div>
+<div class="scope">⌖ Kecamatan penugasan</div>
+</div>
+
+<div class="notice">
+<b>Catatan prototipe:</b> Daftar tugas belum terhubung ke basis data. Tidak ada identitas pelamar contoh yang ditampilkan. Dalam sistem operasional, daftar ini wajib difilter berdasarkan akun anggota yang sedang masuk.
+</div>
+
+<div class="grid">
+<div class="metric"><small>Total tugas diberikan</small><strong>—</strong><span>Penugasan pribadi</span></div>
+<div class="metric"><small>Belum dimulai</small><strong>—</strong><span>Belum ada pemeriksaan</span></div>
+<div class="metric"><small>Dalam proses / selesai</small><strong>—</strong><span>Status pekerjaan pribadi</span></div>
+</div>
+
+<section class="panel">
+<h2>Filter Tugas</h2>
+<p class="sub">Cari dan kelompokkan tugas yang diberikan kepada akun Anda.</p>
+<div class="filters">
+<div class="field">
+<label for="search">Cari nama pelamar</label>
+<input id="search" type="search" placeholder="Masukkan nama pelamar">
+</div>
+<div class="field">
+<label for="category">Kategori</label>
+<select id="category">
+<option value="">Semua kategori</option>
+<option value="PKD">Panwaslu Desa (PKD)</option>
+<option value="PTPS">Pengawas TPS (PTPS)</option>
+</select>
+</div>
+<div class="field">
+<label for="status">Status tugas</label>
+<select id="status">
+<option value="">Semua status</option>
+<option value="pending">Belum dimulai</option>
+<option value="process">Sedang diperiksa</option>
+<option value="done">Selesai diperiksa</option>
+</select>
+</div>
+<button class="btn" type="button" onclick="filterInfo()">Terapkan</button>
+</div>
+
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>No.</th><th>Nama Pelamar</th><th>Kategori</th><th>Desa</th>
+<th>TPS</th><th>Tanggal Penugasan</th><th>Status Tugas</th><th>Tindakan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="emptycell" colspan="8">
+<b>Belum ada tugas yang diberikan.</b><br>
+Daftar akan terisi setelah Admin Kecamatan memberikan penugasan melalui sistem.
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="panel">
+<h2>Informasi Alur Pemeriksaan</h2>
+<p class="sub">Setiap penugasan dikerjakan secara individual dan hasilnya disampaikan kepada Admin Kecamatan untuk ditinjau.</p>
+<div class="empty">
+<b>1. Buka tugas yang diberikan</b><br>
+Periksa identitas dan kategori pelamar sesuai penugasan.<br><br>
+<b>2. Periksa dokumen fisik</b><br>
+Cocokkan dokumen yang diserahkan kepada panitia dengan persyaratan yang berlaku.<br><br>
+<b>3. Periksa pengalaman kepemiluan</b><br>
+Periksa setiap baris pengalaman secara terpisah berdasarkan bukti fisik.<br><br>
+<b>4. Simpan hasil pemeriksaan awal</b><br>
+Hasil pemeriksaan dapat disimpan sementara dan dilanjutkan kemudian.<br><br>
+<b>5. Kirim untuk ditinjau Admin Kecamatan</b><br>
+Admin Kecamatan melakukan pemeriksaan ulang dan menetapkan hasil akhir administrasi.
+</div>
+</section>
+
+<div class="notice">
+<b>Ingat:</b> Anggota Tim Verifikasi tidak menetapkan status akhir administrasi MS/TMS, tidak mengubah identitas pelamar, tidak mengalihkan tugas, dan tidak mengakses pekerjaan anggota lain.
+</div>
+
+<div class="footer">SIPPA • Rancangan prototipe independen • Data penugasan belum terhubung ke backend.</div>
+</div>
+</main>
+</div>
+
+<script>
+function filterInfo(){
+ alert('Filter belum aktif karena data penugasan belum terhubung ke basis data.');
+}
+</script>
+</body>
+</html>
