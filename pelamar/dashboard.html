@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b32">
+<title>Dashboard Pelamar | SIPPA</title>
+
+<style>
+:root{
+  --green:#123b32;
+  --green2:#205c49;
+  --gold:#d8b66a;
+  --bg:#f4f7f5;
+  --text:#263b33;
+  --muted:#718078;
+  --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+header{
+  background:var(--green);
+  color:white;
+  padding:15px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+  width:43px;height:43px;
+  border:2px solid var(--gold);
+  border-radius:11px;
+  display:grid;place-items:center;
+  color:#e5c77f;font-size:23px;font-weight:bold;
+}
+.brand h1{font-size:21px;letter-spacing:2px}
+.brand p{font-size:11px;color:#d3e2d9}
+.header-links{display:flex;gap:18px}
+.header-links a{
+  color:#e5eee8;text-decoration:none;font-size:12px;
+}
+.layout{
+  display:grid;
+  grid-template-columns:235px 1fr;
+  min-height:calc(100vh - 73px);
+}
+.sidebar{
+  background:#fff;
+  border-right:1px solid #e3eae5;
+  padding:25px 16px;
+}
+.profile-mini{
+  text-align:center;
+  padding:10px 5px 24px;
+  border-bottom:1px solid #e7ece8;
+  margin-bottom:18px;
+}
+.avatar{
+  width:62px;height:62px;
+  border-radius:50%;
+  background:#e8f1eb;
+  display:grid;place-items:center;
+  margin:0 auto 10px;
+  color:var(--green);font-size:27px;
+}
+.profile-mini h3{font-size:14px;color:var(--green)}
+.profile-mini p{font-size:11px;color:var(--muted)}
+.menu-title{
+  font-size:10px;
+  color:#a0aaa3;
+  letter-spacing:1px;
+  margin:18px 10px 8px;
+  font-weight:bold;
+}
+.menu a{
+  display:block;
+  padding:11px 12px;
+  margin-bottom:4px;
+  color:#52645a;
+  text-decoration:none;
+  border-radius:8px;
+  font-size:12px;
+}
+.menu a.active,.menu a:hover{
+  background:#edf5ef;
+  color:#174638;
+  font-weight:bold;
+}
+main{padding:30px 32px;max-width:1300px;width:100%;margin:auto}
+.breadcrumb{font-size:11px;color:var(--muted);margin-bottom:17px}
+.welcome{
+  background:linear-gradient(120deg,#123b32,#24634f);
+  color:white;
+  padding:28px 30px;
+  border-radius:15px;
+  margin-bottom:25px;
+}
+.welcome h2{font-size:24px;margin-bottom:6px}
+.welcome p{font-size:13px;color:#e0eee7}
+.welcome .demo{
+  display:inline-block;
+  margin-top:12px;
+  border:1px solid #d8b66a;
+  border-radius:20px;
+  padding:4px 11px;
+  font-size:10px;
+  color:#f0d99f;
+}
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:24px 0 14px;
+}
+.section-heading h3{font-size:17px;color:var(--green)}
+.section-heading span{font-size:11px;color:var(--muted)}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.stat{
+  background:white;
+  border:1px solid #e3ebe5;
+  border-radius:12px;
+  padding:19px;
+}
+.stat .icon{font-size:23px;margin-bottom:8px}
+.stat p{font-size:11px;color:var(--muted)}
+.stat h3{font-size:19px;color:var(--green);margin-top:3px}
+.content-grid{
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:17px;
+  margin-top:20px;
+}
+.card{
+  background:white;
+  border:1px solid #e3ebe5;
+  border-radius:12px;
+  padding:21px;
+}
+.card h3{font-size:15px;color:var(--green);margin-bottom:15px}
+.progress-label{
+  display:flex;justify-content:space-between;
+  font-size:12px;margin-bottom:8px;
+}
+.progress{
+  height:9px;background:#eaf0eb;
+  border-radius:20px;overflow:hidden;
+}
+.progress-fill{
+  height:100%;width:0%;
+  background:#347b5c;border-radius:20px;
+}
+.empty{
+  padding:18px;
+  text-align:center;
+  background:#f7f9f7;
+  border-radius:9px;
+  color:var(--muted);
+  font-size:12px;
+}
+.period{
+  border:1px solid #e5ece7;
+  padding:13px;
+  border-radius:9px;
+  margin-bottom:10px;
+}
+.period strong{display:block;color:var(--green);font-size:13px}
+.period span{font-size:11px;color:var(--muted)}
+.notice{
+  margin-top:20px;
+  padding:16px;
+  background:#fff8e9;
+  border:1px solid #eddfbd;
+  border-radius:10px;
+  color:#765e2d;
+  font-size:11px;
+  line-height:1.8;
+}
+footer{
+  background:#0d3028;
+  color:#cbdcd1;
+  text-align:center;
+  padding:19px;
+  font-size:11px;
+}
+@media(max-width:850px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{border-right:0;border-bottom:1px solid #e3eae5;padding:12px}
+  .profile-mini{display:none}
+  .menu{display:flex;overflow-x:auto;gap:5px}
+  .menu-title{display:none}
+  .menu a{white-space:nowrap}
+  main{padding:23px 16px}
+}
+@media(max-width:600px){
+  .header-links{gap:10px}
+  .header-links a{font-size:10px}
+  .brand h1{font-size:18px}
+  .stats{grid-template-columns:1fr}
+  .content-grid{grid-template-columns:1fr}
+  .welcome{padding:24px 20px}
+  .welcome h2{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <h1>SIPPA</h1>
+      <p>Dashboard Pelamar</p>
+    </div>
+  </div>
+  <div class="header-links">
+    <a href="index.html">Portal Pelamar</a>
+    <a href="../index.html">Beranda</a>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="profile-mini">
+    <div class="avatar">👤</div>
+    <h3>Contoh Pelamar</h3>
+    <p>Akun simulasi</p>
+  </div>
+
+  <div class="menu-title">MENU UTAMA</div>
+  <nav class="menu">
+    <a href="dashboard.html" class="active">▦ Dashboard</a>
+    <a href="profil.html">♙ Profil Pelamar</a>
+    <a href="pengalaman.html">▤ Riwayat Pengalaman</a>
+    <a href="pendaftaran.html">✚ Formulir Pendaftaran</a>
+    <a href="status.html">◷ Status Pendaftaran</a>
+    <a href="notifikasi.html">♧ Notifikasi</a>
+  </nav>
+
+  <div class="menu-title">AKUN</div>
+  <nav class="menu">
+    <a href="index.html">↪ Keluar</a>
+  </nav>
+</aside>
+
+<main>
+
+  <div class="breadcrumb">Portal Pelamar / Dashboard</div>
+
+  <section class="welcome">
+    <h2>Selamat Datang, Contoh Pelamar!</h2>
+    <p>
+      Ini merupakan halaman utama untuk memantau profil,
+      pengalaman kepemiluan, dan proses pendaftaran Anda.
+    </p>
+    <span class="demo">MODE SIMULASI — DATA CONTOH</span>
+  </section>
+
+  <div class="section-heading">
+    <h3>Ringkasan Akun</h3>
+    <span>Informasi simulasi</span>
+  </div>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="icon">👤</div>
+      <p>Kelengkapan Profil</p>
+      <h3>Belum diisi</h3>
+    </div>
+
+    <div class="stat">
+      <div class="icon">📋</div>
+      <p>Jumlah Pengalaman</p>
+      <h3>0 Riwayat</h3>
+    </div>
+
+    <div class="stat">
+      <div class="icon">📝</div>
+      <p>Jumlah Pendaftaran</p>
+      <h3>0 Pendaftaran</h3>
+    </div>
+  </section>
+
+  <section class="content-grid">
+
+    <div class="card">
+      <h3>Kelengkapan Data Pelamar</h3>
+      <div class="progress-label">
+        <span>Profil dan data pribadi</span>
+        <strong>0%</strong>
+      </div>
+      <div class="progress">
+        <div class="progress-fill"></div>
+      </div>
+      <p style="font-size:11px;color:#718078;margin-top:13px">
+        Lengkapi profil dan riwayat pengalaman
+        sebelum melakukan pendaftaran.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Periode Rekrutmen</h3>
+      <div class="empty">
+        Belum ada periode rekrutmen yang ditampilkan.
+      </div>
+    </div>
+
+  </section>
+
+  <section class="content-grid">
+
+    <div class="card">
+      <h3>Riwayat Pendaftaran</h3>
+      <div class="empty">
+        Belum terdapat data pendaftaran.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Informasi dan Pemberitahuan</h3>
+      <div class="empty">
+        Belum ada pemberitahuan baru.
+      </div>
+    </div>
+
+  </section>
+
+  <div class="notice">
+    <strong>Informasi prototipe:</strong>
+    Dashboard ini masih menggunakan data simulasi.
+    Login, pengambilan data profil, dan penyimpanan
+    belum diaktifkan. Jangan masukkan data pribadi sebenarnya.
+  </div>
+
+</main>
+</div>
+
+<footer>
+  <strong>SIPPA — Sistem Pendaftaran Pengawas Pemilu Adhoc</strong>
+  <br>Prototipe Inovasi Digital | 2026
+</footer>
+
+</body>
+</html>
