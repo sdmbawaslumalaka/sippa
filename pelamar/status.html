@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b32">
+<title>Status Pendaftaran | SIPPA</title>
+
+<style>
+:root{
+  --green:#123b32;
+  --green2:#205c49;
+  --gold:#d8b66a;
+  --bg:#f4f7f5;
+  --text:#263b33;
+  --muted:#718078;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:var(--green);color:white;padding:15px 6%;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:43px;height:43px;border:2px solid var(--gold);border-radius:11px;display:grid;place-items:center;color:#e5c77f;font-size:23px;font-weight:bold}
+.brand h1{font-size:21px;letter-spacing:2px}
+.brand p{font-size:11px;color:#d3e2d9}
+header a{color:#e5eee8;text-decoration:none;font-size:12px}
+.layout{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 73px)}
+.sidebar{background:white;border-right:1px solid #e3eae5;padding:25px 16px}
+.profile-mini{text-align:center;padding:10px 5px 24px;border-bottom:1px solid #e7ece8;margin-bottom:18px}
+.avatar{width:62px;height:62px;border-radius:50%;background:#e8f1eb;display:grid;place-items:center;margin:0 auto 10px;color:var(--green);font-size:27px}
+.profile-mini h3{font-size:14px;color:var(--green)}
+.profile-mini p{font-size:11px;color:var(--muted)}
+.menu-title{font-size:10px;color:#a0aaa3;letter-spacing:1px;margin:18px 10px 8px;font-weight:bold}
+.menu a{display:block;padding:11px 12px;margin-bottom:4px;color:#52645a;text-decoration:none;border-radius:8px;font-size:12px}
+.menu a.active,.menu a:hover{background:#edf5ef;color:#174638;font-weight:bold}
+main{padding:30px;max-width:1100px;width:100%;margin:auto}
+.breadcrumb{font-size:11px;color:var(--muted);margin-bottom:18px}
+.heading{margin-bottom:22px}
+.heading h2{font-size:25px;color:var(--green)}
+.heading p{font-size:13px;color:var(--muted);margin-top:5px}
+.card{background:white;border:1px solid #e3ebe5;border-radius:13px;padding:24px;margin-bottom:19px}
+.card h3{font-size:16px;color:var(--green);margin-bottom:5px}
+.desc{font-size:11px;color:var(--muted);margin-bottom:18px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:19px}
+.summary-item{background:#f3f7f4;border:1px solid #e4ebe5;padding:14px;border-radius:10px}
+.summary-item small{display:block;color:var(--muted);font-size:10px}
+.summary-item strong{display:block;color:var(--green);font-size:13px;margin-top:5px}
+.badge{display:inline-block;border-radius:20px;padding:5px 10px;font-size:10px;font-weight:bold}
+.pending{background:#fff4db;color:#88631b}
+.progress{background:#e8f0fa;color:#315d89}
+.passed{background:#e5f4e9;color:#23643b}
+.failed{background:#fbe9e8;color:#a33d36}
+.unchecked{background:#edf0ee;color:#637067}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th{background:#edf4ef;color:#315a47;text-align:left;font-size:11px;padding:12px}
+td{padding:12px;border-bottom:1px solid #edf0ed;font-size:11px}
+.notice{background:#fff8e9;border:1px solid #eddfbd;border-radius:10px;padding:15px;color:#765e2d;font-size:11px;line-height:1.8;margin-top:18px}
+.actions{display:flex;justify-content:flex-end;margin-top:18px}
+button{border:0;border-radius:8px;padding:11px 17px;background:#174638;color:white;font-size:12px;font-weight:bold;cursor:pointer}
+button:hover{opacity:.9}
+footer{background:#0d3028;color:#cbdcd1;text-align:center;padding:20px;font-size:11px}
+@media(max-width:850px){
+.layout{grid-template-columns:1fr}
+.sidebar{border-right:0;border-bottom:1px solid #e3eae5;padding:12px}
+.profile-mini{display:none}
+.menu{display:flex;overflow-x:auto;gap:5px}
+.menu-title{display:none}
+.menu a{white-space:nowrap}
+main{padding:22px 15px}
+}
+@media(max-width:600px){
+.summary{grid-template-columns:1fr}
+.card{padding:17px}
+.heading h2{font-size:22px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">S</div>
+    <div>
+      <h1>SIPPA</h1>
+      <p>Status Pendaftaran Pelamar</p>
+    </div>
+  </div>
+  <a href="dashboard.html">← Dashboard</a>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="profile-mini">
+    <div class="avatar">👤</div>
+    <h3>Contoh Pelamar</h3>
+    <p>Mode simulasi</p>
+  </div>
+
+  <div class="menu-title">MENU UTAMA</div>
+  <nav class="menu">
+    <a href="dashboard.html">▦ Dashboard</a>
+    <a href="profil.html">♙ Profil Pelamar</a>
+    <a href="pengalaman.html">▤ Riwayat Pengalaman</a>
+    <a href="pendaftaran.html">✚ Formulir Pendaftaran</a>
+    <a href="tinjau.html">▣ Tinjau Pendaftaran</a>
+    <a href="status.html" class="active">◷ Status Pendaftaran</a>
+  </nav>
+
+  <div class="menu-title">AKUN</div>
+  <nav class="menu">
+    <a href="index.html">↪ Keluar</a>
+  </nav>
+</aside>
+
+<main>
+
+  <div class="breadcrumb">Portal Pelamar / Status Pendaftaran</div>
+
+  <div class="heading">
+    <h2>Status Pendaftaran</h2>
+    <p>Pantau perkembangan pendaftaran dan pemeriksaan administrasi Anda.</p>
+  </div>
+
+  <section class="card">
+    <h3>Ringkasan Pendaftaran</h3>
+    <p class="desc">Contoh tampilan status satu pendaftaran pelamar.</p>
+
+    <div class="summary">
+      <div class="summary-item">
+        <small>Kategori Rekrutmen</small>
+        <strong>Panwaslu Kecamatan</strong>
+      </div>
+
+      <div class="summary-item">
+        <small>Wilayah Pendaftaran</small>
+        <strong>Malaka Tengah</strong>
+      </div>
+
+      <div class="summary-item">
+        <small>Status Pendaftaran</small>
+        <strong><span class="badge progress">Dalam Pemeriksaan</span></strong>
+      </div>
+    </div>
+
+    <table>
+      <tr>
+        <td>Nomor Pendaftaran</td>
+        <td>Contoh: SIPPA-2026-0001</td>
+      </tr>
+      <tr>
+        <td>Periode Rekrutmen</td>
+        <td>Contoh Periode Rekrutmen</td>
+      </tr>
+      <tr>
+        <td>Tanggal Pendaftaran</td>
+        <td>Belum tersedia</td>
+      </tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h3>Status Pemeriksaan Dokumen Fisik</h3>
+    <p class="desc">
+      Status pemeriksaan berkas yang diserahkan secara fisik kepada panitia.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Jenis Dokumen</th>
+            <th>Status Pemeriksaan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Contoh dokumen persyaratan 1</td>
+            <td><span class="badge passed">Memenuhi</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Contoh dokumen persyaratan 2</td>
+            <td><span class="badge pending">Perlu Perbaikan</span></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Contoh dokumen persyaratan 3</td>
+            <td><span class="badge unchecked">Belum Diperiksa</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Status Pemeriksaan Pengalaman Kepemiluan</h3>
+    <p class="desc">
+      Setiap riwayat pengalaman diperiksa secara terpisah oleh petugas.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Nama Penyelenggara</th>
+            <th>Jabatan</th>
+            <th>Tahun</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Contoh Penyelenggara</td>
+            <td>Contoh Jabatan</td>
+            <td>2024</td>
+            <td><span class="badge passed">MS</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Contoh Penyelenggara</td>
+            <td>Contoh Jabatan</td>
+            <td>2022</td>
+            <td><span class="badge unchecked">Belum Diperiksa</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Informasi Hasil Pemeriksaan Administrasi</h3>
+    <p class="desc">
+      Hasil akhir pemeriksaan administrasi yang dicatat oleh Admin sesuai kewenangannya.
+    </p>
+
+    <span class="badge pending">Menunggu Pemeriksaan Selesai</span>
+
+    <div class="notice">
+      Status MS atau TMS akan ditampilkan setelah pemeriksaan administrasi
+      diselesaikan dan hasilnya dicatat oleh Admin yang berwenang.
+      Informasi internal petugas tidak ditampilkan kepada pelamar.
+    </div>
+  </section>
+
+  <div class="notice">
+    <strong>Catatan:</strong>
+    Tampilan ini hanya contoh prototipe. Nama dokumen, status,
+    dan data pengalaman di atas bukan data pelamar sebenarnya.
+    SIPPA tidak menjadi tempat pengumuman hasil pleno atau hasil
+    seleksi akhir. Aplikasi berfokus pada pendaftaran, pemeriksaan
+    administrasi, rekapitulasi, dan laporan.
+  </div>
+
+</main>
+</div>
+
+<footer>
+  <strong>SIPPA — Sistem Pendaftaran Pengawas Pemilu Adhoc</strong>
+  <br>Prototipe Inovasi Digital | 2026
+</footer>
+
+</body>
+</html>
