@@ -6,18 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard Pimpinan - SIPPA</title>
 <style>
-:root {
-  --navy:#142b4a;
-  --navy2:#1d3c62;
-  --blue:#2563a6;
-  --gold:#d7a83e;
-  --bg:#f3f6fa;
-  --white:#fff;
-  --text:#243247;
-  --muted:#718096;
-  --line:#e4eaf1;
-  --green:#18845b;
-  --orange:#b7791f;
+:root{
+  --navy:#142b4a;--navy2:#1d3c62;--blue:#2563a6;--gold:#d7a83e;
+  --bg:#f3f6fa;--white:#fff;--text:#243247;--muted:#718096;
+  --line:#e4eaf1;--green:#18845b;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
@@ -48,9 +40,10 @@ h1{margin:0 0 8px;font-size:25px;color:var(--navy)}
 .role-badge{display:inline-flex;align-items:center;gap:7px;background:#eaf1fa;color:#24558a;border:1px solid #d7e4f3;border-radius:20px;padding:8px 12px;font-size:11px;font-weight:bold;white-space:nowrap}
 .welcome{background:linear-gradient(115deg,#142b4a,#24517e);border-radius:12px;padding:23px 25px;color:white;margin-bottom:20px;position:relative;overflow:hidden}
 .welcome:after{content:"SIPPA";position:absolute;right:25px;top:10px;font-size:65px;font-weight:800;color:rgba(255,255,255,.055);letter-spacing:4px}
-.welcome h2{margin:0 0 8px;font-size:19px;position:relative;z-index:1}
+.welcome h2{margin:0 0 8px;font-size:19px;position:relative;z-index:1;color:white}
 .welcome p{margin:0;color:#d3dfed;font-size:12px;line-height:1.7;max-width:720px;position:relative;z-index:1}
 .notice{background:#fff9e9;border:1px solid #f0dfb5;border-left:4px solid var(--gold);border-radius:8px;padding:13px 15px;color:#72571d;font-size:12px;line-height:1.6;margin-bottom:20px}
+.monitor-note{background:#eef5fc;border:1px solid #d8e6f4;border-left:4px solid var(--blue);border-radius:8px;padding:13px 15px;color:#355b83;font-size:12px;line-height:1.6;margin-bottom:20px}
 .section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 13px}
 .section-title h3{margin:0;color:var(--navy);font-size:15px}
 .section-title span{font-size:11px;color:var(--muted)}
@@ -83,32 +76,31 @@ h1{margin:0 0 8px;font-size:25px;color:var(--navy)}
 .status-line{display:flex;align-items:center;gap:9px;font-size:11px;color:#53647a;padding:10px 0;border-bottom:1px solid #edf0f4}
 .status-line:last-child{border-bottom:0}
 .dot{width:8px;height:8px;border-radius:50%;background:#b7c2cf;flex-shrink:0}
-.dot.green{background:var(--green)}
-.dot.gold{background:var(--gold)}
 .tag{display:inline-block;padding:5px 8px;border-radius:20px;background:#edf1f5;color:#66758a;font-size:10px;white-space:nowrap}
 .footer{text-align:center;color:#8a97a8;font-size:10px;padding:22px 10px}
+.hidden{display:none!important}
 @media(max-width:1100px){
-.stats{grid-template-columns:repeat(2,1fr)}
-.grid-two{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid-two{grid-template-columns:1fr}
 }
 @media(max-width:700px){
-.layout{display:block}
-.sidebar{width:100%;padding:15px}
-.brand{padding-bottom:14px}
-.portal-label{margin-top:13px}
-.nav{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
-.nav a{padding:10px 8px;font-size:11px}
-.sidebar-note{display:none}
-.topbar{height:60px;padding:0 15px}
-.content{padding:20px 14px 30px}
-.heading{display:block}
-.role-badge{margin-top:12px}
-.welcome{padding:19px}
-.welcome:after{font-size:42px;right:12px;top:12px}
-.stats{gap:9px}
-.stat{padding:13px}
-.stat-value{font-size:21px}
-.actions-grid{grid-template-columns:1fr}
+  .layout{display:block}
+  .sidebar{width:100%;padding:15px}
+  .brand{padding-bottom:14px}
+  .portal-label{margin-top:13px}
+  .nav{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+  .nav a{padding:10px 8px;font-size:11px}
+  .sidebar-note{display:none}
+  .topbar{height:60px;padding:0 15px}
+  .content{padding:20px 14px 30px}
+  .heading{display:block}
+  .role-badge{margin-top:12px}
+  .welcome{padding:19px}
+  .welcome:after{font-size:42px;right:12px;top:12px}
+  .stats{gap:9px}
+  .stat{padding:13px}
+  .stat-value{font-size:21px}
+  .actions-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -137,9 +129,9 @@ h1{margin:0 0 8px;font-size:25px;color:var(--navy)}
     <a href="pengaturan.html"><span class="nav-icon">⚙</span> Pengaturan Akun</a>
   </nav>
 
-  <div class="sidebar-note">
-    <strong>Informasi kewenangan</strong><br>
-    Ketua memiliki kewenangan menetapkan kebutuhan personel dan TPS. Pimpinan lainnya memiliki akses pemantauan.
+  <div class="sidebar-note ketua-only" id="chairSidebarNote">
+    <strong>Informasi kewenangan Ketua</strong><br>
+    Ketua memiliki kewenangan mengatur, menyimpan konsep, dan mengesahkan kebutuhan personel serta TPS.
   </div>
 </aside>
 
@@ -175,10 +167,16 @@ h1{margin:0 0 8px;font-size:25px;color:var(--navy)}
     </p>
   </div>
 
-  <div class="notice" id="authorityNotice">
-    <strong>Pembagian kewenangan:</strong>
-    Pengaturan dan pengesahan kebutuhan personel serta TPS hanya dapat dilakukan oleh Ketua.
-    Pimpinan 2 dan Pimpinan 3 memiliki akses pemantauan dan tidak dapat mengubah penetapan.
+  <div class="notice ketua-only" id="chairNotice">
+    <strong>Informasi Ketua:</strong>
+    Ketua dapat mengatur kebutuhan Panwascam, PKD, dan PTPS. Penyimpanan konsep
+    dan pengesahan penetapan dilakukan melalui halaman masing-masing kategori.
+  </div>
+
+  <div class="monitor-note monitoring-only" id="monitorNotice">
+    <strong>Informasi pemantauan:</strong>
+    Anda dapat melihat ringkasan kebutuhan, perkembangan penetapan, rekapitulasi wilayah,
+    dan laporan seluruh kategori perekrutan. Perubahan dan pengesahan penetapan tidak tersedia pada akun ini.
   </div>
 
   <div class="section-title">
@@ -193,7 +191,7 @@ h1{margin:0 0 8px;font-size:25px;color:var(--navy)}
         <div class="stat-icon">♙</div>
       </div>
       <div class="stat-value">—</div>
-      <div class="stat-desc">Jumlah kebutuhan yang ditetapkan Ketua</div>
+      <div class="stat-desc">Jumlah kebutuhan yang ditetapkan</div>
     </div>
     <div class="stat">
       <div class="stat-top">
@@ -201,7 +199,7 @@ h1{margin:0 0 8px;font-size:25px;color:var(--navy)}
         <div class="stat-icon">⌂</div>
       </div>
       <div class="stat-value">—</div>
-      <div class="stat-desc">Jumlah kebutuhan yang ditetapkan Ketua</div>
+      <div class="stat-desc">Jumlah kebutuhan yang ditetapkan</div>
     </div>
     <div class="stat">
       <div class="stat-top">
@@ -209,7 +207,7 @@ h1{margin:0 0 8px;font-size:25px;color:var(--navy)}
         <div class="stat-icon">▤</div>
       </div>
       <div class="stat-value">—</div>
-      <div class="stat-desc">Total TPS berdasarkan penetapan Ketua</div>
+      <div class="stat-desc">Total TPS berdasarkan penetapan</div>
     </div>
     <div class="stat">
       <div class="stat-top">
@@ -255,7 +253,7 @@ h1{margin:0 0 8px;font-size:25px;color:var(--navy)}
         <div class="region-row">
           <div class="region-name">
             <strong>Jumlah TPS</strong>
-            <small>Mengikuti penetapan Ketua</small>
+            <small>Mengikuti penetapan kebutuhan</small>
           </div>
           <div class="region-value">—</div>
         </div>
@@ -272,7 +270,7 @@ h1{margin:0 0 8px;font-size:25px;color:var(--navy)}
       <div class="panel-body">
         <div class="status-line">
           <span class="dot"></span>
-          <span>Konsep kebutuhan belum disinkronkan</span>
+          <span>Konsep kebutuhan belum tersedia</span>
         </div>
         <div class="status-line">
           <span class="dot"></span>
@@ -292,26 +290,26 @@ h1{margin:0 0 8px;font-size:25px;color:var(--navy)}
 
   <div class="section-title">
     <h3>Akses Menu Pimpinan</h3>
-    <span id="accessLabel">Menu mengikuti kewenangan akun</span>
+    <span id="accessLabel">Menu pemantauan dan pengaturan</span>
   </div>
 
   <section class="panel">
     <div class="panel-body">
       <div class="actions-grid">
-        <a class="action-card" href="kebutuhan-panwascam.html" id="actionPanwascam">
+        <a class="action-card" href="kebutuhan-panwascam.html">
           <div class="action-icon">♙</div>
           <strong>Kebutuhan Panwascam</strong>
-          <span>Pengaturan kebutuhan Panwaslu Kecamatan per kecamatan.</span>
+          <span id="descPanwascam">Pengaturan kebutuhan Panwaslu Kecamatan per kecamatan.</span>
         </a>
-        <a class="action-card" href="kebutuhan-pkd.html" id="actionPKD">
+        <a class="action-card" href="kebutuhan-pkd.html">
           <div class="action-icon">⌂</div>
           <strong>Kebutuhan PKD</strong>
-          <span>Pengaturan kebutuhan Panwaslu Desa per desa.</span>
+          <span id="descPKD">Pengaturan kebutuhan Panwaslu Desa per desa.</span>
         </a>
-        <a class="action-card" href="kebutuhan-ptps.html" id="actionPTPS">
+        <a class="action-card" href="kebutuhan-ptps.html">
           <div class="action-icon">▤</div>
           <strong>Kebutuhan PTPS</strong>
-          <span>Pengaturan kebutuhan Pengawas TPS per TPS.</span>
+          <span id="descPTPS">Pengaturan kebutuhan Pengawas TPS per TPS.</span>
         </a>
         <a class="action-card" href="wilayah.html">
           <div class="action-icon">⌖</div>
@@ -333,9 +331,9 @@ h1{margin:0 0 8px;font-size:25px;color:var(--navy)}
   </section>
 
   <div class="notice" style="margin-top:20px;margin-bottom:0">
-    <strong>Catatan:</strong>
-    SIPPA tidak memproses pleno, pemungutan suara pimpinan, atau penetapan hasil akhir seleksi.
-    Proses tersebut tetap dilaksanakan di luar aplikasi.
+    <strong>Informasi:</strong>
+    SIPPA digunakan untuk pendaftaran, verifikasi administrasi, rekapitulasi, dan pelaporan.
+    Proses pleno serta penetapan hasil akhir seleksi tetap dilaksanakan di luar aplikasi.
   </div>
 
   <div class="footer">
@@ -347,50 +345,60 @@ h1{margin:0 0 8px;font-size:25px;color:var(--navy)}
 
 <script>
 /*
-  PROTOTIPE STATIS:
-  Nilai role sementara menggunakan konfigurasi demo.
-  Saat backend tersedia, role harus berasal dari sesi akun yang
-  terautentikasi, bukan dari pilihan pengguna di halaman.
+  MODE DEMO UNTUK PENGUJIAN TAMPILAN.
+  KETUA      = kewenangan pengaturan dan pemantauan.
+  PIMPINAN_2 = pemantauan saja.
+  PIMPINAN_3 = pemantauan saja.
+
+  Pada integrasi backend, peran wajib diambil dari sesi akun
+  yang telah terautentikasi. Jangan menggunakan nilai demo
+  ini sebagai sistem keamanan.
 */
-const DEMO_ROLE = "PIMPINAN"; 
-// Pilihan demo: KETUA, PIMPINAN, PIMPINAN
-// Untuk uji tampilan Ketua, ubah sementara menjadi "KETUA".
+const DEMO_ROLE = "PIMPINAN_2";
 
-function applyRole(role) {
-  const isKetua = role === "KETUA";
+function applyRole(){
+  const isKetua = DEMO_ROLE === "KETUA";
+  const isPimpinan2 = DEMO_ROLE === "PIMPINAN_2";
+  const isPimpinan3 = DEMO_ROLE === "PIMPINAN_3";
 
-  document.getElementById("userName").textContent =
-    isKetua ? "Ketua" : "Pimpinan";
+  if(!isKetua && !isPimpinan2 && !isPimpinan3){
+    document.getElementById("userName").textContent = "Peran tidak dikenali";
+    document.getElementById("userRole").textContent = "Akses tidak ditentukan";
+    document.getElementById("roleBadge").textContent = "● Periksa konfigurasi peran";
+    return;
+  }
 
+  const accountName = isKetua ? "Ketua" : isPimpinan2 ? "Pimpinan 2" : "Pimpinan 3";
+
+  document.getElementById("userName").textContent = accountName;
   document.getElementById("userRole").textContent =
-    isKetua ? "Ketua — Akses Pengaturan" : "Pimpinan — Pemantauan";
+    isKetua ? "Akses Pengaturan dan Pemantauan" : "Akses Pemantauan";
 
   document.getElementById("roleBadge").textContent =
-    isKetua ? "● Ketua — Akses Pengaturan Penuh" : "● Pimpinan — Akses Pemantauan";
+    isKetua ? "● Ketua — Pengaturan dan Pemantauan" : "● " + accountName + " — Pemantauan";
 
   document.getElementById("accessLabel").textContent =
     isKetua ? "Pengaturan dan pemantauan" : "Pemantauan saja";
 
-  document.getElementById("authorityNotice").innerHTML = isKetua
-    ? "<strong>Hak akses Ketua:</strong> Anda dapat mengatur kebutuhan Panwascam, PKD, dan PTPS. Penetapan resmi dilakukan setelah proses penyimpanan konsep melalui tindakan pengesahan yang tersedia pada halaman pengaturan kebutuhan."
-    : "<strong>Hak akses pemantauan:</strong> Anda dapat melihat ringkasan, rekapitulasi wilayah, laporan, dan riwayat penetapan. Anda tidak dapat mengubah atau mengesahkan kebutuhan personel dan TPS.";
-
-  ["actionPanwascam","actionPKD","actionPTPS"].forEach(id => {
-    const el = document.getElementById(id);
-    if (isKetua) {
-      el.style.opacity = "1";
-      el.style.pointerEvents = "auto";
-      el.querySelector("span").textContent =
-        el.querySelector("span").textContent.replace("Hanya dapat dilihat", "");
-    } else {
-      el.style.opacity = ".72";
-      el.style.pointerEvents = "none";
-      el.title = "Menu pengaturan hanya tersedia untuk Ketua.";
-    }
+  document.querySelectorAll(".ketua-only").forEach(el=>{
+    el.classList.toggle("hidden",!isKetua);
   });
+
+  document.querySelectorAll(".monitoring-only").forEach(el=>{
+    el.classList.toggle("hidden",isKetua);
+  });
+
+  if(!isKetua){
+    document.getElementById("descPanwascam").textContent =
+      "Melihat kebutuhan Panwaslu Kecamatan per kecamatan.";
+    document.getElementById("descPKD").textContent =
+      "Melihat kebutuhan Panwaslu Desa per desa.";
+    document.getElementById("descPTPS").textContent =
+      "Melihat kebutuhan Pengawas TPS per TPS.";
+  }
 }
 
-applyRole(DEMO_ROLE);
+applyRole();
 </script>
 </body>
 </html>
