@@ -77,7 +77,6 @@ tbody tr:last-child td{border-bottom:0}
 .tag.draft{background:#eaf2fc;color:var(--blue)}
 .value-old{color:#a35b4d}
 .value-new{color:var(--green);font-weight:bold}
-.detail{color:var(--blue);font-weight:bold;cursor:pointer}
 .footer-note{padding:15px 19px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);line-height:1.6}
 .version-box{padding:17px 19px}
 .version-row{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}
@@ -86,24 +85,24 @@ tbody tr:last-child td{border-bottom:0}
 .version-row strong{font-size:12px;color:var(--navy)}
 .version-row p{font-size:11px;color:var(--muted);margin:5px 0 0;line-height:1.5}
 @media(max-width:900px){
- .sidebar{width:215px}
- .content{padding:23px 18px}
- .filters{grid-template-columns:repeat(2,minmax(130px,1fr))}
+  .sidebar{width:215px}
+  .content{padding:23px 18px}
+  .filters{grid-template-columns:repeat(2,minmax(130px,1fr))}
 }
 @media(max-width:650px){
- .layout{display:block}
- .sidebar{width:100%;padding:14px}
- .brand{padding-bottom:12px}
- .nav{display:flex;overflow-x:auto;gap:5px;padding-top:10px}
- .menu-title,.sidebar-foot{display:none}
- .nav a{white-space:nowrap;padding:9px;font-size:11px}
- .topbar{height:55px;padding:0 15px}
- .content{padding:20px 13px}
- .heading{display:block}
- .readonly{display:inline-block;margin-top:12px}
- .stats{grid-template-columns:1fr}
- .filters{grid-template-columns:1fr}
- .filter-actions{grid-column:1}
+  .layout{display:block}
+  .sidebar{width:100%;padding:14px}
+  .brand{padding-bottom:12px}
+  .nav{display:flex;overflow-x:auto;gap:5px;padding-top:10px}
+  .menu-title,.sidebar-foot{display:none}
+  .nav a{white-space:nowrap;padding:9px;font-size:11px}
+  .topbar{height:55px;padding:0 15px}
+  .content{padding:20px 13px}
+  .heading{display:block}
+  .readonly{display:inline-block;margin-top:12px}
+  .stats{grid-template-columns:1fr}
+  .filters{grid-template-columns:1fr}
+  .filter-actions{grid-column:1}
 }
 </style>
 </head>
@@ -126,13 +125,20 @@ tbody tr:last-child td{border-bottom:0}
       <a class="active" href="riwayat-penetapan.html"><span class="nav-icon">◷</span>Riwayat Penetapan</a>
       <a href="pengaturan.html"><span class="nav-icon">⚙</span>Pengaturan Akun</a>
     </nav>
-    <div class="sidebar-foot">Portal Pimpinan SIPPA<br>Hak akses pemantauan dan pengawasan penetapan.</div>
+
+    <div class="sidebar-foot" id="sidebarInternalNote">
+      Portal Pimpinan SIPPA<br>
+      Hak akses pemantauan dan pengawasan penetapan.
+    </div>
   </aside>
 
   <main class="main">
     <header class="topbar">
       <div class="topbar-label">Portal Pimpinan / Riwayat Penetapan</div>
-      <div class="user"><div class="avatar">P</div><span>AKUN PIMPINAN</span></div>
+      <div class="user">
+        <div class="avatar">P</div>
+        <span id="userName">PIMPINAN 2</span>
+      </div>
     </header>
 
     <div class="content">
@@ -144,15 +150,17 @@ tbody tr:last-child td{border-bottom:0}
         <span class="readonly">◉ HAK AKSES BACA SAJA</span>
       </div>
 
-      <div class="notice">
-        <strong>Informasi:</strong> Halaman ini hanya untuk melihat riwayat penetapan. Perubahan kebutuhan dan jumlah TPS dilakukan oleh Ketua melalui halaman penetapan masing-masing. Setiap perubahan resmi harus memiliki versi dan catatan riwayat tersendiri.
+      <div class="notice" id="ketuaNotice">
+        <strong>Informasi:</strong>
+        Halaman ini hanya untuk melihat riwayat penetapan. Perubahan kebutuhan dan jumlah TPS dilakukan
+        melalui halaman penetapan. Setiap perubahan resmi harus memiliki versi dan catatan riwayat tersendiri.
       </div>
 
       <section class="stats">
         <div class="stat">
           <div class="stat-label">Total Riwayat Penetapan</div>
           <div class="stat-value" id="totalHistory">—</div>
-          <div class="stat-note">Menunggu integrasi data sistem</div>
+          <div class="stat-note">Jumlah catatan riwayat</div>
         </div>
         <div class="stat">
           <div class="stat-label">Penetapan Disahkan</div>
@@ -175,7 +183,7 @@ tbody tr:last-child td{border-bottom:0}
         </div>
         <div class="filters">
           <div class="field">
-            <label>Jenis Penetapan</label>
+            <label for="category">Jenis Penetapan</label>
             <select id="category">
               <option value="">Semua jenis</option>
               <option value="Panwascam">Kebutuhan Panwascam</option>
@@ -185,7 +193,7 @@ tbody tr:last-child td{border-bottom:0}
             </select>
           </div>
           <div class="field">
-            <label>Kecamatan</label>
+            <label for="district">Kecamatan</label>
             <select id="district">
               <option value="">Semua kecamatan</option>
               <option>Malaka Barat</option>
@@ -203,11 +211,11 @@ tbody tr:last-child td{border-bottom:0}
             </select>
           </div>
           <div class="field">
-            <label>Desa</label>
+            <label for="village">Desa</label>
             <input id="village" type="text" placeholder="Nama desa (opsional)">
           </div>
           <div class="field">
-            <label>Tanggal</label>
+            <label for="date">Tanggal</label>
             <input id="date" type="date">
           </div>
           <div class="filter-actions">
@@ -221,7 +229,7 @@ tbody tr:last-child td{border-bottom:0}
         <div class="panel-head">
           <div>
             <h2>Daftar Riwayat Perubahan</h2>
-            <p>Setiap penetapan dan perubahan resmi disimpan sebagai catatan versi.</p>
+            <p>Riwayat penetapan dan perubahan resmi berdasarkan catatan versi.</p>
           </div>
           <span class="tag">ARSIP</span>
         </div>
@@ -243,18 +251,20 @@ tbody tr:last-child td{border-bottom:0}
                 <div class="empty">
                   <div class="empty-icon">◷</div>
                   <strong>Belum ada data riwayat</strong>
-                  <p>Riwayat penetapan akan ditampilkan setelah sistem terhubung<br>ke database dan proses penetapan dilakukan.</p>
+                  <p>Belum tersedia catatan riwayat penetapan.</p>
                 </div>
               </td></tr>
             </tbody>
           </table>
         </div>
-        <div class="footer-note">
-          Data riwayat harus mencatat nilai lama dan nilai baru, alasan perubahan, pelaksana perubahan, waktu perubahan, serta status pengesahan. Catatan versi sebelumnya tidak boleh dihapus atau ditimpa.
+        <div class="footer-note" id="internalTableNote">
+          Data riwayat harus mencatat nilai lama dan nilai baru, alasan perubahan,
+          pelaksana perubahan, waktu perubahan, serta status pengesahan.
+          Catatan versi sebelumnya tidak boleh dihapus atau ditimpa.
         </div>
       </section>
 
-      <section class="panel">
+      <section class="panel" id="versionGuide">
         <div class="panel-head">
           <div>
             <h2>Ketentuan Riwayat dan Versi</h2>
@@ -297,8 +307,50 @@ tbody tr:last-child td{border-bottom:0}
 </div>
 
 <script>
-// Prototipe: data riwayat belum terhubung dengan database.
+/*
+  PROTOTIPE STATIS.
+  Data riwayat belum terhubung dengan database.
+
+  Untuk pengujian:
+  KETUA
+  PIMPINAN_2
+  PIMPINAN_3
+*/
+const DEMO_ROLE = "PIMPINAN_2";
+
+const roleConfig = {
+  KETUA: {
+    name:"Ketua",
+    isKetua:true
+  },
+  PIMPINAN_2: {
+    name:"Pimpinan 2",
+    isKetua:false
+  },
+  PIMPINAN_3: {
+    name:"Pimpinan 3",
+    isKetua:false
+  }
+};
+
+const currentRole = roleConfig[DEMO_ROLE] || roleConfig.PIMPINAN_2;
+const isKetua = currentRole.isKetua;
+
+/*
+  Data riwayat kosong dengan sengaja.
+  Data nyata akan dibaca dari database setelah integrasi backend.
+*/
 const historyData = [];
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
 
 function renderHistory(data) {
   const body = document.getElementById('historyBody');
@@ -314,7 +366,7 @@ function renderHistory(data) {
       <div class="empty">
         <div class="empty-icon">◷</div>
         <strong>Belum ada data riwayat</strong>
-        <p>Tidak ada catatan yang dapat ditampilkan.<br>Data akan tersedia setelah integrasi database.</p>
+        <p>Belum tersedia catatan riwayat penetapan.</p>
       </div>
     </td></tr>`;
     return;
@@ -331,12 +383,6 @@ function renderHistory(data) {
       <td><span class="tag ${item.status === 'Disahkan' ? 'approved' : item.status === 'Perubahan' ? 'revised' : 'draft'}">${escapeHTML(item.status)}</span></td>
     </tr>
   `).join('');
-}
-
-function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g, char => ({
-    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
-  })[char]);
 }
 
 function applyFilter() {
@@ -363,6 +409,28 @@ function resetFilter() {
   renderHistory(historyData);
 }
 
+function applyRole() {
+  document.getElementById('userName').textContent =
+    currentRole.name.toUpperCase();
+
+  /*
+    Informasi internal hanya tampil pada akun Ketua.
+    Pimpinan 2 dan Pimpinan 3 hanya melihat arsip riwayat.
+  */
+  document.getElementById('ketuaNotice').style.display =
+    isKetua ? 'block' : 'none';
+
+  document.getElementById('sidebarInternalNote').style.display =
+    isKetua ? 'block' : 'none';
+
+  document.getElementById('internalTableNote').style.display =
+    isKetua ? 'block' : 'none';
+
+  document.getElementById('versionGuide').style.display =
+    isKetua ? 'block' : 'none';
+}
+
+applyRole();
 renderHistory(historyData);
 </script>
 </body>
