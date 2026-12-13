@@ -61,9 +61,10 @@ td{padding:12px 15px;border-top:1px solid #edf0f4;font-size:12px;vertical-align:
 .number-input{width:115px;height:37px;border:1px solid #dce3ec;border-radius:7px;padding:0 10px;font-size:13px;color:var(--text)}
 .number-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 2px rgba(37,99,166,.08)}
 .number-input:disabled{background:#f4f6f9;color:#758397}
-.row-status{font-size:10px;font-weight:bold;padding:6px 9px;border-radius:20px;display:inline-block;background:#edf1f5;color:#66758a}
+.row-status{font-size:10px;font-weight:bold;padding:6px 9px;border-radius:20px;display:inline-block;background:#edf1f5;color:#66758a;white-space:nowrap}
 .row-status.concept{background:#fff4d9;color:#946b13}
 .row-status.approved{background:#e7f5ed;color:var(--green)}
+.row-status.changed{background:#fff0e6;color:#a45c19}
 .empty{text-align:center;padding:38px 15px;color:var(--muted);font-size:11px;line-height:1.7}
 .empty strong{display:block;color:var(--navy);font-size:13px;margin-bottom:6px}
 .empty-icon{font-size:27px;margin-bottom:9px}
@@ -84,13 +85,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .footer{text-align:center;color:#8a97a8;font-size:10px;padding:20px 10px}
 @media(max-width:900px){.info-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){
-.layout{display:block}.sidebar{width:100%;padding:15px}
-.brand{padding-bottom:14px}.portal-label{margin-top:13px}
-.nav{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
-.nav a{padding:10px 8px;font-size:11px}.sidebar-note{display:none}
-.topbar{height:60px;padding:0 15px}.content{padding:20px 14px 30px}
-.heading{display:block}.role-badge{margin-top:12px}
-.info-grid{grid-template-columns:1fr}.bottom-actions{align-items:flex-start;flex-direction:column}
+  .layout{display:block}.sidebar{width:100%;padding:15px}
+  .brand{padding-bottom:14px}.portal-label{margin-top:13px}
+  .nav{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+  .nav a{padding:10px 8px;font-size:11px}.sidebar-note{display:none}
+  .topbar{height:60px;padding:0 15px}.content{padding:20px 14px 30px}
+  .heading{display:block}.role-badge{margin-top:12px}
+  .info-grid{grid-template-columns:1fr}.bottom-actions{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
@@ -117,9 +118,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <a href="pengaturan.html"><span class="nav-icon">⚙</span> Pengaturan Akun</a>
   </nav>
 
-  <div class="sidebar-note">
+  <div class="sidebar-note" id="chairNote">
     <strong>Kewenangan Ketua</strong><br>
-    Menetapkan kebutuhan Pengawas TPS untuk setiap TPS berdasarkan jumlah TPS yang sudah ditetapkan pada data wilayah.
+    Menetapkan kebutuhan Pengawas TPS untuk setiap TPS berdasarkan nomor TPS yang sudah tercatat dalam data master wilayah.
   </div>
 </aside>
 
@@ -127,10 +128,10 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <header class="topbar">
   <div class="topbar-title">SIPPA / Portal Pimpinan / Kebutuhan PTPS</div>
   <div class="user-area">
-    <div class="avatar">P</div>
+    <div class="avatar" id="userAvatar">K</div>
     <div class="user-info">
-      <strong id="userName">Pimpinan</strong>
-      <small id="userRole">Pemantauan</small>
+      <strong id="userName">Ketua</strong>
+      <small id="userRole">Akses Pengaturan Penuh</small>
     </div>
   </div>
 </header>
@@ -143,18 +144,19 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <h1>Kebutuhan Pengawas TPS (PTPS)</h1>
       <div class="subtitle">Pengaturan jumlah kebutuhan Pengawas TPS pada setiap TPS di desa dalam wilayah Kabupaten Malaka.</div>
     </div>
-    <div class="role-badge" id="roleBadge">● Akses Pemantauan</div>
+    <div class="role-badge" id="roleBadge">● Ketua — Akses Pengaturan</div>
   </div>
 
   <div class="notice">
     <strong>Ketentuan penetapan:</strong>
-    Jumlah TPS per desa harus berasal dari data master wilayah yang ditetapkan Ketua.
-    Kebutuhan PTPS kemudian diisi untuk setiap TPS yang tersedia. SIPPA tidak membuat
-    jumlah TPS atau kebutuhan PTPS secara otomatis.
+    Nomor TPS harus berasal dari data master wilayah yang ditetapkan Ketua.
+    Kebutuhan PTPS diisi secara manual untuk setiap TPS yang tercatat.
+    SIPPA tidak membuat nomor TPS atau menentukan kebutuhan personel secara otomatis.
   </div>
 
   <div class="readonly-note" id="readonlyNotice" style="display:none">
-    <strong>Mode pemantauan:</strong> Akun Anda hanya dapat melihat data kebutuhan PTPS dan status penetapan.
+    <strong>Mode pemantauan:</strong>
+    Akun Anda hanya dapat melihat data kebutuhan PTPS dan status penetapan.
     Perubahan dan pengesahan hanya dapat dilakukan oleh Ketua.
   </div>
 
@@ -172,7 +174,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div class="info-card">
       <span>Total Kebutuhan PTPS</span>
       <strong id="totalNeed">—</strong>
-      <small>Menunggu pengisian dan penetapan Ketua</small>
+      <small id="totalDescription">Menunggu pengisian dan penetapan Ketua</small>
     </div>
   </div>
 
@@ -180,9 +182,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div class="panel-header">
       <div>
         <h3>Pilih Kecamatan</h3>
-        <p>Pilih kecamatan untuk menampilkan desa dan daftar TPS yang sudah terdaftar dalam data master.</p>
+        <p>Pilih kecamatan untuk menampilkan desa dan nomor TPS yang sudah tersedia dalam data master.</p>
       </div>
-      <span class="tag">Pengisian per kecamatan</span>
+      <span style="font-size:10px;color:#718096">Pengisian per kecamatan</span>
     </div>
     <div class="panel-body">
       <div class="field">
@@ -210,9 +212,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div class="panel-header">
       <div>
         <h3>Daftar Kebutuhan PTPS per TPS</h3>
-        <p id="tableSubtitle">Pilih kecamatan terlebih dahulu untuk melihat desa dan TPS.</p>
+        <p id="tableSubtitle">Pilih kecamatan terlebih dahulu untuk melihat desa dan nomor TPS.</p>
       </div>
-      <span class="tag" id="tpsCount">— TPS</span>
+      <span id="tpsCount" style="font-size:10px;color:#718096">— TPS</span>
     </div>
 
     <div class="table-wrap">
@@ -238,7 +240,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </table>
     </div>
 
-    <div class="bottom-actions">
+    <div class="bottom-actions" id="actionPanel">
       <p id="actionDescription">Pilih kecamatan untuk memulai pengisian kebutuhan PTPS.</p>
       <div class="action-group">
         <button class="btn-light" type="button" id="saveButton" onclick="saveConcept()" disabled>Simpan Konsep</button>
@@ -247,7 +249,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     </div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="guidePanel">
     <div class="panel-header">
       <div>
         <h3>Alur Penetapan Kebutuhan PTPS</h3>
@@ -258,15 +260,15 @@ button:disabled{opacity:.5;cursor:not-allowed}
       <div class="guide-item">
         <div class="guide-number">1</div>
         <div>
-          <strong>Pastikan data TPS tersedia</strong>
-          <span>Daftar TPS mengikuti jumlah TPS per desa yang sudah ditetapkan Ketua pada data master wilayah.</span>
+          <strong>Pastikan data master TPS tersedia</strong>
+          <span>Daftar desa dan nomor TPS harus berasal dari data master wilayah yang sudah ditetapkan Ketua.</span>
         </div>
       </div>
       <div class="guide-item">
         <div class="guide-number">2</div>
         <div>
           <strong>Pilih kecamatan dan periksa daftar TPS</strong>
-          <span>SIPPA menampilkan desa dan nomor TPS sesuai data master, bukan membuat nomor TPS sendiri.</span>
+          <span>SIPPA menampilkan nomor TPS sesuai data master. Sistem tidak membuat nomor TPS sendiri.</span>
         </div>
       </div>
       <div class="guide-item">
@@ -287,15 +289,15 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <div class="guide-number">5</div>
         <div>
           <strong>Perubahan setelah pengesahan</strong>
-          <span>Perubahan dibuat sebagai versi baru dengan mempertahankan nilai dan riwayat penetapan sebelumnya.</span>
+          <span>Perubahan setelah pengesahan harus menjadi versi baru dengan mempertahankan nilai dan riwayat penetapan sebelumnya. Fitur versi dan audit permanen memerlukan backend.</span>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="notice" style="margin-bottom:0">
+  <div class="notice" style="margin-bottom:0" id="prototypeNote">
     <strong>Catatan prototipe:</strong>
-    Daftar desa, jumlah TPS, dan nomor TPS belum diisi karena harus menggunakan data master wilayah yang benar.
+    Data desa, nomor TPS, dan jumlah kebutuhan belum terhubung ke database.
     Tombol simpan dan pengesahan hanya simulasi browser, belum menyimpan data permanen atau menghasilkan penetapan resmi.
   </div>
 
@@ -307,66 +309,120 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <script>
 /*
   PROTOTIPE STATIS.
-  Ganti DEMO_ROLE untuk menguji tampilan.
-  Hak akses sebenarnya wajib ditentukan oleh backend berdasarkan sesi akun.
+  Ubah DEMO_ROLE untuk menguji tampilan masing-masing akun.
+
+  Pilihan:
+  KETUA
+  PIMPINAN_2
+  PIMPINAN_3
+
+  Ini hanya simulasi tampilan, bukan autentikasi atau pengamanan akun.
 */
-const DEMO_ROLE = "KETUA"; // KETUA atau PIMPINAN
+const DEMO_ROLE = "KETUA";
 
 /*
-  Data master TPS sengaja belum diisi.
-  Setelah data master wilayah tersedia, gunakan format:
+  DATA MASTER TPS
+
+  Masukkan data desa dan nomor TPS yang benar-benar sudah ditetapkan.
+  Jangan mengisi tpsCount lalu membentuk nomor TPS otomatis.
+
+  Contoh format struktur (bukan data TPS sebenarnya):
+
   const tpsMaster = {
     "Nama Kecamatan": [
-      { village: "Nama Desa", tpsCount: 10 },
-      { village: "Nama Desa Lain", tpsCount: 5 }
+      {
+        village: "Nama Desa",
+        tpsNumbers: ["01", "02", "05"]
+      }
     ]
   };
-  Angka TPS harus berasal dari penetapan Ketua.
+
+  Setiap nomor TPS ditulis eksplisit sesuai data master.
+  Jangan memasukkan contoh di atas sebagai data resmi.
 */
 const tpsMaster = {};
 
 const recordsByDistrict = {};
 let selectedDistrict = "";
-const isKetua = DEMO_ROLE === "KETUA";
+
+const roleConfig = {
+  KETUA: {
+    name: "Ketua",
+    role: "Akses Pengaturan Penuh",
+    badge: "● Ketua — Akses Pengaturan",
+    avatar: "K",
+    canEdit: true
+  },
+  PIMPINAN_2: {
+    name: "Pimpinan 2",
+    role: "Akses Pemantauan",
+    badge: "● Pimpinan 2 — Hanya Melihat",
+    avatar: "2",
+    canEdit: false
+  },
+  PIMPINAN_3: {
+    name: "Pimpinan 3",
+    role: "Akses Pemantauan",
+    badge: "● Pimpinan 3 — Hanya Melihat",
+    avatar: "3",
+    canEdit: false
+  }
+};
+
+const currentRole = roleConfig[DEMO_ROLE] || roleConfig.KETUA;
+const isKetua = currentRole.canEdit;
 
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-  })[c]);
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[character]);
+}
+
+function initializeDistrict(name) {
+  if (!name || recordsByDistrict[name]) return;
+
+  const villages = tpsMaster[name] || [];
+  const records = [];
+
+  villages.forEach(village => {
+    if (!Array.isArray(village.tpsNumbers)) return;
+
+    village.tpsNumbers.forEach(number => {
+      if (number === undefined || number === null || String(number).trim() === "") return;
+
+      records.push({
+        village: String(village.village || ""),
+        tpsNumber: String(number),
+        value: "",
+        status: "Belum diisi"
+      });
+    });
+  });
+
+  recordsByDistrict[name] = records;
 }
 
 function selectDistrict(name) {
   selectedDistrict = name;
+  initializeDistrict(name);
 
   document.getElementById("tableSubtitle").textContent =
-    name ? "Daftar TPS berdasarkan data master Kecamatan " + name + "." :
-    "Pilih kecamatan terlebih dahulu untuk melihat desa dan TPS.";
-
-  if(name && !recordsByDistrict[name]) {
-    const villages = tpsMaster[name] || [];
-    recordsByDistrict[name] = [];
-
-    villages.forEach(village => {
-      const count = Number(village.tpsCount);
-      if(Number.isInteger(count) && count > 0) {
-        for(let number = 1; number <= count; number++) {
-          recordsByDistrict[name].push({
-            village: village.village,
-            tpsNumber: number,
-            value: "",
-            status: "Belum diisi"
-          });
-        }
-      }
-    });
-  }
+    name
+      ? "Daftar TPS berdasarkan data master Kecamatan " + name + "."
+      : "Pilih kecamatan terlebih dahulu untuk melihat desa dan TPS.";
 
   renderTable();
 }
 
 function renderTable() {
   const tbody = document.getElementById("tpsTable");
-  const rows = selectedDistrict ? (recordsByDistrict[selectedDistrict] || []) : [];
+  const rows = selectedDistrict
+    ? (recordsByDistrict[selectedDistrict] || [])
+    : [];
 
   document.getElementById("tpsCount").textContent =
     rows.length ? rows.length + " TPS" : "Daftar TPS belum tersedia";
@@ -375,29 +431,33 @@ function renderTable() {
   document.getElementById("saveButton").disabled = !canEdit;
   document.getElementById("approveButton").disabled = !canEdit;
 
-  if(!selectedDistrict) {
+  if (!selectedDistrict) {
     tbody.innerHTML = `<tr><td colspan="5">
       <div class="empty">
         <div class="empty-icon">▤</div>
         <strong>Belum ada kecamatan yang dipilih</strong>
-        Pilih kecamatan untuk melihat daftar desa dan TPS.
+        Pilih kecamatan untuk melihat daftar TPS.
       </div></td></tr>`;
+
     document.getElementById("actionDescription").textContent =
       "Pilih kecamatan untuk memulai pengisian kebutuhan PTPS.";
+
     updateSummary();
     return;
   }
 
-  if(rows.length === 0) {
+  if (rows.length === 0) {
     tbody.innerHTML = `<tr><td colspan="5">
       <div class="empty">
         <div class="empty-icon">▤</div>
-        <strong>Data desa dan TPS belum tersedia</strong>
+        <strong>Data desa dan nomor TPS belum tersedia</strong>
         Data master TPS untuk Kecamatan ${escapeHTML(selectedDistrict)}
         belum dimasukkan ke prototipe. Tidak ada desa atau nomor TPS contoh yang dibuat-buat.
       </div></td></tr>`;
+
     document.getElementById("actionDescription").textContent =
-      "Menunggu data master desa dan jumlah TPS dari penetapan Ketua.";
+      "Menunggu data master desa dan nomor TPS yang telah ditetapkan.";
+
     updateSummary();
     return;
   }
@@ -405,126 +465,157 @@ function renderTable() {
   let html = "";
   let previousVillage = "";
 
-  rows.forEach((row,index) => {
+  rows.forEach((row, index) => {
     let statusClass = "";
-    if(row.status === "Konsep tersimpan") statusClass = "concept";
-    if(row.status === "Disahkan") statusClass = "approved";
 
-    if(row.village !== previousVillage) {
+    if (row.status === "Konsep tersimpan") statusClass = "concept";
+    if (row.status === "Disahkan") statusClass = "approved";
+    if (row.status === "Perubahan belum disahkan") statusClass = "changed";
+
+    if (row.village !== previousVillage) {
       const villageTPS = rows.filter(item => item.village === row.village).length;
+
       html += `<tr class="group-row">
         <td colspan="5">Desa ${escapeHTML(row.village)} · ${villageTPS} TPS</td>
       </tr>`;
+
       previousVillage = row.village;
     }
 
     html += `<tr>
-      <td>${index+1}</td>
+      <td>${index + 1}</td>
       <td>${escapeHTML(row.village)}</td>
-      <td>TPS ${row.tpsNumber}</td>
+      <td>TPS ${escapeHTML(row.tpsNumber)}</td>
       <td>
-        <input class="number-input" type="number" min="0" step="1"
-          placeholder="Jumlah" value="${escapeHTML(row.value)}"
+        <input class="number-input"
+          type="number"
+          min="0"
+          step="1"
+          placeholder="Jumlah"
+          value="${escapeHTML(row.value)}"
           ${isKetua ? "" : "disabled"}
           onchange="updateValue(${index},this.value)"
-          aria-label="Kebutuhan PTPS ${escapeHTML(row.village)} TPS ${row.tpsNumber}">
+          aria-label="Kebutuhan PTPS ${escapeHTML(row.village)} TPS ${escapeHTML(row.tpsNumber)}">
       </td>
-      <td><span class="row-status ${statusClass}">${row.status}</span></td>
+      <td><span class="row-status ${statusClass}">${escapeHTML(row.status)}</span></td>
     </tr>`;
   });
 
   tbody.innerHTML = html;
-  document.getElementById("actionDescription").textContent =
-    isKetua
+
+  document.getElementById("actionDescription").textContent = isKetua
     ? "Isi kebutuhan setiap TPS, simpan konsep, kemudian sahkan kecamatan."
     : "Akun Anda hanya dapat melihat data kebutuhan PTPS.";
 
   updateSummary();
 }
 
-function updateValue(index,value) {
-  if(!isKetua || !selectedDistrict) return;
+function updateValue(index, value) {
+  if (!isKetua || !selectedDistrict) return;
 
   const row = recordsByDistrict[selectedDistrict][index];
 
-  if(value === "") {
+  if (value === "") {
     row.value = "";
   } else {
     const parsed = Number(value);
-    if(!Number.isInteger(parsed) || parsed < 0) {
+
+    if (!Number.isInteger(parsed) || parsed < 0) {
       alert("Masukkan bilangan bulat nol atau lebih.");
       renderTable();
       return;
     }
+
     row.value = String(parsed);
   }
 
-  if(row.status === "Disahkan") row.status = "Perubahan belum disahkan";
+  if (row.status === "Disahkan" ||
+      row.status === "Konsep tersimpan") {
+    row.status = "Perubahan belum disahkan";
+  }
+
   renderTable();
 }
 
 function saveConcept() {
-  if(!isKetua || !selectedDistrict) return;
+  if (!isKetua || !selectedDistrict) return;
 
-  const rows = recordsByDistrict[selectedDistrict];
-  if(!rows.length) {
+  const rows = recordsByDistrict[selectedDistrict] || [];
+
+  if (!rows.length) {
     alert("Daftar TPS belum tersedia.");
     return;
   }
 
   const incomplete = rows.filter(row => row.value === "");
-  if(incomplete.length) {
-    alert("Masih ada " + incomplete.length + " TPS yang belum diisi. Lengkapi seluruh TPS terlebih dahulu.");
+
+  if (incomplete.length) {
+    alert(
+      "Masih ada " + incomplete.length +
+      " TPS yang belum diisi. Lengkapi seluruh TPS terlebih dahulu."
+    );
     return;
   }
 
   rows.forEach(row => {
-    if(row.status !== "Disahkan") row.status = "Konsep tersimpan";
+    if (row.status !== "Disahkan") {
+      row.status = "Konsep tersimpan";
+    }
   });
 
   renderTable();
-  alert("Konsep kebutuhan PTPS Kecamatan " + selectedDistrict +
-        " disimpan pada simulasi ini. Belum menjadi penetapan resmi.");
+
+  alert(
+    "Konsep kebutuhan PTPS Kecamatan " + selectedDistrict +
+    " disimpan pada simulasi ini. Belum menjadi penetapan resmi."
+  );
 }
 
 function approveDistrict() {
-  if(!isKetua || !selectedDistrict) return;
+  if (!isKetua || !selectedDistrict) return;
 
-  const rows = recordsByDistrict[selectedDistrict];
-  if(!rows.length) {
+  const rows = recordsByDistrict[selectedDistrict] || [];
+
+  if (!rows.length) {
     alert("Daftar TPS belum tersedia.");
     return;
   }
 
   const incomplete = rows.filter(row => row.value === "");
-  if(incomplete.length) {
+
+  if (incomplete.length) {
     alert("Semua TPS harus diisi sebelum kecamatan dapat disahkan.");
     return;
   }
 
   const notSaved = rows.filter(row =>
     row.status !== "Konsep tersimpan" &&
-    row.status !== "Disahkan" &&
-    row.status !== "Perubahan belum disahkan"
+    row.status !== "Disahkan"
   );
 
-  if(notSaved.length) {
+  if (notSaved.length) {
     alert("Simpan konsep kecamatan terlebih dahulu sebelum pengesahan.");
     return;
   }
 
   const confirmed = confirm(
     "Anda akan mengesahkan kebutuhan PTPS untuk seluruh TPS di Kecamatan " +
-    selectedDistrict + ". Pastikan semua jumlah sudah benar."
+    selectedDistrict +
+    ". Pastikan semua jumlah sudah benar."
   );
 
-  if(!confirmed) return;
+  if (!confirmed) return;
 
-  rows.forEach(row => row.status = "Disahkan");
+  rows.forEach(row => {
+    row.status = "Disahkan";
+  });
+
   renderTable();
 
-  alert("Simulasi pengesahan Kecamatan " + selectedDistrict +
-        " selesai. Pada sistem nyata, versi penetapan dan audit akan disimpan di database.");
+  alert(
+    "Simulasi pengesahan Kecamatan " + selectedDistrict +
+    " selesai. Pada sistem nyata, versi penetapan dan audit harus disimpan di database."
+  );
 }
 
 function updateSummary() {
@@ -533,28 +624,39 @@ function updateSummary() {
 
   Object.values(recordsByDistrict).forEach(rows => {
     rows.forEach(row => {
-      if(row.value !== "") {
+      if (row.value !== "") {
         total += Number(row.value);
         hasValues = true;
       }
     });
   });
 
-  document.getElementById("totalNeed").textContent = hasValues ? total : "—";
+  document.getElementById("totalNeed").textContent =
+    hasValues ? total : "—";
+
+  document.getElementById("totalDescription").textContent =
+    hasValues
+      ? "Jumlah dari isian yang tersedia pada simulasi browser"
+      : "Menunggu pengisian dan penetapan Ketua";
 }
 
 function applyRole() {
-  document.getElementById("userName").textContent =
-    isKetua ? "Ketua" : "Pimpinan";
-
-  document.getElementById("userRole").textContent =
-    isKetua ? "Akses Pengaturan Penuh" : "Akses Pemantauan";
-
-  document.getElementById("roleBadge").textContent =
-    isKetua ? "● Ketua — Akses Pengaturan" : "● Pimpinan — Hanya Melihat";
+  document.getElementById("userName").textContent = currentRole.name;
+  document.getElementById("userRole").textContent = currentRole.role;
+  document.getElementById("userAvatar").textContent = currentRole.avatar;
+  document.getElementById("roleBadge").textContent = currentRole.badge;
 
   document.getElementById("readonlyNotice").style.display =
     isKetua ? "none" : "block";
+
+  document.getElementById("chairNote").style.display =
+    isKetua ? "block" : "none";
+
+  document.getElementById("actionPanel").style.display =
+    isKetua ? "flex" : "none";
+
+  document.getElementById("guidePanel").style.display =
+    isKetua ? "block" : "none";
 }
 
 applyRole();
