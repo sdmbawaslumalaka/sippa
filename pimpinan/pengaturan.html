@@ -1,0 +1,603 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengaturan Akun | SIPPA</title>
+<style>
+:root{
+  --navy:#142b4a;
+  --navy2:#1d3c62;
+  --gold:#d6ad55;
+  --bg:#f3f6fa;
+  --white:#fff;
+  --text:#26364a;
+  --muted:#758397;
+  --line:#e5eaf0;
+  --green:#18845b;
+  --red:#b64c4c;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+.layout{display:flex;min-height:100vh}
+.sidebar{
+  width:255px;
+  background:var(--navy);
+  color:white;
+  padding:25px 17px;
+  flex-shrink:0;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:0 10px 25px;
+  border-bottom:1px solid #ffffff20;
+}
+.brand-mark{
+  width:43px;height:43px;
+  border-radius:12px;
+  background:var(--gold);
+  color:var(--navy);
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  font-size:19px;
+}
+.brand strong{display:block;font-size:17px;letter-spacing:1px}
+.brand small{color:#c5d1df;font-size:11px}
+.menu-title{
+  font-size:10px;
+  color:#a9b8ca;
+  font-weight:bold;
+  letter-spacing:1.4px;
+  margin:25px 11px 10px;
+}
+.nav a{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  text-decoration:none;
+  color:#d5dfeb;
+  padding:12px 13px;
+  margin:4px 0;
+  border-radius:8px;
+  font-size:13px;
+}
+.nav a:hover,.nav a.active{background:#ffffff18;color:white}
+.nav a.active{border-left:3px solid var(--gold);padding-left:10px}
+.nav-icon{width:20px;text-align:center;font-size:15px}
+.sidebar-foot{
+  margin-top:35px;
+  padding:15px 10px;
+  border-top:1px solid #ffffff20;
+  color:#aebed0;
+  font-size:11px;
+  line-height:1.7;
+}
+.main{flex:1;min-width:0}
+.topbar{
+  height:68px;
+  background:white;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 30px;
+}
+.topbar-label{font-size:12px;color:var(--muted)}
+.user{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:bold}
+.avatar{
+  width:35px;height:35px;
+  background:#e8edf4;
+  color:var(--navy);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-weight:bold;
+}
+.content{padding:29px 30px 45px;max-width:1250px;margin:auto}
+.heading{margin-bottom:23px}
+.heading h1{margin:0 0 8px;font-size:24px;color:var(--navy)}
+.heading p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.profile-banner{
+  background:linear-gradient(120deg,var(--navy),var(--navy2));
+  color:white;
+  padding:24px;
+  border-radius:12px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-bottom:22px;
+}
+.profile-avatar{
+  width:65px;height:65px;
+  background:#ffffff20;
+  border:2px solid #ffffff55;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:24px;
+  font-weight:bold;
+  flex-shrink:0;
+}
+.profile-info h2{font-size:18px;margin:0 0 7px}
+.profile-info p{font-size:12px;color:#d4deeb;margin:0 0 9px}
+.role-tag{
+  display:inline-block;
+  background:#ffffff20;
+  color:#fff;
+  border:1px solid #ffffff35;
+  border-radius:20px;
+  padding:5px 10px;
+  font-size:10px;
+  font-weight:bold;
+}
+.grid{
+  display:grid;
+  grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);
+  gap:19px;
+  align-items:start;
+}
+.panel{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:11px;
+  margin-bottom:19px;
+  overflow:hidden;
+}
+.panel-head{
+  padding:17px 19px;
+  border-bottom:1px solid var(--line);
+}
+.panel-head h2{font-size:14px;margin:0;color:var(--navy)}
+.panel-head p{font-size:11px;color:var(--muted);margin:5px 0 0;line-height:1.5}
+.panel-body{padding:19px}
+.field{margin-bottom:16px}
+.field:last-child{margin-bottom:0}
+.field label{
+  display:block;
+  font-size:11px;
+  font-weight:bold;
+  color:#58677b;
+  margin-bottom:7px;
+}
+.field input,.field select{
+  width:100%;
+  height:40px;
+  border:1px solid #dce3eb;
+  border-radius:7px;
+  padding:0 11px;
+  background:white;
+  color:var(--text);
+  font-size:12px;
+  outline:none;
+}
+.field input:focus,.field select:focus{border-color:#7898bb}
+.field input[readonly],.field select:disabled{
+  background:#f5f7fa;
+  color:#778599;
+  cursor:not-allowed;
+}
+.field small{display:block;font-size:10px;color:var(--muted);margin-top:6px;line-height:1.5}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.btn{
+  border:0;
+  border-radius:7px;
+  padding:11px 16px;
+  font-size:11px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.btn-primary{background:var(--navy);color:white}
+.btn-light{background:#edf1f6;color:#43546a}
+.btn:hover{opacity:.88}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.notice{
+  background:#fff9e9;
+  border:1px solid #f0dfb6;
+  border-left:4px solid var(--gold);
+  padding:13px 15px;
+  border-radius:8px;
+  font-size:11px;
+  line-height:1.6;
+  color:#715a2b;
+  margin-bottom:17px;
+}
+.security-item{
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+}
+.security-item:last-child{border-bottom:0}
+.security-icon{
+  width:34px;height:34px;
+  border-radius:9px;
+  background:#edf2f8;
+  display:grid;
+  place-items:center;
+  color:var(--navy);
+  flex-shrink:0;
+}
+.security-item strong{display:block;font-size:12px;color:var(--navy);margin-bottom:5px}
+.security-item p{font-size:10px;color:var(--muted);margin:0;line-height:1.5}
+.status{
+  display:inline-block;
+  padding:5px 8px;
+  border-radius:20px;
+  background:#e8f5ee;
+  color:var(--green);
+  font-size:10px;
+  font-weight:bold;
+}
+.account-note{
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.7;
+  padding:14px 16px;
+  background:#f8fafc;
+  border-radius:8px;
+}
+.toast{
+  display:none;
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  background:var(--navy);
+  color:white;
+  padding:13px 18px;
+  border-radius:8px;
+  font-size:12px;
+  box-shadow:0 5px 20px #0002;
+  z-index:10;
+}
+.footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:10px;
+  padding:10px;
+}
+@media(max-width:900px){
+  .sidebar{width:215px}
+  .content{padding:23px 18px}
+  .grid{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .layout{display:block}
+  .sidebar{width:100%;padding:14px}
+  .brand{padding-bottom:12px}
+  .nav{display:flex;overflow-x:auto;gap:5px;padding-top:10px}
+  .menu-title,.sidebar-foot{display:none}
+  .nav a{white-space:nowrap;padding:9px;font-size:11px}
+  .topbar{height:55px;padding:0 15px}
+  .content{padding:20px 13px}
+  .form-grid{grid-template-columns:1fr}
+  .profile-banner{padding:18px}
+  .profile-avatar{width:53px;height:53px}
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">S</div>
+      <div>
+        <strong>SIPPA</strong>
+        <small>Sistem Pendaftaran Pengawas Pemilu Adhoc</small>
+      </div>
+    </div>
+
+    <div class="menu-title">MENU PIMPINAN</div>
+    <nav class="nav">
+      <a href="index.html"><span class="nav-icon">▦</span>Dashboard</a>
+      <a href="kebutuhan-panwascam.html"><span class="nav-icon">♙</span>Kebutuhan Panwascam</a>
+      <a href="kebutuhan-pkd.html"><span class="nav-icon">⌂</span>Kebutuhan PKD</a>
+      <a href="kebutuhan-ptps.html"><span class="nav-icon">▤</span>Kebutuhan PTPS</a>
+      <a href="wilayah.html"><span class="nav-icon">◎</span>Data Wilayah</a>
+      <a href="laporan.html"><span class="nav-icon">▥</span>Laporan</a>
+      <a href="riwayat-penetapan.html"><span class="nav-icon">◷</span>Riwayat Penetapan</a>
+      <a class="active" href="pengaturan.html"><span class="nav-icon">⚙</span>Pengaturan Akun</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      Portal Pimpinan SIPPA<br>
+      Pengaturan identitas dan keamanan akun.
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-label">Portal Pimpinan / Pengaturan Akun</div>
+      <div class="user">
+        <div class="avatar" id="topAvatar">P</div>
+        <span>AKUN PIMPINAN</span>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="heading">
+        <h1>Pengaturan Akun</h1>
+        <p>Kelola informasi pribadi dan pengaturan keamanan akun Pimpinan.</p>
+      </div>
+
+      <section class="profile-banner">
+        <div class="profile-avatar" id="profileInitial">P</div>
+        <div class="profile-info">
+          <h2 id="bannerName">Nama Pimpinan</h2>
+          <p id="bannerUsername">Username: belum terhubung</p>
+          <span class="role-tag" id="bannerRole">PIMPINAN</span>
+        </div>
+      </section>
+
+      <div class="grid">
+        <div>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Informasi Akun</h2>
+              <p>Informasi dasar akun yang sedang digunakan.</p>
+            </div>
+            <div class="panel-body">
+              <div class="notice">
+                Perubahan pada halaman ini hanya untuk informasi akun. Nama peran dan kewenangan tidak dapat diubah melalui pengaturan pribadi.
+              </div>
+
+              <form id="profileForm">
+                <div class="form-grid">
+                  <div class="field">
+                    <label>Nama Lengkap</label>
+                    <input id="fullName" type="text" placeholder="Nama lengkap">
+                  </div>
+                  <div class="field">
+                    <label>Username</label>
+                    <input id="username" type="text" readonly>
+                    <small>Username ditetapkan oleh pengelola sistem.</small>
+                  </div>
+                  <div class="field">
+                    <label>Jabatan / Peran Sistem</label>
+                    <input id="role" type="text" readonly>
+                    <small>Perubahan peran hanya dapat dilakukan melalui pengelolaan akun yang berwenang.</small>
+                  </div>
+                  <div class="field">
+                    <label>Email</label>
+                    <input id="email" type="email" placeholder="Alamat email">
+                  </div>
+                  <div class="field">
+                    <label>Nomor Telepon</label>
+                    <input id="phone" type="tel" placeholder="Nomor telepon">
+                  </div>
+                  <div class="field">
+                    <label>Status Akun</label>
+                    <input type="text" value="Aktif (simulasi)" readonly>
+                  </div>
+                </div>
+
+                <div class="actions">
+                  <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                  <button type="button" class="btn btn-light" onclick="resetProfile()">Batalkan</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Ubah Kata Sandi</h2>
+              <p>Formulir perubahan kata sandi akun.</p>
+            </div>
+            <div class="panel-body">
+              <div class="notice">
+                Dalam sistem sebenarnya, perubahan kata sandi harus diproses melalui autentikasi yang aman. Formulir berikut masih berupa simulasi antarmuka.
+              </div>
+
+              <form id="passwordForm">
+                <div class="field">
+                  <label>Kata Sandi Saat Ini</label>
+                  <input id="currentPassword" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi saat ini" required>
+                </div>
+                <div class="field">
+                  <label>Kata Sandi Baru</label>
+                  <input id="newPassword" type="password" autocomplete="new-password" placeholder="Masukkan kata sandi baru" required minlength="8">
+                  <small>Gunakan minimal 8 karakter.</small>
+                </div>
+                <div class="field">
+                  <label>Konfirmasi Kata Sandi Baru</label>
+                  <input id="confirmPassword" type="password" autocomplete="new-password" placeholder="Ulangi kata sandi baru" required minlength="8">
+                </div>
+                <div class="actions">
+                  <button type="submit" class="btn btn-primary">Ajukan Perubahan Kata Sandi</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+
+        <div>
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Informasi Hak Akses</h2>
+              <p>Ringkasan kewenangan akun Pimpinan.</p>
+            </div>
+            <div class="panel-body">
+              <div class="security-item">
+                <div class="security-icon">◉</div>
+                <div>
+                  <strong>Identitas dan Profil</strong>
+                  <p>Dapat memperbarui informasi pribadi akun sendiri.</p>
+                </div>
+              </div>
+              <div class="security-item">
+                <div class="security-icon">▥</div>
+                <div>
+                  <strong>Melihat Laporan</strong>
+                  <p>Dapat memantau laporan rekapitulasi SIPPA sesuai cakupan kewenangan Pimpinan.</p>
+                </div>
+              </div>
+              <div class="security-item">
+                <div class="security-icon">◷</div>
+                <div>
+                  <strong>Riwayat Penetapan</strong>
+                  <p>Dapat melihat riwayat penetapan dan perubahan yang tercatat.</p>
+                </div>
+              </div>
+              <div class="security-item">
+                <div class="security-icon">⚙</div>
+                <div>
+                  <strong>Pengaturan Kebutuhan</strong>
+                  <p>Hak pengaturan jumlah kebutuhan dan TPS hanya dimiliki Ketua.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2>Keamanan Akun</h2>
+              <p>Informasi dasar perlindungan akun.</p>
+            </div>
+            <div class="panel-body">
+              <div class="security-item">
+                <div class="security-icon">✓</div>
+                <div>
+                  <strong>Status Akun</strong>
+                  <p><span class="status">Aktif (simulasi)</span></p>
+                </div>
+              </div>
+              <div class="security-item">
+                <div class="security-icon">⌁</div>
+                <div>
+                  <strong>Pengelolaan Kata Sandi</strong>
+                  <p>Gunakan kata sandi yang kuat dan tidak dibagikan kepada orang lain.</p>
+                </div>
+              </div>
+              <div class="security-item">
+                <div class="security-icon">▣</div>
+                <div>
+                  <strong>Pengelolaan Akun</strong>
+                  <p>Pengaturan peran dan pemulihan akun dilakukan oleh pengelola yang berwenang.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="account-note">
+            <strong>Perlu diketahui:</strong><br>
+            Halaman ini tidak menyediakan fungsi membuat akun baru, menghapus akun, mengubah peran, atau memberikan kewenangan kepada pengguna lain.
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">SIPPA – Sistem Pendaftaran Pengawas Pemilu Adhoc</div>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// Prototipe antarmuka. Belum terhubung ke autentikasi atau database.
+// Data contoh hanya digunakan untuk memperlihatkan tampilan halaman.
+
+const demoAccount = {
+  name: "Nama Pimpinan",
+  username: "akun_pimpinan",
+  role: "PIMPINAN",
+  email: "",
+  phone: ""
+};
+
+let originalAccount = {...demoAccount};
+
+const fields = ["fullName","username","role","email","phone"];
+
+function loadProfile(){
+  document.getElementById("fullName").value = demoAccount.name;
+  document.getElementById("username").value = demoAccount.username;
+  document.getElementById("role").value = demoAccount.role;
+  document.getElementById("email").value = demoAccount.email;
+  document.getElementById("phone").value = demoAccount.phone;
+  updateBanner();
+}
+
+function updateBanner(){
+  const name = document.getElementById("fullName").value.trim() || "Nama Pimpinan";
+  const username = document.getElementById("username").value;
+  const role = document.getElementById("role").value;
+  const initial = name.charAt(0).toUpperCase();
+
+  document.getElementById("bannerName").textContent = name;
+  document.getElementById("bannerUsername").textContent = "Username: " + username;
+  document.getElementById("bannerRole").textContent = role;
+  document.getElementById("profileInitial").textContent = initial;
+  document.getElementById("topAvatar").textContent = initial;
+}
+
+function showToast(message){
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.style.display = "block";
+  setTimeout(() => toast.style.display = "none", 3000);
+}
+
+document.getElementById("fullName").addEventListener("input", updateBanner);
+
+document.getElementById("profileForm").addEventListener("submit", function(event){
+  event.preventDefault();
+
+  demoAccount.name = document.getElementById("fullName").value.trim();
+  demoAccount.email = document.getElementById("email").value.trim();
+  demoAccount.phone = document.getElementById("phone").value.trim();
+
+  updateBanner();
+  showToast("Simulasi: perubahan profil ditampilkan, belum tersimpan ke server.");
+});
+
+function resetProfile(){
+  document.getElementById("fullName").value = originalAccount.name;
+  document.getElementById("username").value = originalAccount.username;
+  document.getElementById("role").value = originalAccount.role;
+  document.getElementById("email").value = originalAccount.email;
+  document.getElementById("phone").value = originalAccount.phone;
+  updateBanner();
+  showToast("Formulir dikembalikan ke data awal prototipe.");
+}
+
+document.getElementById("passwordForm").addEventListener("submit", function(event){
+  event.preventDefault();
+
+  const current = document.getElementById("currentPassword").value;
+  const next = document.getElementById("newPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+
+  if(!current || !next || !confirm){
+    showToast("Lengkapi semua kolom kata sandi.");
+    return;
+  }
+
+  if(next.length < 8){
+    showToast("Kata sandi baru minimal 8 karakter.");
+    return;
+  }
+
+  if(next !== confirm){
+    showToast("Konfirmasi kata sandi baru tidak sama.");
+    return;
+  }
+
+  document.getElementById("passwordForm").reset();
+  showToast("Simulasi berhasil. Kata sandi belum diubah pada server.");
+});
+
+loadProfile();
+</script>
+</body>
+</html>
