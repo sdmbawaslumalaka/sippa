@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Pimpinan - SIPPA</title>
+<style>
+:root {
+  --navy:#142b4a;
+  --navy2:#1d3c62;
+  --blue:#2563a6;
+  --gold:#d7a83e;
+  --bg:#f3f6fa;
+  --white:#fff;
+  --text:#243247;
+  --muted:#718096;
+  --line:#e4eaf1;
+  --green:#18845b;
+  --orange:#b7791f;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:255px;background:var(--navy);color:white;padding:25px 17px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px 24px;border-bottom:1px solid rgba(255,255,255,.14)}
+.brand-mark{width:42px;height:42px;border-radius:11px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:19px}
+.brand h2{margin:0;font-size:20px;letter-spacing:1px}
+.brand small{color:#c7d4e4;font-size:10px}
+.portal-label{margin:22px 9px 10px;color:#9fb4cc;font-size:10px;font-weight:bold;letter-spacing:1px;text-transform:uppercase}
+.nav a{display:flex;align-items:center;gap:12px;padding:12px 13px;margin:5px 0;color:#d8e2ef;text-decoration:none;border-radius:8px;font-size:13px}
+.nav a:hover,.nav a.active{background:var(--navy2);color:white}
+.nav a.active{border-left:3px solid var(--gold)}
+.nav-icon{width:19px;text-align:center;font-size:16px}
+.sidebar-note{margin:28px 7px 0;padding:13px;border-radius:9px;background:rgba(255,255,255,.08);color:#cbd8e7;font-size:11px;line-height:1.6}
+.main{flex:1;min-width:0}
+.topbar{height:70px;background:white;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 30px}
+.topbar-title{font-size:13px;color:var(--muted)}
+.user-area{display:flex;align-items:center;gap:10px}
+.avatar{width:37px;height:37px;display:grid;place-items:center;border-radius:50%;background:#e7eef8;color:var(--navy);font-weight:bold}
+.user-info strong{display:block;font-size:12px}
+.user-info small{color:var(--muted);font-size:10px}
+.content{padding:28px 30px 40px;max-width:1500px;margin:auto}
+.breadcrumb{color:var(--muted);font-size:12px;margin-bottom:12px}
+.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}
+h1{margin:0 0 8px;font-size:25px;color:var(--navy)}
+.subtitle{color:var(--muted);font-size:13px;line-height:1.6}
+.role-badge{display:inline-flex;align-items:center;gap:7px;background:#eaf1fa;color:#24558a;border:1px solid #d7e4f3;border-radius:20px;padding:8px 12px;font-size:11px;font-weight:bold;white-space:nowrap}
+.welcome{background:linear-gradient(115deg,#142b4a,#24517e);border-radius:12px;padding:23px 25px;color:white;margin-bottom:20px;position:relative;overflow:hidden}
+.welcome:after{content:"SIPPA";position:absolute;right:25px;top:10px;font-size:65px;font-weight:800;color:rgba(255,255,255,.055);letter-spacing:4px}
+.welcome h2{margin:0 0 8px;font-size:19px;position:relative;z-index:1}
+.welcome p{margin:0;color:#d3dfed;font-size:12px;line-height:1.7;max-width:720px;position:relative;z-index:1}
+.notice{background:#fff9e9;border:1px solid #f0dfb5;border-left:4px solid var(--gold);border-radius:8px;padding:13px 15px;color:#72571d;font-size:12px;line-height:1.6;margin-bottom:20px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:24px 0 13px}
+.section-title h3{margin:0;color:var(--navy);font-size:15px}
+.section-title span{font-size:11px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stat{background:white;border:1px solid var(--line);border-radius:10px;padding:17px;box-shadow:0 2px 7px rgba(20,43,74,.025)}
+.stat-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.stat-label{font-size:11px;color:var(--muted);line-height:1.5}
+.stat-icon{width:34px;height:34px;border-radius:9px;background:#edf3fa;color:var(--blue);display:grid;place-items:center;font-size:17px}
+.stat-value{font-size:25px;font-weight:bold;color:var(--navy);margin-top:12px}
+.stat-desc{font-size:10px;color:var(--muted);margin-top:5px}
+.grid-two{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:18px}
+.panel{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.panel-header{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.panel-header h3{margin:0;color:var(--navy);font-size:14px}
+.panel-header p{margin:5px 0 0;color:var(--muted);font-size:10px;line-height:1.5}
+.panel-body{padding:18px 19px}
+.region-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #edf0f4}
+.region-row:last-child{border-bottom:0}
+.region-name strong{display:block;color:var(--navy);font-size:12px;margin-bottom:4px}
+.region-name small{color:var(--muted);font-size:10px}
+.region-value{font-weight:bold;color:var(--navy);font-size:15px}
+.empty-state{text-align:center;padding:24px 10px;color:var(--muted);font-size:11px;line-height:1.6}
+.empty-state strong{display:block;color:var(--navy);font-size:12px;margin-bottom:5px}
+.actions-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.action-card{border:1px solid var(--line);border-radius:9px;padding:14px;text-decoration:none;color:var(--text);display:block;background:white;transition:.15s}
+.action-card:hover{border-color:#a9bfd9;background:#f9fbfe}
+.action-icon{width:34px;height:34px;background:#edf3fa;border-radius:9px;display:grid;place-items:center;color:var(--blue);font-size:17px;margin-bottom:10px}
+.action-card strong{display:block;color:var(--navy);font-size:12px;margin-bottom:5px}
+.action-card span{font-size:10px;color:var(--muted);line-height:1.5;display:block}
+.status-line{display:flex;align-items:center;gap:9px;font-size:11px;color:#53647a;padding:10px 0;border-bottom:1px solid #edf0f4}
+.status-line:last-child{border-bottom:0}
+.dot{width:8px;height:8px;border-radius:50%;background:#b7c2cf;flex-shrink:0}
+.dot.green{background:var(--green)}
+.dot.gold{background:var(--gold)}
+.tag{display:inline-block;padding:5px 8px;border-radius:20px;background:#edf1f5;color:#66758a;font-size:10px;white-space:nowrap}
+.footer{text-align:center;color:#8a97a8;font-size:10px;padding:22px 10px}
+@media(max-width:1100px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.grid-two{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+.layout{display:block}
+.sidebar{width:100%;padding:15px}
+.brand{padding-bottom:14px}
+.portal-label{margin-top:13px}
+.nav{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+.nav a{padding:10px 8px;font-size:11px}
+.sidebar-note{display:none}
+.topbar{height:60px;padding:0 15px}
+.content{padding:20px 14px 30px}
+.heading{display:block}
+.role-badge{margin-top:12px}
+.welcome{padding:19px}
+.welcome:after{font-size:42px;right:12px;top:12px}
+.stats{gap:9px}
+.stat{padding:13px}
+.stat-value{font-size:21px}
+.actions-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-mark">S</div>
+    <div>
+      <h2>SIPPA</h2>
+      <small>Sistem Pendaftaran Pengawas Pemilu Adhoc</small>
+    </div>
+  </div>
+
+  <div class="portal-label">Portal Pimpinan</div>
+
+  <nav class="nav">
+    <a class="active" href="index.html"><span class="nav-icon">▦</span> Dashboard</a>
+    <a href="kebutuhan-panwascam.html"><span class="nav-icon">♙</span> Kebutuhan Panwascam</a>
+    <a href="kebutuhan-pkd.html"><span class="nav-icon">⌂</span> Kebutuhan PKD</a>
+    <a href="kebutuhan-ptps.html"><span class="nav-icon">▤</span> Kebutuhan PTPS</a>
+    <a href="wilayah.html"><span class="nav-icon">⌖</span> Rekapitulasi Wilayah</a>
+    <a href="laporan.html"><span class="nav-icon">▧</span> Laporan</a>
+    <a href="riwayat-penetapan.html"><span class="nav-icon">◷</span> Riwayat Penetapan</a>
+    <a href="pengaturan.html"><span class="nav-icon">⚙</span> Pengaturan Akun</a>
+  </nav>
+
+  <div class="sidebar-note">
+    <strong>Informasi kewenangan</strong><br>
+    Ketua memiliki kewenangan menetapkan kebutuhan personel dan TPS. Pimpinan lainnya memiliki akses pemantauan.
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div class="topbar-title">SIPPA / Portal Pimpinan / Dashboard</div>
+  <div class="user-area">
+    <div class="avatar">P</div>
+    <div class="user-info">
+      <strong id="userName">Pimpinan</strong>
+      <small id="userRole">Memuat peran akun...</small>
+    </div>
+  </div>
+</header>
+
+<section class="content">
+  <div class="breadcrumb">Portal Pimpinan &nbsp;›&nbsp; Dashboard</div>
+
+  <div class="heading">
+    <div>
+      <h1>Dashboard Pimpinan</h1>
+      <div class="subtitle">Pemantauan kebutuhan personel dan perkembangan pendaftaran Pengawas Pemilu Adhoc.</div>
+    </div>
+    <div class="role-badge" id="roleBadge">● Portal Pimpinan</div>
+  </div>
+
+  <div class="welcome">
+    <h2>Selamat Datang di Portal Pimpinan SIPPA</h2>
+    <p>
+      Portal ini menyajikan ringkasan kebutuhan Panwaslu Kecamatan, Panwaslu Desa,
+      dan Pengawas TPS di Kabupaten Malaka. Informasi ditampilkan sesuai hak akses
+      akun pimpinan yang sedang digunakan.
+    </p>
+  </div>
+
+  <div class="notice" id="authorityNotice">
+    <strong>Pembagian kewenangan:</strong>
+    Pengaturan dan pengesahan kebutuhan personel serta TPS hanya dapat dilakukan oleh Ketua.
+    Pimpinan 2 dan Pimpinan 3 memiliki akses pemantauan dan tidak dapat mengubah penetapan.
+  </div>
+
+  <div class="section-title">
+    <h3>Ringkasan Kebutuhan Personel</h3>
+    <span>Data mengikuti periode perekrutan aktif</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-top">
+        <div class="stat-label">Kebutuhan Panwaslu Kecamatan</div>
+        <div class="stat-icon">♙</div>
+      </div>
+      <div class="stat-value">—</div>
+      <div class="stat-desc">Jumlah kebutuhan yang ditetapkan Ketua</div>
+    </div>
+    <div class="stat">
+      <div class="stat-top">
+        <div class="stat-label">Kebutuhan Panwaslu Desa</div>
+        <div class="stat-icon">⌂</div>
+      </div>
+      <div class="stat-value">—</div>
+      <div class="stat-desc">Jumlah kebutuhan yang ditetapkan Ketua</div>
+    </div>
+    <div class="stat">
+      <div class="stat-top">
+        <div class="stat-label">Jumlah TPS</div>
+        <div class="stat-icon">▤</div>
+      </div>
+      <div class="stat-value">—</div>
+      <div class="stat-desc">Total TPS berdasarkan penetapan Ketua</div>
+    </div>
+    <div class="stat">
+      <div class="stat-top">
+        <div class="stat-label">Kebutuhan Pengawas TPS</div>
+        <div class="stat-icon">◎</div>
+      </div>
+      <div class="stat-value">—</div>
+      <div class="stat-desc">Jumlah kebutuhan PTPS yang ditetapkan</div>
+    </div>
+  </div>
+
+  <div class="grid-two">
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h3>Ringkasan Wilayah</h3>
+          <p>Gambaran cakupan wilayah administrasi SIPPA Kabupaten Malaka.</p>
+        </div>
+        <span class="tag">Cakupan wilayah</span>
+      </div>
+      <div class="panel-body">
+        <div class="region-row">
+          <div class="region-name">
+            <strong>Kabupaten</strong>
+            <small>Wilayah pengelolaan SIPPA</small>
+          </div>
+          <div class="region-value">1</div>
+        </div>
+        <div class="region-row">
+          <div class="region-name">
+            <strong>Kecamatan</strong>
+            <small>Wilayah administrasi</small>
+          </div>
+          <div class="region-value">12</div>
+        </div>
+        <div class="region-row">
+          <div class="region-name">
+            <strong>Desa</strong>
+            <small>Wilayah administrasi</small>
+          </div>
+          <div class="region-value">127</div>
+        </div>
+        <div class="region-row">
+          <div class="region-name">
+            <strong>Jumlah TPS</strong>
+            <small>Mengikuti penetapan Ketua</small>
+          </div>
+          <div class="region-value">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h3>Status Penetapan Kebutuhan</h3>
+          <p>Ringkasan proses penetapan kebutuhan per wilayah.</p>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="status-line">
+          <span class="dot"></span>
+          <span>Konsep kebutuhan belum disinkronkan</span>
+        </div>
+        <div class="status-line">
+          <span class="dot"></span>
+          <span>Penetapan kecamatan belum tersedia</span>
+        </div>
+        <div class="status-line">
+          <span class="dot"></span>
+          <span>Riwayat perubahan belum tersedia</span>
+        </div>
+        <div class="empty-state">
+          <strong>Menunggu data penetapan</strong>
+          Status akan diperbarui setelah data kebutuhan tersimpan dan disahkan melalui sistem.
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="section-title">
+    <h3>Akses Menu Pimpinan</h3>
+    <span id="accessLabel">Menu mengikuti kewenangan akun</span>
+  </div>
+
+  <section class="panel">
+    <div class="panel-body">
+      <div class="actions-grid">
+        <a class="action-card" href="kebutuhan-panwascam.html" id="actionPanwascam">
+          <div class="action-icon">♙</div>
+          <strong>Kebutuhan Panwascam</strong>
+          <span>Pengaturan kebutuhan Panwaslu Kecamatan per kecamatan.</span>
+        </a>
+        <a class="action-card" href="kebutuhan-pkd.html" id="actionPKD">
+          <div class="action-icon">⌂</div>
+          <strong>Kebutuhan PKD</strong>
+          <span>Pengaturan kebutuhan Panwaslu Desa per desa.</span>
+        </a>
+        <a class="action-card" href="kebutuhan-ptps.html" id="actionPTPS">
+          <div class="action-icon">▤</div>
+          <strong>Kebutuhan PTPS</strong>
+          <span>Pengaturan kebutuhan Pengawas TPS per TPS.</span>
+        </a>
+        <a class="action-card" href="wilayah.html">
+          <div class="action-icon">⌖</div>
+          <strong>Rekapitulasi Wilayah</strong>
+          <span>Melihat ringkasan kebutuhan dan status penetapan wilayah.</span>
+        </a>
+        <a class="action-card" href="laporan.html">
+          <div class="action-icon">▧</div>
+          <strong>Laporan</strong>
+          <span>Melihat laporan dan rekapitulasi perkembangan perekrutan.</span>
+        </a>
+        <a class="action-card" href="riwayat-penetapan.html">
+          <div class="action-icon">◷</div>
+          <strong>Riwayat Penetapan</strong>
+          <span>Melihat riwayat versi penetapan dan catatan perubahan.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div class="notice" style="margin-top:20px;margin-bottom:0">
+    <strong>Catatan:</strong>
+    SIPPA tidak memproses pleno, pemungutan suara pimpinan, atau penetapan hasil akhir seleksi.
+    Proses tersebut tetap dilaksanakan di luar aplikasi.
+  </div>
+
+  <div class="footer">
+    SIPPA — Sistem Pendaftaran Pengawas Pemilu Adhoc · Portal Pimpinan
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+/*
+  PROTOTIPE STATIS:
+  Nilai role sementara menggunakan konfigurasi demo.
+  Saat backend tersedia, role harus berasal dari sesi akun yang
+  terautentikasi, bukan dari pilihan pengguna di halaman.
+*/
+const DEMO_ROLE = "PIMPINAN"; 
+// Pilihan demo: KETUA, PIMPINAN, PIMPINAN
+// Untuk uji tampilan Ketua, ubah sementara menjadi "KETUA".
+
+function applyRole(role) {
+  const isKetua = role === "KETUA";
+
+  document.getElementById("userName").textContent =
+    isKetua ? "Ketua" : "Pimpinan";
+
+  document.getElementById("userRole").textContent =
+    isKetua ? "Ketua — Akses Pengaturan" : "Pimpinan — Pemantauan";
+
+  document.getElementById("roleBadge").textContent =
+    isKetua ? "● Ketua — Akses Pengaturan Penuh" : "● Pimpinan — Akses Pemantauan";
+
+  document.getElementById("accessLabel").textContent =
+    isKetua ? "Pengaturan dan pemantauan" : "Pemantauan saja";
+
+  document.getElementById("authorityNotice").innerHTML = isKetua
+    ? "<strong>Hak akses Ketua:</strong> Anda dapat mengatur kebutuhan Panwascam, PKD, dan PTPS. Penetapan resmi dilakukan setelah proses penyimpanan konsep melalui tindakan pengesahan yang tersedia pada halaman pengaturan kebutuhan."
+    : "<strong>Hak akses pemantauan:</strong> Anda dapat melihat ringkasan, rekapitulasi wilayah, laporan, dan riwayat penetapan. Anda tidak dapat mengubah atau mengesahkan kebutuhan personel dan TPS.";
+
+  ["actionPanwascam","actionPKD","actionPTPS"].forEach(id => {
+    const el = document.getElementById(id);
+    if (isKetua) {
+      el.style.opacity = "1";
+      el.style.pointerEvents = "auto";
+      el.querySelector("span").textContent =
+        el.querySelector("span").textContent.replace("Hanya dapat dilihat", "");
+    } else {
+      el.style.opacity = ".72";
+      el.style.pointerEvents = "none";
+      el.title = "Menu pengaturan hanya tersedia untuk Ketua.";
+    }
+  });
+}
+
+applyRole(DEMO_ROLE);
+</script>
+</body>
+</html>
