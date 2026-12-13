@@ -28,7 +28,11 @@ input:focus{border-color:#28634e}
 .hint{font-size:11px;color:#859188;margin-top:5px}
 button{width:100%;padding:13px;border:0;border-radius:8px;background:#174638;color:white;font-weight:bold;font-size:14px;cursor:pointer;margin-top:8px}
 button:hover{background:#24634f}
+button:disabled{opacity:.6;cursor:not-allowed}
 .notice{margin-top:19px;background:#fff8e9;border:1px solid #eddfbd;border-radius:10px;padding:14px;color:#765e2d;font-size:11px;line-height:1.8}
+.message{display:none;margin-top:18px;padding:14px;border-radius:9px;font-size:13px;line-height:1.6}
+.message.success{display:block;background:#edf8ef;border:1px solid #b9dfc0;color:#245b32}
+.message.error{display:block;background:#fff0ef;border:1px solid #edc1bd;color:#9b3028}
 .login{text-align:center;font-size:12px;color:#718078;margin-top:20px}
 .login a{color:#28634e;font-weight:bold;text-decoration:none}
 footer{text-align:center;background:#0d3028;color:#cbdcd1;padding:23px;font-size:12px;margin-top:40px}
@@ -66,37 +70,48 @@ footer{text-align:center;background:#0d3028;color:#cbdcd1;padding:23px;font-size
     <form id="registerForm">
       <div class="field">
         <label for="nama">Nama lengkap</label>
-        <input id="nama" type="text" placeholder="Masukkan nama lengkap" required>
+        <input id="nama" name="nama" type="text"
+          placeholder="Masukkan nama lengkap"
+          autocomplete="name" required>
       </div>
 
       <div class="field">
         <label for="email">Alamat email</label>
-        <input id="email" type="email" placeholder="contoh@email.com" required>
+        <input id="email" name="email" type="email"
+          placeholder="contoh@email.com"
+          autocomplete="email" required>
       </div>
 
       <div class="field">
         <label for="username">Nama pengguna</label>
-        <input id="username" type="text" placeholder="Buat nama pengguna" required>
+        <input id="username" name="username" type="text"
+          placeholder="Buat nama pengguna"
+          autocomplete="username" required>
       </div>
 
       <div class="field">
         <label for="password">Kata sandi</label>
-        <input id="password" type="password" minlength="8" placeholder="Minimal 8 karakter" required>
+        <input id="password" name="password" type="password"
+          minlength="8" placeholder="Minimal 8 karakter"
+          autocomplete="new-password" required>
       </div>
 
       <div class="field">
         <label for="confirm">Konfirmasi kata sandi</label>
-        <input id="confirm" type="password" minlength="8" placeholder="Ulangi kata sandi" required>
+        <input id="confirm" name="confirm" type="password"
+          minlength="8" placeholder="Ulangi kata sandi"
+          autocomplete="new-password" required>
       </div>
 
-      <button type="submit">Daftar Akun</button>
+      <button type="submit" id="registerButton">Daftar Akun</button>
     </form>
 
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+
     <div class="notice">
-      <strong>Catatan prototipe:</strong>
-      Formulir ini hanya untuk demonstrasi tampilan.
-      Belum terhubung ke database dan tidak menyimpan data.
-      Jangan masukkan identitas, email, atau kata sandi asli.
+      <strong>Informasi:</strong>
+      Setelah mendaftar, periksa email Anda dan klik tautan verifikasi.
+      Akun belum dapat digunakan untuk masuk sebelum email diverifikasi.
     </div>
 
     <div class="login">
@@ -111,19 +126,90 @@ footer{text-align:center;background:#0d3028;color:#cbdcd1;padding:23px;font-size
   Sistem Pendaftaran Pengawas Pemilu Adhoc
 </footer>
 
-<script>
-document.getElementById("registerForm").addEventListener("submit",function(e){
-  e.preventDefault();
+<script type="module">
+import { supabase } from "./supabase-client.js";
 
-  const password=document.getElementById("password").value;
-  const confirm=document.getElementById("confirm").value;
+const form = document.getElementById("registerForm");
+const button = document.getElementById("registerButton");
+const message = document.getElementById("message");
 
-  if(password!==confirm){
-    alert("Konfirmasi kata sandi tidak sama.");
+function showMessage(text, type) {
+  message.textContent = text;
+  message.className = "message " + type;
+  message.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const nama = document.getElementById("nama").value.trim();
+  const email = document.getElementById("email").value.trim().toLowerCase();
+  const username = document.getElementById("username").value.trim();
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirm").value;
+
+  message.className = "message";
+  message.textContent = "";
+
+  if (password !== confirm) {
+    showMessage("Konfirmasi kata sandi tidak sama.", "error");
     return;
   }
 
-  alert("Ini masih prototipe. Pendaftaran akun belum diaktifkan dan data tidak disimpan.");
+  if (password.length < 8) {
+    showMessage("Kata sandi minimal 8 karakter.", "error");
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Memproses pendaftaran...";
+
+  try {
+    const redirectUrl = new URL("./index.html", window.location.href).href;
+
+    const { data, error } = await supabase.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        emailRedirectTo: redirectUrl,
+        data: {
+          full_name: nama,
+          username: username
+        }
+      }
+    });
+
+    if (error) {
+      throw error;
+    }
+
+    if (!data.user) {
+      throw new Error("Supabase tidak mengembalikan data akun. Silakan coba lagi.");
+    }
+
+    form.reset();
+
+    showMessage(
+      "Pendaftaran akun berhasil dikirim. Silakan periksa kotak masuk email Anda, termasuk folder Spam, lalu klik tautan verifikasi sebelum masuk ke SIPPA.",
+      "success"
+    );
+
+    button.textContent = "Pendaftaran Terkirim";
+
+  } catch (error) {
+    console.error("Kesalahan pendaftaran SIPPA:", error);
+
+    let errorText = error.message || "Pendaftaran gagal. Silakan coba kembali.";
+
+    if (errorText.toLowerCase().includes("already registered")) {
+      errorText = "Email ini sudah terdaftar. Silakan masuk atau gunakan fitur pemulihan akun.";
+    }
+
+    showMessage("Pendaftaran gagal: " + errorText, "error");
+
+    button.disabled = false;
+    button.textContent = "Daftar Akun";
+  }
 });
 </script>
 
