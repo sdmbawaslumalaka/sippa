@@ -78,13 +78,13 @@ td{padding:13px 12px;border-top:1px solid #edf0f4;font-size:11px;vertical-align:
 @media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:800px){.filters{grid-template-columns:1fr}.summary-grid{grid-template-columns:1fr}}
 @media(max-width:700px){
-.layout{display:block}.sidebar{width:100%;padding:15px}
-.brand{padding-bottom:14px}.portal-label{margin-top:13px}
-.nav{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
-.nav a{padding:10px 8px;font-size:11px}.sidebar-note{display:none}
-.topbar{height:60px;padding:0 15px}.content{padding:20px 14px 30px}
-.heading{display:block}.role-badge{margin-top:12px}
-.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:21px}
+  .layout{display:block}.sidebar{width:100%;padding:15px}
+  .brand{padding-bottom:14px}.portal-label{margin-top:13px}
+  .nav{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+  .nav a{padding:10px 8px;font-size:11px}.sidebar-note{display:none}
+  .topbar{height:60px;padding:0 15px}.content{padding:20px 14px 30px}
+  .heading{display:block}.role-badge{margin-top:12px}
+  .stats{gap:9px}.stat{padding:13px}.stat-value{font-size:21px}
 }
 </style>
 </head>
@@ -124,7 +124,7 @@ td{padding:13px 12px;border-top:1px solid #edf0f4;font-size:11px;vertical-align:
   <div class="user-area">
     <div class="avatar">P</div>
     <div class="user-info">
-      <strong id="userName">Pimpinan</strong>
+      <strong id="userName">Pimpinan 2</strong>
       <small id="userRole">Akses Pemantauan</small>
     </div>
   </div>
@@ -138,7 +138,7 @@ td{padding:13px 12px;border-top:1px solid #edf0f4;font-size:11px;vertical-align:
       <h1>Rekapitulasi Wilayah</h1>
       <div class="subtitle">Pemantauan kebutuhan personel dan TPS pada seluruh kecamatan di Kabupaten Malaka.</div>
     </div>
-    <div class="role-badge" id="roleBadge">● Akses Pemantauan</div>
+    <div class="role-badge" id="roleBadge">● Pimpinan 2 — Hanya Melihat</div>
   </div>
 
   <div class="notice">
@@ -148,8 +148,9 @@ td{padding:13px 12px;border-top:1px solid #edf0f4;font-size:11px;vertical-align:
     Halaman ini tidak digunakan untuk mengubah atau mengesahkan kebutuhan.
   </div>
 
-  <div class="readonly-note" id="readonlyNotice" style="display:none">
-    <strong>Hak akses pemantauan:</strong> Akun Anda dapat melihat rekapitulasi seluruh wilayah.
+  <div class="readonly-note" id="readonlyNotice">
+    <strong>Hak akses pemantauan:</strong>
+    Akun Pimpinan 2 hanya dapat melihat rekapitulasi seluruh wilayah.
     Tidak tersedia tindakan untuk mengubah data kebutuhan atau melakukan pengesahan.
   </div>
 
@@ -283,8 +284,30 @@ td{padding:13px 12px;border-top:1px solid #edf0f4;font-size:11px;vertical-align:
   PROTOTIPE STATIS.
   Data rekapitulasi nantinya dibaca dari database penetapan.
   Tidak ada angka kebutuhan yang dibuat sebagai data contoh.
+
+  Ubah DEMO_ROLE hanya jika ingin menguji akun lain.
 */
-const DEMO_ROLE = "PIMPINAN"; // KETUA atau PIMPINAN
+const DEMO_ROLE = "PIMPINAN_2";
+
+const roleConfig = {
+  KETUA: {
+    name:"Ketua",
+    label:"Akses Pengaturan dan Pemantauan",
+    badge:"● Ketua — Pemantauan Wilayah"
+  },
+  PIMPINAN_2: {
+    name:"Pimpinan 2",
+    label:"Akses Pemantauan",
+    badge:"● Pimpinan 2 — Hanya Melihat"
+  },
+  PIMPINAN_3: {
+    name:"Pimpinan 3",
+    label:"Akses Pemantauan",
+    badge:"● Pimpinan 3 — Hanya Melihat"
+  }
+};
+
+const currentRole = roleConfig[DEMO_ROLE] || roleConfig.PIMPINAN_2;
 
 const districts = [
   "Malaka Barat",
@@ -303,34 +326,26 @@ const districts = [
 
 /*
   Data penetapan belum tersedia.
-  Struktur data yang akan digunakan setelah backend tersedia:
-  {
-    name: "Nama Kecamatan",
-    panwascam: angka,
-    pkd: angka,
-    tps: angka,
-    ptps: angka,
-    panwascamStatus: "Disahkan",
-    pkdStatus: "Konsep tersimpan",
-    ptpsStatus: "Belum ditetapkan"
-  }
+  Nilai null berarti belum ada data yang dihubungkan dari database.
 */
 const districtRecords = districts.map(name => ({
   name,
-  panwascam: null,
-  pkd: null,
-  tps: null,
-  ptps: null,
-  panwascamStatus: "Belum ditetapkan",
-  pkdStatus: "Belum ditetapkan",
-  ptpsStatus: "Belum ditetapkan"
+  panwascam:null,
+  pkd:null,
+  tps:null,
+  ptps:null,
+  panwascamStatus:"Belum ditetapkan",
+  pkdStatus:"Belum ditetapkan",
+  ptpsStatus:"Belum ditetapkan"
 }));
-
-const isKetua = DEMO_ROLE === "KETUA";
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
   })[c]);
 }
 
@@ -361,9 +376,9 @@ function renderTable(records) {
       <td class="number">${record.pkd ?? "—"}</td>
       <td class="number">${record.tps ?? "—"}</td>
       <td class="number">${record.ptps ?? "—"}</td>
-      <td><span class="status ${statusClass(record.panwascamStatus)}">${record.panwascamStatus}</span></td>
-      <td><span class="status ${statusClass(record.pkdStatus)}">${record.pkdStatus}</span></td>
-      <td><span class="status ${statusClass(record.ptpsStatus)}">${record.ptpsStatus}</span></td>
+      <td><span class="status ${statusClass(record.panwascamStatus)}">${escapeHTML(record.panwascamStatus)}</span></td>
+      <td><span class="status ${statusClass(record.pkdStatus)}">${escapeHTML(record.pkdStatus)}</span></td>
+      <td><span class="status ${statusClass(record.ptpsStatus)}">${escapeHTML(record.ptpsStatus)}</span></td>
     </tr>
   `).join("");
 }
@@ -387,17 +402,16 @@ function applyFilters() {
 }
 
 function updateRole() {
-  document.getElementById("userName").textContent =
-    isKetua ? "Ketua" : "Pimpinan";
+  document.getElementById("userName").textContent = currentRole.name;
+  document.getElementById("userRole").textContent = currentRole.label;
+  document.getElementById("roleBadge").textContent = currentRole.badge;
 
-  document.getElementById("userRole").textContent =
-    isKetua ? "Akses Pengaturan dan Pemantauan" : "Akses Pemantauan";
-
-  document.getElementById("roleBadge").textContent =
-    isKetua ? "● Ketua — Pemantauan Wilayah" : "● Pimpinan — Hanya Melihat";
-
-  document.getElementById("readonlyNotice").style.display =
-    isKetua ? "none" : "block";
+  /*
+    Semua halaman rekapitulasi wilayah untuk Pimpinan
+    bersifat hanya melihat. Pengaturan kebutuhan tetap
+    berada pada halaman khusus Ketua.
+  */
+  document.getElementById("readonlyNotice").style.display = "block";
 }
 
 updateRole();
