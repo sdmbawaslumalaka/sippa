@@ -9,7 +9,7 @@
 :root{
   --navy:#142b4a;--navy2:#1d3c62;--blue:#2563a6;--gold:#d7a83e;
   --bg:#f3f6fa;--white:#fff;--text:#243247;--muted:#718096;
-  --line:#e4eaf1;--green:#18845b;--orange:#b7791f;
+  --line:#e4eaf1;--green:#18845b;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
@@ -63,10 +63,10 @@ td{padding:13px 15px;border-top:1px solid #edf0f4;font-size:12px;vertical-align:
 .village-code{font-size:10px;color:var(--muted);margin-top:4px}
 .number-input{width:120px;height:38px;border:1px solid #dce3ec;border-radius:7px;padding:0 10px;font-size:13px;color:var(--text)}
 .number-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 2px rgba(37,99,166,.08)}
-.number-input:disabled{background:#f4f6f9;color:#758397}
 .row-status{font-size:10px;font-weight:bold;padding:6px 9px;border-radius:20px;display:inline-block;background:#edf1f5;color:#66758a}
 .row-status.concept{background:#fff4d9;color:#946b13}
 .row-status.approved{background:#e7f5ed;color:var(--green)}
+.row-status.changed{background:#fff0e8;color:#a34c21}
 .empty{text-align:center;padding:38px 15px;color:var(--muted);font-size:11px;line-height:1.7}
 .empty strong{display:block;color:var(--navy);font-size:13px;margin-bottom:6px}
 .empty-icon{font-size:27px;margin-bottom:9px}
@@ -85,15 +85,19 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .guide-item strong{display:block;color:var(--navy);font-size:11px;margin-bottom:4px}
 .guide-item span{display:block;color:var(--muted);font-size:10px;line-height:1.5}
 .footer{text-align:center;color:#8a97a8;font-size:10px;padding:20px 10px}
+.hidden{display:none!important}
 @media(max-width:900px){.info-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){
-.layout{display:block}.sidebar{width:100%;padding:15px}
-.brand{padding-bottom:14px}.portal-label{margin-top:13px}
-.nav{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
-.nav a{padding:10px 8px;font-size:11px}.sidebar-note{display:none}
-.topbar{height:60px;padding:0 15px}.content{padding:20px 14px 30px}
-.heading{display:block}.role-badge{margin-top:12px}
-.info-grid{grid-template-columns:1fr}.bottom-actions{align-items:flex-start;flex-direction:column}
+  .layout{display:block}.sidebar{width:100%;padding:15px}
+  .brand{padding-bottom:14px}.portal-label{margin-top:13px}
+  .nav{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+  .nav a{padding:10px 8px;font-size:11px}
+  .sidebar-note{display:none}
+  .topbar{height:60px;padding:0 15px}
+  .content{padding:20px 14px 30px}
+  .heading{display:block}.role-badge{margin-top:12px}
+  .info-grid{grid-template-columns:1fr}
+  .bottom-actions{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
@@ -120,9 +124,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <a href="pengaturan.html"><span class="nav-icon">⚙</span> Pengaturan Akun</a>
   </nav>
 
-  <div class="sidebar-note">
+  <div class="sidebar-note ketua-only">
     <strong>Kewenangan Ketua</strong><br>
-    Menetapkan kebutuhan PKD untuk setiap desa berdasarkan keputusan dan kebutuhan yang ditentukan Ketua.
+    Ketua dapat menetapkan kebutuhan PKD untuk setiap desa berdasarkan keputusan yang ditentukan.
   </div>
 </aside>
 
@@ -133,7 +137,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div class="avatar">P</div>
     <div class="user-info">
       <strong id="userName">Pimpinan</strong>
-      <small id="userRole">Pemantauan</small>
+      <small id="userRole">Memuat peran...</small>
     </div>
   </div>
 </header>
@@ -144,21 +148,21 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <div class="heading">
     <div>
       <h1>Kebutuhan Panwaslu Desa (PKD)</h1>
-      <div class="subtitle">Pengaturan jumlah kebutuhan PKD untuk setiap desa berdasarkan kecamatan di Kabupaten Malaka.</div>
+      <div class="subtitle">Informasi jumlah kebutuhan PKD untuk setiap desa berdasarkan kecamatan di Kabupaten Malaka.</div>
     </div>
-    <div class="role-badge" id="roleBadge">● Akses Pemantauan</div>
+    <div class="role-badge" id="roleBadge">● Portal Pimpinan</div>
   </div>
 
-  <div class="notice">
-    <strong>Ketentuan penetapan:</strong>
+  <div class="notice ketua-only">
+    <strong>Informasi penetapan:</strong>
     Ketua menetapkan jumlah kebutuhan PKD untuk setiap desa. SIPPA tidak menentukan jumlah secara otomatis.
     Pengisian dan penyimpanan konsep dilakukan per kecamatan. Penetapan resmi dilakukan melalui tombol
     <strong>Selesai dan Sahkan Kecamatan</strong>.
   </div>
 
-  <div class="readonly-note" id="readonlyNotice" style="display:none">
-    <strong>Mode pemantauan:</strong> Akun Anda hanya dapat melihat data kebutuhan dan status penetapan.
-    Perubahan dan pengesahan hanya dapat dilakukan oleh Ketua.
+  <div class="readonly-note monitoring-only hidden">
+    <strong>Informasi pemantauan:</strong>
+    Halaman ini menampilkan jumlah kebutuhan PKD per desa dan status penetapan untuk seluruh kecamatan.
   </div>
 
   <div class="info-grid">
@@ -175,7 +179,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div class="info-card">
       <span>Total Kebutuhan PKD</span>
       <strong id="totalNeed">—</strong>
-      <small>Menunggu data kebutuhan dari Ketua</small>
+      <small>Jumlah berdasarkan data penetapan yang tersedia</small>
     </div>
   </div>
 
@@ -183,9 +187,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div class="panel-header">
       <div>
         <h3>Pilih Kecamatan</h3>
-        <p>Pilih kecamatan untuk menampilkan daftar desa dan mengisi kebutuhan PKD.</p>
+        <p id="selectionDescription">Pilih kecamatan untuk menampilkan daftar desa.</p>
       </div>
-      <span class="tag">Pengisian per kecamatan</span>
+      <span class="tag">12 Kecamatan</span>
     </div>
     <div class="panel-body">
       <div class="selection-row">
@@ -243,20 +247,23 @@ button:disabled{opacity:.5;cursor:not-allowed}
       </table>
     </div>
 
-    <div class="bottom-actions">
+    <div class="bottom-actions ketua-only">
       <p id="actionDescription">Pilih kecamatan untuk memulai pengisian kebutuhan PKD.</p>
       <div class="action-group">
         <button class="btn-light" type="button" id="saveButton" onclick="saveConcept()" disabled>Simpan Konsep</button>
         <button class="btn-success" type="button" id="approveButton" onclick="approveDistrict()" disabled>Selesai dan Sahkan Kecamatan</button>
       </div>
     </div>
+    <div class="bottom-actions monitoring-only hidden">
+      <p>Anda memiliki akses untuk melihat kebutuhan dan status penetapan PKD.</p>
+    </div>
   </section>
 
-  <section class="panel">
+  <section class="panel ketua-only">
     <div class="panel-header">
       <div>
         <h3>Alur Penetapan Kebutuhan PKD</h3>
-        <p>Setiap kecamatan harus diselesaikan dan disahkan secara terpisah.</p>
+        <p>Tahapan pengisian dan pengesahan kebutuhan setiap kecamatan.</p>
       </div>
     </div>
     <div class="guide-list">
@@ -299,29 +306,30 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </section>
 
   <div class="notice" style="margin-bottom:0">
-    <strong>Catatan prototipe:</strong>
-    Daftar desa belum diisi karena perlu mengambil nama desa yang benar dari data master wilayah SIPPA.
-    Tombol penyimpanan dan pengesahan hanya simulasi pada browser, belum menyimpan data permanen atau menghasilkan penetapan resmi.
+    <strong>Informasi prototipe:</strong>
+    Daftar desa belum terhubung dengan data master wilayah. Nama desa tidak dibuat berdasarkan perkiraan.
+    Data dan status pada halaman ini masih berupa simulasi browser, belum menjadi penetapan resmi.
   </div>
 
-  <div class="footer">SIPPA — Portal Pimpinan · Pengaturan Kebutuhan Panwaslu Desa</div>
+  <div class="footer">SIPPA — Portal Pimpinan · Kebutuhan Panwaslu Desa</div>
 </section>
 </main>
 </div>
 
 <script>
 /*
-  PROTOTIPE STATIS.
-  DEMO_ROLE hanya untuk melihat perbedaan tampilan.
-  Hak akses sebenarnya harus ditentukan backend berdasarkan sesi akun.
+  MODE DEMO UNTUK PENGUJIAN TAMPILAN.
+  KETUA      = dapat mengisi, menyimpan konsep, dan mengesahkan.
+  PIMPINAN_2 = hanya melihat.
+  PIMPINAN_3 = hanya melihat.
+
+  Sistem sebenarnya wajib membaca peran dari sesi login backend.
 */
-const DEMO_ROLE = "KETUA"; // KETUA atau PIMPINAN
+const DEMO_ROLE = "KETUA";
 
 /*
-  Data desa sengaja belum diisi.
-  Setelah data master wilayah tersedia, masukkan daftar desa
-  berdasarkan kecamatan dengan format:
-  "Nama Kecamatan": ["Nama Desa 1", "Nama Desa 2"]
+  Daftar desa sengaja belum dimasukkan.
+  Isi villageMaster setelah daftar resmi dari data master wilayah tersedia.
 */
 const villageMaster = {};
 
@@ -329,6 +337,9 @@ const recordsByDistrict = {};
 let selectedDistrict = "";
 
 const isKetua = DEMO_ROLE === "KETUA";
+const isPimpinan2 = DEMO_ROLE === "PIMPINAN_2";
+const isPimpinan3 = DEMO_ROLE === "PIMPINAN_3";
+const validRole = isKetua || isPimpinan2 || isPimpinan3;
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, c => ({
@@ -349,6 +360,7 @@ function selectDistrict(name) {
     recordsByDistrict[name] = (villageMaster[name] || []).map(village => ({
       name: village,
       value: "",
+      approvedValue: null,
       status: "Belum diisi"
     }));
   }
@@ -364,8 +376,13 @@ function renderVillageTable() {
     rows.length ? rows.length + " Desa" : "Daftar desa belum tersedia";
 
   const hasDistrict = Boolean(selectedDistrict);
-  document.getElementById("saveButton").disabled = !isKetua || !hasDistrict || rows.length === 0;
-  document.getElementById("approveButton").disabled = !isKetua || !hasDistrict || rows.length === 0;
+  const canEdit = isKetua && validRole && hasDistrict && rows.length > 0;
+
+  const saveButton = document.getElementById("saveButton");
+  const approveButton = document.getElementById("approveButton");
+
+  if(saveButton) saveButton.disabled = !canEdit;
+  if(approveButton) approveButton.disabled = !canEdit;
 
   if(!hasDistrict) {
     tbody.innerHTML = `<tr><td colspan="4">
@@ -374,8 +391,6 @@ function renderVillageTable() {
         <strong>Belum ada kecamatan yang dipilih</strong>
         Pilih kecamatan untuk melihat daftar desa.
       </div></td></tr>`;
-    document.getElementById("actionDescription").textContent =
-      "Pilih kecamatan untuk memulai pengisian kebutuhan PKD.";
     return;
   }
 
@@ -384,11 +399,9 @@ function renderVillageTable() {
       <div class="empty">
         <div class="empty-icon">⌂</div>
         <strong>Daftar desa belum tersedia</strong>
-        Data master desa untuk Kecamatan ${escapeHTML(selectedDistrict)} belum dimasukkan ke prototipe.
+        Data master desa untuk Kecamatan ${escapeHTML(selectedDistrict)} belum dimasukkan.
         Tidak ada nama desa contoh yang dibuat-buat.
       </div></td></tr>`;
-    document.getElementById("actionDescription").textContent =
-      "Menunggu daftar desa dari data master wilayah.";
     return;
   }
 
@@ -396,6 +409,11 @@ function renderVillageTable() {
     let statusClass = "";
     if(row.status === "Konsep tersimpan") statusClass = "concept";
     if(row.status === "Disahkan") statusClass = "approved";
+    if(row.status === "Perubahan belum disahkan") statusClass = "changed";
+
+    const value = row.status === "Disahkan"
+      ? row.approvedValue
+      : row.value;
 
     return `<tr>
       <td>${index+1}</td>
@@ -404,25 +422,20 @@ function renderVillageTable() {
         <div class="village-code">Desa ke-${index+1}</div>
       </td>
       <td>
-        <input class="number-input" type="number" min="0" step="1"
-          placeholder="Jumlah" value="${escapeHTML(row.value)}"
-          ${isKetua ? "" : "disabled"}
-          onchange="updateValue(${index},this.value)"
-          aria-label="Kebutuhan PKD ${escapeHTML(row.name)}">
+        ${isKetua ? `
+          <input class="number-input" type="number" min="0" step="1"
+            placeholder="Jumlah" value="${escapeHTML(row.value)}"
+            onchange="updateValue(${index},this.value)"
+            aria-label="Kebutuhan PKD ${escapeHTML(row.name)}">
+        ` : `<strong>${value === null || value === "" ? "—" : escapeHTML(value)}</strong>`}
       </td>
-      <td><span class="row-status ${statusClass}">${row.status}</span></td>
+      <td><span class="row-status ${statusClass}">${escapeHTML(row.status)}</span></td>
     </tr>`;
   }).join("");
-
-  document.getElementById("actionDescription").textContent =
-    isKetua
-    ? "Simpan konsep kecamatan terlebih dahulu sebelum melakukan pengesahan."
-    : "Akun Anda hanya dapat melihat data kebutuhan.";
-  updateSummary();
 }
 
 function updateValue(index,value) {
-  if(!isKetua || !selectedDistrict) return;
+  if(!isKetua || !validRole || !selectedDistrict) return;
 
   const row = recordsByDistrict[selectedDistrict][index];
 
@@ -438,14 +451,18 @@ function updateValue(index,value) {
     row.value = String(parsed);
   }
 
-  if(row.status === "Disahkan") row.status = "Perubahan belum disahkan";
+  if(row.status === "Disahkan") {
+    row.status = "Perubahan belum disahkan";
+  }
+
   renderVillageTable();
+  updateSummary();
 }
 
 function saveConcept() {
-  if(!isKetua || !selectedDistrict) return;
+  if(!isKetua || !validRole || !selectedDistrict) return;
 
-  const rows = recordsByDistrict[selectedDistrict];
+  const rows = recordsByDistrict[selectedDistrict] || [];
   if(!rows.length) {
     alert("Daftar desa belum tersedia.");
     return;
@@ -467,9 +484,9 @@ function saveConcept() {
 }
 
 function approveDistrict() {
-  if(!isKetua || !selectedDistrict) return;
+  if(!isKetua || !validRole || !selectedDistrict) return;
 
-  const rows = recordsByDistrict[selectedDistrict];
+  const rows = recordsByDistrict[selectedDistrict] || [];
   if(!rows.length) {
     alert("Daftar desa belum tersedia.");
     return;
@@ -499,8 +516,13 @@ function approveDistrict() {
 
   if(!confirmed) return;
 
-  rows.forEach(row => row.status = "Disahkan");
+  rows.forEach(row => {
+    row.approvedValue = Number(row.value);
+    row.status = "Disahkan";
+  });
+
   renderVillageTable();
+  updateSummary();
 
   alert("Simulasi pengesahan Kecamatan " + selectedDistrict +
         " selesai. Pada sistem nyata, versi penetapan dan audit akan disimpan di database.");
@@ -508,36 +530,58 @@ function approveDistrict() {
 
 function updateSummary() {
   let total = 0;
-  let hasValues = false;
+  let hasApproved = false;
 
   Object.values(recordsByDistrict).forEach(rows => {
     rows.forEach(row => {
-      if(row.value !== "") {
-        total += Number(row.value);
-        hasValues = true;
+      if(row.status === "Disahkan" && row.approvedValue !== null) {
+        total += Number(row.approvedValue);
+        hasApproved = true;
       }
     });
   });
 
-  document.getElementById("totalNeed").textContent = hasValues ? total : "—";
+  document.getElementById("totalNeed").textContent =
+    hasApproved ? total : "—";
 }
 
 function applyRole() {
-  document.getElementById("userName").textContent =
-    isKetua ? "Ketua" : "Pimpinan";
+  if(!validRole) {
+    document.getElementById("userName").textContent = "Peran tidak dikenali";
+    document.getElementById("userRole").textContent = "Akses tidak ditentukan";
+    document.getElementById("roleBadge").textContent = "● Periksa konfigurasi peran";
+    document.getElementById("districtSelect").disabled = true;
+    return;
+  }
 
+  const accountName = isKetua ? "Ketua" : isPimpinan2 ? "Pimpinan 2" : "Pimpinan 3";
+
+  document.getElementById("userName").textContent = accountName;
   document.getElementById("userRole").textContent =
-    isKetua ? "Akses Pengaturan Penuh" : "Akses Pemantauan";
+    isKetua ? "Akses Pengaturan dan Pemantauan" : "Akses Pemantauan";
 
   document.getElementById("roleBadge").textContent =
-    isKetua ? "● Ketua — Akses Pengaturan" : "● Pimpinan — Hanya Melihat";
+    isKetua
+      ? "● Ketua — Akses Pengaturan"
+      : "● " + accountName + " — Akses Pemantauan";
 
-  document.getElementById("readonlyNotice").style.display =
-    isKetua ? "none" : "block";
+  document.querySelectorAll(".ketua-only").forEach(el => {
+    el.classList.toggle("hidden",!isKetua);
+  });
+
+  document.querySelectorAll(".monitoring-only").forEach(el => {
+    el.classList.toggle("hidden",isKetua);
+  });
+
+  document.getElementById("selectionDescription").textContent =
+    isKetua
+      ? "Pilih kecamatan untuk menampilkan daftar desa dan mengisi kebutuhan PKD."
+      : "Pilih kecamatan untuk melihat jumlah kebutuhan dan status penetapan PKD.";
 }
 
 applyRole();
 renderVillageTable();
+updateSummary();
 </script>
 </body>
 </html>
