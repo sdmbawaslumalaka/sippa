@@ -646,6 +646,22 @@ function applyRole() {
   document.getElementById("userAvatar").textContent = currentRole.avatar;
   document.getElementById("roleBadge").textContent = currentRole.badge;
 
+  // Informasi operasional hanya untuk Ketua
+  document.getElementById("chairOnlyNotice").style.display =
+    isKetua ? "block" : "none";
+
+  document.getElementById("readonlyNotice").style.display = "none";
+
+  document.getElementById("chairNote").style.display =
+    isKetua ? "block" : "none";
+
+  document.getElementById("actionPanel").style.display =
+    isKetua ? "flex" : "none";
+
+  document.getElementById("guidePanel").style.display =
+    isKetua ? "block" : "none";
+}
+
   document.getElementById("readonlyNotice").style.display =
     isKetua ? "none" : "block";
 
