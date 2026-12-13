@@ -402,9 +402,25 @@ function applyFilters() {
 }
 
 function updateRole() {
+  const isKetua = DEMO_ROLE === "KETUA";
+
   document.getElementById("userName").textContent = currentRole.name;
   document.getElementById("userRole").textContent = currentRole.label;
   document.getElementById("roleBadge").textContent = currentRole.badge;
+
+  // Informasi internal hanya untuk Ketua
+  document.getElementById("ketuaInfoNotice").style.display =
+    isKetua ? "block" : "none";
+
+  document.getElementById("sidebarOperationalNote").style.display =
+    isKetua ? "block" : "none";
+
+  document.getElementById("prototypeNote").style.display =
+    isKetua ? "block" : "none";
+
+  // Catatan hak akses internal tidak ditampilkan
+  document.getElementById("readonlyNotice").style.display = "none";
+}
 
   /*
     Semua halaman rekapitulasi wilayah untuk Pimpinan
