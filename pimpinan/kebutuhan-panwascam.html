@@ -40,6 +40,7 @@ h1{margin:0 0 8px;font-size:25px;color:var(--navy)}
 .subtitle{color:var(--muted);font-size:13px;line-height:1.6}
 .role-badge{display:inline-flex;align-items:center;gap:7px;background:#eaf1fa;color:#24558a;border:1px solid #d7e4f3;border-radius:20px;padding:8px 12px;font-size:11px;font-weight:bold;white-space:nowrap}
 .notice{background:#fff9e9;border:1px solid #f0dfb5;border-left:4px solid var(--gold);border-radius:8px;padding:13px 15px;color:#72571d;font-size:12px;line-height:1.7;margin-bottom:19px}
+.readonly-note{background:#f0f5fb;border:1px solid #dbe7f4;border-radius:8px;padding:12px 14px;color:#355b83;font-size:11px;line-height:1.6;margin-bottom:18px}
 .info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
 .info-card{background:white;border:1px solid var(--line);border-radius:10px;padding:16px}
 .info-card span{display:block;color:var(--muted);font-size:11px;margin-bottom:9px}
@@ -62,13 +63,13 @@ td{padding:13px 15px;border-top:1px solid #edf0f4;font-size:12px;vertical-align:
 .row-status{font-size:10px;font-weight:bold;padding:6px 9px;border-radius:20px;display:inline-block;background:#edf1f5;color:#66758a}
 .row-status.concept{background:#fff4d9;color:#946b13}
 .row-status.approved{background:#e7f5ed;color:var(--green)}
+.row-status.changed{background:#fff0e8;color:#a34c21}
 .row-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 button{border:0;border-radius:7px;padding:0 13px;height:36px;font-size:11px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
 .btn-primary{background:var(--blue);color:white}
 .btn-light{background:#edf2f7;color:#34465d}
 .btn-success{background:var(--green);color:white}
-.btn-outline{background:white;color:var(--blue);border:1px solid #cbd9e9}
 .bottom-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
 .bottom-actions p{margin:0;font-size:11px;color:var(--muted);line-height:1.5}
 .action-group{display:flex;gap:8px;flex-wrap:wrap}
@@ -79,16 +80,20 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .guide-item strong{display:block;color:var(--navy);font-size:11px;margin-bottom:4px}
 .guide-item span{display:block;color:var(--muted);font-size:10px;line-height:1.5}
 .footer{text-align:center;color:#8a97a8;font-size:10px;padding:20px 10px}
-.readonly-note{background:#f0f5fb;border:1px solid #dbe7f4;border-radius:8px;padding:12px 14px;color:#355b83;font-size:11px;line-height:1.6;margin-bottom:18px}
+.empty-state{text-align:center;padding:20px;color:var(--muted);font-size:11px;line-height:1.6}
+.hidden{display:none!important}
 @media(max-width:900px){.info-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){
-.layout{display:block}.sidebar{width:100%;padding:15px}
-.brand{padding-bottom:14px}.portal-label{margin-top:13px}
-.nav{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
-.nav a{padding:10px 8px;font-size:11px}.sidebar-note{display:none}
-.topbar{height:60px;padding:0 15px}.content{padding:20px 14px 30px}
-.heading{display:block}.role-badge{margin-top:12px}
-.info-grid{grid-template-columns:1fr}.bottom-actions{align-items:flex-start;flex-direction:column}
+  .layout{display:block}.sidebar{width:100%;padding:15px}
+  .brand{padding-bottom:14px}.portal-label{margin-top:13px}
+  .nav{display:grid;grid-template-columns:repeat(2,1fr);gap:3px}
+  .nav a{padding:10px 8px;font-size:11px}
+  .sidebar-note{display:none}
+  .topbar{height:60px;padding:0 15px}
+  .content{padding:20px 14px 30px}
+  .heading{display:block}.role-badge{margin-top:12px}
+  .info-grid{grid-template-columns:1fr}
+  .bottom-actions{align-items:flex-start;flex-direction:column}
 }
 </style>
 </head>
@@ -115,9 +120,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <a href="pengaturan.html"><span class="nav-icon">⚙</span> Pengaturan Akun</a>
   </nav>
 
-  <div class="sidebar-note">
+  <div class="sidebar-note ketua-only">
     <strong>Kewenangan Ketua</strong><br>
-    Menetapkan kebutuhan Panwaslu Kecamatan berdasarkan keputusan dan kebutuhan yang ditentukan Ketua.
+    Ketua dapat menetapkan kebutuhan Panwaslu Kecamatan berdasarkan keputusan yang ditentukan.
   </div>
 </aside>
 
@@ -128,7 +133,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div class="avatar">P</div>
     <div class="user-info">
       <strong id="userName">Pimpinan</strong>
-      <small id="userRole">Pemantauan</small>
+      <small id="userRole">Memuat peran...</small>
     </div>
   </div>
 </header>
@@ -139,21 +144,21 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <div class="heading">
     <div>
       <h1>Kebutuhan Panwaslu Kecamatan</h1>
-      <div class="subtitle">Pengaturan jumlah kebutuhan anggota Panwaslu Kecamatan untuk setiap kecamatan di Kabupaten Malaka.</div>
+      <div class="subtitle">Informasi jumlah kebutuhan anggota Panwaslu Kecamatan untuk setiap kecamatan di Kabupaten Malaka.</div>
     </div>
-    <div class="role-badge" id="roleBadge">● Akses Pemantauan</div>
+    <div class="role-badge" id="roleBadge">● Portal Pimpinan</div>
   </div>
 
-  <div class="notice">
-    <strong>Ketentuan penetapan:</strong>
+  <div class="notice ketua-only">
+    <strong>Informasi penetapan:</strong>
     Jumlah kebutuhan diisi dan ditetapkan sendiri oleh Ketua. SIPPA tidak menentukan jumlah secara otomatis.
     Penyimpanan konsep belum menjadi penetapan resmi. Penetapan baru berlaku setelah Ketua memilih
     <strong>Selesai dan Sahkan Kecamatan</strong>.
   </div>
 
-  <div class="readonly-note" id="readonlyNotice" style="display:none">
-    <strong>Mode pemantauan:</strong> Akun Anda hanya dapat melihat jumlah kebutuhan dan status penetapan.
-    Perubahan dan pengesahan hanya dapat dilakukan oleh Ketua.
+  <div class="readonly-note monitoring-only hidden">
+    <strong>Informasi pemantauan:</strong>
+    Halaman ini menampilkan jumlah kebutuhan dan status penetapan Panwascam untuk seluruh kecamatan.
   </div>
 
   <div class="info-grid">
@@ -165,11 +170,11 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div class="info-card">
       <span>Total Kebutuhan</span>
       <strong id="totalNeed">—</strong>
-      <small>Jumlah setelah data diisi</small>
+      <small>Jumlah berdasarkan data yang tersedia</small>
     </div>
     <div class="info-card">
       <span>Kecamatan Disahkan</span>
-      <strong id="approvedCount">—</strong>
+      <strong id="approvedCount">0</strong>
       <small>Jumlah penetapan resmi</small>
     </div>
   </div>
@@ -178,7 +183,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div class="panel-header">
       <div>
         <h3>Daftar Kebutuhan per Kecamatan</h3>
-        <p>Masukkan jumlah kebutuhan Panwaslu Kecamatan sesuai penetapan Ketua.</p>
+        <p id="tableDescription">Jumlah kebutuhan Panwaslu Kecamatan untuk setiap wilayah.</p>
       </div>
       <span class="tag">12 Kecamatan</span>
     </div>
@@ -191,27 +196,27 @@ button:disabled{opacity:.5;cursor:not-allowed}
             <th>Nama Kecamatan</th>
             <th>Jumlah Kebutuhan</th>
             <th>Status Penetapan</th>
-            <th>Tindakan</th>
+            <th class="ketua-only">Tindakan</th>
           </tr>
         </thead>
         <tbody id="districtTable"></tbody>
       </table>
     </div>
 
-    <div class="bottom-actions">
-      <p>Setiap kecamatan diproses secara terpisah. Simpan konsep terlebih dahulu sebelum melakukan pengesahan.</p>
+    <div class="bottom-actions ketua-only">
+      <p>Simpan konsep terlebih dahulu sebelum melakukan pengesahan setiap kecamatan.</p>
       <div class="action-group">
-        <button class="btn-light" type="button" onclick="resetInputs()" id="resetButton">Kosongkan Isian</button>
-        <button class="btn-primary" type="button" onclick="saveAllConcepts()" id="saveAllButton">Simpan Semua sebagai Konsep</button>
+        <button class="btn-light" type="button" onclick="resetInputs()">Kosongkan Isian</button>
+        <button class="btn-primary" type="button" onclick="saveAllConcepts()">Simpan Semua sebagai Konsep</button>
       </div>
     </div>
   </section>
 
-  <section class="panel">
+  <section class="panel ketua-only">
     <div class="panel-header">
       <div>
         <h3>Alur Penetapan Kebutuhan</h3>
-        <p>Ikuti tahapan berikut agar konsep dan penetapan resmi tidak tertukar.</p>
+        <p>Tahapan pengisian dan pengesahan kebutuhan Panwascam.</p>
       </div>
     </div>
     <div class="guide-list">
@@ -240,30 +245,32 @@ button:disabled{opacity:.5;cursor:not-allowed}
         <div class="guide-number">4</div>
         <div>
           <strong>Perubahan setelah pengesahan</strong>
-          <span>Perubahan harus dibuat sebagai versi baru. Nilai sebelumnya dan riwayat penetapan tetap dipertahankan.</span>
+          <span>Perubahan dibuat sebagai versi baru. Nilai sebelumnya dan riwayat penetapan harus tetap dipertahankan.</span>
         </div>
       </div>
     </div>
   </section>
 
   <div class="notice" style="margin-bottom:0">
-    <strong>Catatan prototipe:</strong>
-    Halaman ini belum terhubung ke database. Tombol simpan dan pengesahan hanya mensimulasikan alur tampilan pada browser ini.
-    Belum ada penetapan resmi atau penyimpanan data permanen.
+    <strong>Informasi prototipe:</strong>
+    Data halaman ini belum terhubung ke database. Nilai dan status yang ditampilkan hanya berlaku selama halaman terbuka di browser dan belum menjadi penetapan resmi.
   </div>
 
-  <div class="footer">SIPPA — Portal Pimpinan · Pengaturan Kebutuhan Panwaslu Kecamatan</div>
+  <div class="footer">SIPPA — Portal Pimpinan · Kebutuhan Panwaslu Kecamatan</div>
 </section>
 </main>
 </div>
 
 <script>
 /*
-  PROTOTIPE STATIS.
-  Ganti DEMO_ROLE sementara untuk menguji tampilan.
+  MODE DEMO UNTUK PENGUJIAN TAMPILAN.
+  KETUA      = dapat mengisi, menyimpan konsep, dan mengesahkan.
+  PIMPINAN_2 = hanya melihat.
+  PIMPINAN_3 = hanya melihat.
+
   Sistem sebenarnya harus membaca peran dari sesi login backend.
 */
-const DEMO_ROLE = "KETUA"; // KETUA atau PIMPINAN
+const DEMO_ROLE = "KETUA";
 
 const districts = [
   "Malaka Barat",
@@ -289,10 +296,17 @@ const records = districts.map(name => ({
 }));
 
 const isKetua = DEMO_ROLE === "KETUA";
+const isPimpinan2 = DEMO_ROLE === "PIMPINAN_2";
+const isPimpinan3 = DEMO_ROLE === "PIMPINAN_3";
+const validRole = isKetua || isPimpinan2 || isPimpinan3;
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
   })[c]);
 }
 
@@ -303,6 +317,9 @@ function renderTable() {
     let statusClass = "";
     if(record.status === "Konsep tersimpan") statusClass = "concept";
     if(record.status === "Disahkan") statusClass = "approved";
+    if(record.status === "Perubahan belum disahkan") statusClass = "changed";
+
+    const displayedValue = record.value === "" ? "—" : escapeHTML(record.value);
 
     return `
       <tr>
@@ -312,27 +329,28 @@ function renderTable() {
           <div class="district-code">Kecamatan ${String(index+1).padStart(2,"0")}</div>
         </td>
         <td>
-          <input
-            class="number-input"
-            type="number"
-            min="0"
-            step="1"
-            placeholder="Jumlah"
-            value="${record.value}"
-            ${isKetua ? "" : "disabled"}
-            onchange="updateValue(${index},this.value)"
-            aria-label="Jumlah kebutuhan ${escapeHTML(record.name)}"
-          >
+          ${isKetua ? `
+            <input
+              class="number-input"
+              type="number"
+              min="0"
+              step="1"
+              placeholder="Jumlah"
+              value="${escapeHTML(record.value)}"
+              onchange="updateValue(${index},this.value)"
+              aria-label="Jumlah kebutuhan ${escapeHTML(record.name)}"
+            >
+          ` : `<strong>${displayedValue}</strong>`}
         </td>
-        <td><span class="row-status ${statusClass}">${record.status}</span></td>
-        <td>
-          <div class="row-actions">
-            ${isKetua ? `
+        <td><span class="row-status ${statusClass}">${escapeHTML(record.status)}</span></td>
+        ${isKetua ? `
+          <td>
+            <div class="row-actions">
               <button class="btn-light" type="button" onclick="saveConcept(${index})">Simpan Konsep</button>
               <button class="btn-success" type="button" onclick="approveDistrict(${index})">Selesaikan & Sahkan</button>
-            ` : `<span class="tag">Hanya melihat</span>`}
-          </div>
-        </td>
+            </div>
+          </td>
+        ` : ""}
       </tr>
     `;
   }).join("");
@@ -341,7 +359,7 @@ function renderTable() {
 }
 
 function updateValue(index,value) {
-  if(!isKetua) return;
+  if(!isKetua || !validRole) return;
 
   if(value === "") {
     records[index].value = "";
@@ -352,7 +370,6 @@ function updateValue(index,value) {
       renderTable();
       return;
     }
-
     records[index].value = String(parsed);
   }
 
@@ -364,7 +381,7 @@ function updateValue(index,value) {
 }
 
 function saveConcept(index) {
-  if(!isKetua) return;
+  if(!isKetua || !validRole) return;
 
   const record = records[index];
   if(record.value === "") {
@@ -378,7 +395,7 @@ function saveConcept(index) {
 }
 
 function approveDistrict(index) {
-  if(!isKetua) return;
+  if(!isKetua || !validRole) return;
 
   const record = records[index];
 
@@ -387,7 +404,7 @@ function approveDistrict(index) {
     return;
   }
 
-  if(record.status !== "Konsep tersimpan" && record.status !== "Disahkan" && record.status !== "Perubahan belum disahkan") {
+  if(record.status !== "Konsep tersimpan") {
     alert("Simpan konsep terlebih dahulu sebelum pengesahan.");
     return;
   }
@@ -399,12 +416,7 @@ function approveDistrict(index) {
 
   if(!confirmation) return;
 
-  if(record.status === "Disahkan" || record.status === "Perubahan belum disahkan") {
-    record.version += 1;
-  } else {
-    record.version = Math.max(1,record.version);
-  }
-
+  record.version += 1;
   record.approvedValue = Number(record.value);
   record.status = "Disahkan";
 
@@ -414,7 +426,7 @@ function approveDistrict(index) {
 }
 
 function saveAllConcepts() {
-  if(!isKetua) return;
+  if(!isKetua || !validRole) return;
 
   let count = 0;
   records.forEach(record => {
@@ -434,7 +446,7 @@ function saveAllConcepts() {
 }
 
 function resetInputs() {
-  if(!isKetua) return;
+  if(!isKetua || !validRole) return;
 
   if(!confirm("Kosongkan seluruh isian yang belum disahkan?")) return;
 
@@ -449,34 +461,53 @@ function resetInputs() {
 }
 
 function updateSummary() {
-  const total = records.reduce((sum,record) => {
-    return sum + (record.value === "" ? 0 : Number(record.value));
+  const approvedRecords = records.filter(record => record.status === "Disahkan");
+  const total = approvedRecords.reduce((sum,record) => {
+    return sum + Number(record.approvedValue || 0);
   },0);
 
-  const hasValues = records.some(record => record.value !== "");
-  const approved = records.filter(record => record.status === "Disahkan").length;
+  const hasApproved = approvedRecords.length > 0;
 
-  document.getElementById("totalNeed").textContent = hasValues ? total : "—";
-  document.getElementById("approvedCount").textContent = approved;
+  document.getElementById("totalNeed").textContent =
+    hasApproved ? total : "—";
+
+  document.getElementById("approvedCount").textContent =
+    approvedRecords.length;
 }
 
 function applyRole() {
-  document.getElementById("userName").textContent =
-    isKetua ? "Ketua" : "Pimpinan";
+  if(!validRole) {
+    document.getElementById("userName").textContent = "Peran tidak dikenali";
+    document.getElementById("userRole").textContent = "Akses tidak ditentukan";
+    document.getElementById("roleBadge").textContent = "● Periksa konfigurasi peran";
+    document.getElementById("districtTable").innerHTML =
+      '<tr><td colspan="5">Peran akun tidak dikenali.</td></tr>';
+    return;
+  }
 
+  const accountName = isKetua ? "Ketua" : isPimpinan2 ? "Pimpinan 2" : "Pimpinan 3";
+
+  document.getElementById("userName").textContent = accountName;
   document.getElementById("userRole").textContent =
-    isKetua ? "Akses Pengaturan Penuh" : "Akses Pemantauan";
+    isKetua ? "Akses Pengaturan dan Pemantauan" : "Akses Pemantauan";
 
   document.getElementById("roleBadge").textContent =
-    isKetua ? "● Ketua — Akses Pengaturan" : "● Pimpinan — Hanya Melihat";
+    isKetua
+      ? "● Ketua — Akses Pengaturan"
+      : "● " + accountName + " — Akses Pemantauan";
 
-  document.getElementById("readonlyNotice").style.display =
-    isKetua ? "none" : "block";
+  document.querySelectorAll(".ketua-only").forEach(el=>{
+    el.classList.toggle("hidden",!isKetua);
+  });
 
-  if(!isKetua) {
-    document.getElementById("resetButton").style.display = "none";
-    document.getElementById("saveAllButton").style.display = "none";
-  }
+  document.querySelectorAll(".monitoring-only").forEach(el=>{
+    el.classList.toggle("hidden",isKetua);
+  });
+
+  document.getElementById("tableDescription").textContent =
+    isKetua
+      ? "Masukkan jumlah kebutuhan Panwaslu Kecamatan sesuai penetapan Ketua."
+      : "Pemantauan jumlah kebutuhan Panwaslu Kecamatan dan status penetapan setiap wilayah.";
 }
 
 applyRole();
